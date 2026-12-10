@@ -7,7 +7,7 @@
 <meta name="claude:search" content="知識王閱讀思維訓練室的第二到第六冊閱讀任務：動物農莊、泡泡紙男孩、貝多芬、動物眼中的世界、大醫院小醫師。每本書有不同的互動思考任務與可列印的精簡閱讀筆記。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;700;900&family=Archivo+Black&family=Patrick+Hand+SC&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;700;900&family=Archivo+Black&family=Patrick+Hand+SC&family=LXGW+WenKai+TC:wght@400;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
 /* 與第一冊同一套視覺：深藍綠夜色、米白紙面、橘黃重點、朱紅剪紙 */
 :root{--night:#0f2c31;--night3:#1f525a;--cream:#f3ead8;--paper:#fbfaf6;--line:#e7e3da;--ink:#1e2a2c;--mute:#5d6b6d;--amber:#e5a02e;--amber2:#c9831a;--cut:#c8432b;--seal:#1d3a40;--gray:#f4f2ed;--bd:#d3cec3;--ok:#2f7d5b}
@@ -213,6 +213,73 @@ body.theme-bw{--night:#f4f1ea;--cream:#fffdf6;--paper:#fffdf6;--cut:#111;--ink:#
 @media print{.theme-bw .doc{border:0}}
 </style>
 
+<style>
+/* 貝多芬主題：米色紙、細筆手繪、暗紅綠粉、琴鍵 */
+body.theme-bt{--night:#efe6d4;--cream:#fbf6ea;--paper:#fbf6ea;--cut:#c9463d;--ink:#2a2420;--line:#e8dcc4;background:#efe6d4;color:#2a2420}
+.theme-bt .top{background:#efe6d4;border-bottom:2px solid #2a2420}.theme-bt .brand{color:#2a2420}.theme-bt .brand .dot{border-color:#c9463d;color:#c9463d}
+.theme-bt .who{color:#5a4f45}.theme-bt .who b{color:#c9463d}.theme-bt .tbtn{color:#2a2420;border:2px solid #2a2420;border-radius:999px}.theme-bt .tbtn:hover{color:#c9463d;border-color:#c9463d}
+.theme-bt h1,.theme-bt h2,.theme-bt h3,.theme-bt .qh,.theme-bt .mission,.theme-bt .st .nm,.theme-bt .qt,.theme-bt .vol{font-family:"LXGW WenKai TC","Noto Serif TC",serif;font-weight:700}
+.theme-bt .hero{color:#2a2420}.theme-bt .vol{color:#6f9a63;border-color:#6f9a63}.theme-bt .core{color:#5a4f45}
+.theme-bt .eng{font-family:"Patrick Hand SC",sans-serif;font-size:clamp(60px,9vw,110px);line-height:.95;margin:0 0 14px;color:#2a2420;letter-spacing:.04em}
+.theme-bt .eng span{display:block}.theme-bt .eng .l2{display:flex;align-items:center;gap:16px;white-space:nowrap}
+.theme-bt .eng .aside{flex:none;width:9em;font:700 16px/1.35 "LXGW WenKai TC",serif;color:#c9463d;margin:0;letter-spacing:0}
+.theme-bt .namebox{background:#fbf6ea;border:2px solid #2a2420;border-radius:10px;box-shadow:none}
+.theme-bt .btn{border:2px solid #2a2420;border-radius:999px}.theme-bt .btn.pri{background:#c9463d;border-color:#2a2420;color:#fff}.theme-bt .btn.amb{background:#6f9a63;border-color:#2a2420;color:#fff}
+.theme-bt .poster{background:#fbf6ea}
+.theme-bt .poster.big{aspect-ratio:1/1.1;border:2px solid #2a2420;border-radius:10px}
+.theme-bt .poster.big svg{inset:auto;height:auto}
+.theme-bt .poster.big .p1{width:78%;left:4%;top:30%}.theme-bt .poster.big .p2{width:60%;right:2%;left:auto;top:2%}.theme-bt .poster.big .p3{width:32%;right:4%;left:auto;top:40%}
+.theme-bt .poster.big b{position:absolute;font-size:clamp(40px,5vw,64px);color:#c9463d;line-height:1}.theme-bt .w1{left:10%;top:8%}.theme-bt .w2{left:28%;top:20%;color:#6f9a63!important}
+.keys{position:absolute;left:0;right:0;bottom:0;height:16%;border-top:2px solid #2a2420}
+.keystrip{height:56px;border:2px solid #2a2420;margin-top:40px;border-radius:6px}
+.keys,.keystrip{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='224' height='60'%3E%3Cg stroke='%232a2420' stroke-width='2'%3E%3Crect x='0' y='0' width='32' height='60' fill='%23fff'/%3E%3Crect x='32' y='0' width='32' height='60' fill='%23fff'/%3E%3Crect x='64' y='0' width='32' height='60' fill='%23fff'/%3E%3Crect x='96' y='0' width='32' height='60' fill='%23fff'/%3E%3Crect x='128' y='0' width='32' height='60' fill='%23fff'/%3E%3Crect x='160' y='0' width='32' height='60' fill='%23fff'/%3E%3Crect x='192' y='0' width='32' height='60' fill='%23fff'/%3E%3C/g%3E%3Cg fill='%232a2420'%3E%3Crect x='22' y='0' width='20' height='36'/%3E%3Crect x='54' y='0' width='20' height='36'/%3E%3Crect x='118' y='0' width='20' height='36'/%3E%3Crect x='150' y='0' width='20' height='36'/%3E%3Crect x='182' y='0' width='20' height='36'/%3E%3C/g%3E%3C/svg%3E") repeat-x left top/auto 100%}
+.theme-bt .map h2,.theme-bt .map p.sub{color:#2a2420}
+.theme-bt .st{border:2px solid #2a2420;border-radius:10px}.theme-bt .st .cap{border-top:2px dashed #2a2420}.theme-bt .st .no{color:#6f9a63}
+.theme-bt .sheet{border:2px solid #2a2420;border-radius:10px;box-shadow:6px 6px 0 #eaa9ad}.theme-bt .shead{border-bottom:2px solid #2a2420}.theme-bt .shead .no{color:#c9463d}
+.theme-bt .steps button{border-color:#2a2420}.theme-bt .steps button.cur{background:#c9463d;border-color:#2a2420}
+.theme-bt .chip.on{background:#6f9a63;border-color:#2a2420}
+.theme-bt .lastpin{background:#f7e3e4;border-color:#c9463d}.theme-bt .hint{background:#f7e3e4;border-left-color:#c9463d}
+.theme-bt .card{border:2px solid #2a2420;border-radius:10px}.theme-bt .card.ok{border-left:8px solid #6f9a63}.theme-bt .tl{border-left:2px dashed #2a2420}.theme-bt .tl .card::before{background:#c9463d;border:2px solid #2a2420}
+.theme-bt .mx th{background:#f3eadb}.theme-bt .story{background:#f7e3e4;border:2px solid #2a2420}.theme-bt .donebar{background:#e5efdf;border-color:#6f9a63;color:#2f5a2a}
+.theme-bt .zones .z{background:#fbf6ea;border:2px solid #2a2420;border-radius:10px}.theme-bt .zones .z b{color:#c9463d}
+.theme-bt .notesctl{border:2px solid #2a2420}.theme-bt .doc{box-shadow:6px 6px 0 #eaa9ad;border:2px solid #2a2420}
+.theme-bt .minilinks a,.theme-bt .minilinks button{color:#c9463d}
+
+/* 大醫院小醫師主題：天空藍、白色圓形、海軍藍與珊瑚色、圓體字 */
+body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--ink:#23395b;--line:#eaf4f8;background:#6ccbe0;color:#23395b;font-family:"Noto Sans TC","PingFang TC",sans-serif}
+.theme-hd .top{background:#6ccbe0;border-bottom:0}.theme-hd .brand{color:#fff}.theme-hd .brand .dot{border-color:#fff;color:#fff}
+.theme-hd .who{color:#fff}.theme-hd .who b{color:#23395b;background:#fff;border-radius:999px;padding:0 10px}.theme-hd .tbtn{color:#fff;border:2px solid #fff}.theme-hd .tbtn:hover{background:#fff;color:#23395b}
+.theme-hd h1,.theme-hd h2,.theme-hd h3,.theme-hd .qh,.theme-hd .mission,.theme-hd .st .nm{font-family:"Nunito","Noto Sans TC",sans-serif;font-weight:900}
+.theme-hd .hero{color:#fff}.theme-hd .hero h1{font-size:clamp(40px,5vw,56px)}.theme-hd .vol{color:#fff;border-color:#fff}.theme-hd .core{color:#eaf7fb}.theme-hd .mission{color:#23395b}
+.theme-hd .eng{font:900 clamp(30px,4vw,44px)/1.35 "Noto Sans TC",sans-serif;color:#fff;margin:0 0 18px;text-align:center;position:relative;padding:0 46px;letter-spacing:.06em}
+.theme-hd .eng span{display:block}.theme-hd .eng .aside{display:none}
+.theme-hd .eng::before,.theme-hd .eng::after{content:"";position:absolute;top:6%;height:88%;width:2px;background:#fff}
+.theme-hd .eng::before{left:8px;transform:rotate(-18deg)}.theme-hd .eng::after{right:8px;transform:rotate(18deg)}
+.theme-hd .namebox{background:#fff;border:0;border-radius:22px;box-shadow:0 10px 0 #4fb3ca}
+.theme-hd .btn{border-radius:999px;border:0}.theme-hd .btn.pri{background:#f08f6f;color:#fff}.theme-hd .btn.amb{background:#23395b;color:#fff}.theme-hd .btn:not(.pri):not(.amb){background:#eaf4f8;color:#23395b}
+.theme-hd .poster{background:#eaf7fb}
+.theme-hd .poster.big{aspect-ratio:1/1;background:#fff;border-radius:50%;overflow:visible}
+.theme-hd .poster.big::before{content:"";position:absolute;left:10%;top:22%;width:58%;height:36%;background:#d4e9f0;border-radius:60px;transform:rotate(-24deg)}
+.theme-hd .poster.big svg{inset:auto;height:auto}
+.theme-hd .poster.big .p1{width:52%;left:12%;top:20%}.theme-hd .poster.big .p2{width:52%;right:6%;left:auto;top:36%}
+.theme-hd .poster.big b{position:absolute;font:900 clamp(18px,2.2vw,26px)/1.2 "Noto Sans TC",sans-serif;color:#fff;padding-bottom:6px;border-bottom:3px solid #fff;border-radius:0 0 50% 50%/0 0 14px 14px}
+.theme-hd .w1{left:-4%;top:-2%;transform:rotate(-14deg)}.theme-hd .w2{right:-2%;top:2%;transform:rotate(12deg)}
+.theme-hd .map h2,.theme-hd .map p.sub{color:#fff}
+.theme-hd .st{border-radius:22px;box-shadow:0 8px 0 #4fb3ca}.theme-hd .st .poster{background:#eaf7fb}.theme-hd .st .cap{border-top:0}.theme-hd .st .no{color:#f08f6f}
+.theme-hd .sheet{border-radius:22px;box-shadow:0 10px 0 #4fb3ca}.theme-hd .shead{border-bottom:0;background:#eaf7fb}.theme-hd .shead .no{color:#f08f6f}
+.theme-hd .steps button{border:2px solid #23395b}.theme-hd .steps button.cur{background:#23395b}
+.theme-hd .chip{border-radius:999px}.theme-hd .chip.on{background:#f08f6f;border-color:#f08f6f}
+.theme-hd .lastpin{background:#fff1ec;border-color:#f08f6f}.theme-hd .hint{background:#eaf7fb;border-left-color:#6ccbe0}
+.theme-hd .card{border:0;border-radius:18px;box-shadow:0 0 0 2px #d4e9f0}.theme-hd .card.ok{box-shadow:0 0 0 2px #6ccbe0;border-left:8px solid #6ccbe0}
+.theme-hd .mx th{background:#eaf7fb}.theme-hd .story{background:#eaf7fb;border-radius:18px}.theme-hd .donebar{background:#eaf7fb;border-color:#6ccbe0;color:#23395b}
+.theme-hd .tally i{background:#f08f6f}.theme-hd .timer b{color:#f08f6f}
+.theme-hd textarea,.theme-hd input[type=text],.theme-hd select{border-radius:12px}
+.theme-hd .notesctl{border-radius:22px}.theme-hd .doc{box-shadow:0 10px 0 #4fb3ca;border-radius:6px}
+.theme-hd .minilinks a,.theme-hd .minilinks button{color:#23395b}
+@media print{.theme-hd .doc{border-radius:0}}
+@media(max-width:520px){.theme-bt .eng{font-size:50px}.theme-bt .eng .aside{width:7.6em;font-size:14px}.theme-af .eng,.theme-bw .eng{font-size:54px}.theme-hd .eng{font-size:26px;padding:0 34px}}
+</style>
+
 <script src="config.js?v=3"></script>
 <script>
 {
@@ -265,6 +332,21 @@ Object.assign(ART,{
  bubbles:ink([0,1,2,3,4].map(r=>[0,1,2,3].map(c=>{const x=52+c*44+(r%2)*22,y=44+r*40;return (r*4+c)%5===3?`<path d="M${x-14} ${y} l8 -4 l-2 -10 l8 6 l6 -8 l2 10 l10 0 l-8 6 l6 8 l-10 -2 l-4 10 l-4 -10 l-10 2z" fill="${LY}"/>`:`<circle cx="${x}" cy="${y}" r="17" fill="${LB}"/><path d="M${x-7} ${y-6} q4 -5 9 -4" fill="none" stroke-width="3" stroke="#fff"/>`}).join('')).join('')),
  think:ink(`<path d="M48 120 C20 120 20 80 48 78 C46 46 92 38 104 60 C118 32 170 36 172 66 C206 62 220 104 192 118 C204 150 160 168 140 150 C124 174 76 172 70 148 C50 152 36 134 48 120Z" fill="#fff"/><circle cx="66" cy="182" r="12" fill="#fff"/><circle cx="46" cy="212" r="7" fill="#fff"/>`)+`<text x="122" y="128" text-anchor="middle" font-size="72" font-family="Patrick Hand SC,sans-serif" fill="${K}">?</text><circle cx="182" cy="196" r="30" fill="${LB}" stroke="${K}" stroke-width="5"/>`,
  mic:`<circle cx="164" cy="74" r="44" fill="${LB}"/>`+ink(`<rect x="94" y="34" width="52" height="92" rx="26" fill="${LY}"/><path d="M96 66 H144 M96 88 H144 M108 36 V124 M132 36 V124" fill="none" stroke-width="3"/><path d="M76 98 Q76 154 120 154 Q164 154 164 98" fill="none"/><path d="M120 154 L120 204 M88 208 L152 208" fill="none"/>`)
+});
+const PN='#2a2420',RD='#c9463d',GN='#6f9a63',PK='#eaa9ad',CRM='#fbf6ea';
+const pen=x=>`<g stroke="${PN}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${x}</g>`;
+const NV='#23395b',CO='#f08f6f',SKY='#6ccbe0',LG='#d4e9f0';
+Object.assign(ART,{
+ notes:pen(`<path d="M20 90 Q120 70 220 90 M20 106 Q120 86 220 106 M20 122 Q120 102 220 122 M20 138 Q120 118 220 138 M20 154 Q120 134 220 154" fill="none" stroke-width="2"/><ellipse cx="68" cy="150" rx="12" ry="8" fill="${PN}" transform="rotate(-20 68 150)"/><ellipse cx="112" cy="138" rx="12" ry="8" fill="${PN}" transform="rotate(-20 112 138)"/><path d="M79 146 V92 L123 80 V134" fill="none"/><path d="M79 104 L123 92" fill="none"/><ellipse cx="170" cy="112" rx="12" ry="8" fill="${RD}" transform="rotate(-20 170 112)"/><path d="M181 108 V58 Q196 66 194 84" fill="none"/><path d="M40 196 q10 -14 20 0 q10 14 20 0 M150 196 q10 -14 20 0 q10 14 20 0" fill="none" stroke="${GN}"/>`),
+ metroP:pen(`<path d="M92 40 L148 40 L184 210 L56 210Z" fill="${CRM}"/><path d="M104 64 L136 64 L160 186 L80 186Z" fill="${PK}"/><path d="M120 184 L148 58" fill="none"/><path d="M134 100 l16 4 l-4 15 l-16 -4z" fill="${RD}"/><path d="M48 210 L192 210 L198 224 L42 224Z" fill="${GN}"/><path d="M196 60 v44 a9 8 0 1 1 -5 -7 v-34 l20 -5 v8" fill="none"/>`),
+ flask:pen(`<path d="M98 40 H142 M106 40 V96 L64 196 Q60 212 78 212 H162 Q180 212 176 196 L134 96 V40" fill="${CRM}"/><path d="M84 160 Q120 150 158 160 L172 198 Q176 208 162 208 H78 Q64 208 68 198Z" fill="${GN}"/><circle cx="104" cy="182" r="6" fill="${CRM}"/><circle cx="132" cy="174" r="4" fill="${CRM}"/><ellipse cx="164" cy="56" rx="9" ry="6" fill="${RD}"/><path d="M172 54 V24" fill="none"/><ellipse cx="190" cy="92" rx="8" ry="5" fill="${PN}"/><path d="M197 90 V64 Q208 70 206 80" fill="none"/>`),
+ easel:pen(`<path d="M84 212 L112 60 M156 212 L128 60 M120 70 V218" fill="none"/><rect x="58" y="46" width="124" height="112" rx="4" fill="${RD}"/><rect x="70" y="58" width="100" height="88" fill="${CRM}"/><path d="M84 122 Q120 70 156 122" fill="none" stroke="${GN}"/><ellipse cx="112" cy="118" rx="9" ry="6" fill="${PN}"/><path d="M120 115 V88 L140 84 V110" fill="none"/><ellipse cx="132" cy="112" rx="9" ry="6" fill="${PN}"/><path d="M70 170 H170" fill="none"/>`),
+ grand:pen(`<path d="M36 132 L36 162 L204 162 C214 118 176 96 146 108 C116 120 104 132 36 132Z" fill="${CRM}"/><path d="M36 132 L148 58 L166 104" fill="none"/><path d="M36 132 H104 V146 H36Z" fill="#fff"/><path d="M46 132 V146 M56 132 V146 M66 132 V146 M76 132 V146 M86 132 V146 M96 132 V146" fill="none" stroke-width="2"/><path d="M50 162 V206 M190 162 V206 M120 162 V196" fill="none"/><path d="M100 196 H140" fill="none"/><ellipse cx="180" cy="62" rx="10" ry="7" fill="${RD}"/><path d="M189 58 V28 Q204 36 202 50" fill="none"/>`),
+ clip:`<rect x="58" y="36" width="124" height="176" rx="14" fill="${NV}"/><rect x="72" y="58" width="96" height="140" rx="6" fill="#fff"/><rect x="96" y="28" width="48" height="24" rx="8" fill="${CO}"/><path d="M84 88 l8 8 l14 -16 M84 124 l8 8 l14 -16 M84 160 l8 8 l14 -16" stroke="${SKY}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M116 92 H156 M116 128 H156 M116 164 H148" stroke="${LG}" stroke-width="8" stroke-linecap="round"/>`,
+ talk:`<path d="M36 60 h110 a18 18 0 0 1 18 18 v50 a18 18 0 0 1 -18 18 h-70 l-24 22 v-22 h-16 a18 18 0 0 1 -18 -18 v-50 a18 18 0 0 1 18 -18z" fill="#fff"/><path d="M96 112 h108 a18 18 0 0 1 18 18 v46 a18 18 0 0 1 -18 18 h-10 v22 l-24 -22 h-74 a18 18 0 0 1 -18 -18 v-46 a18 18 0 0 1 18 -18z" fill="${CO}"/><circle cx="70" cy="102" r="7" fill="${NV}"/><circle cx="94" cy="102" r="7" fill="${NV}"/><circle cx="118" cy="102" r="7" fill="${NV}"/><path d="M118 154 H196" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`,
+ scale:`<path d="M120 44 V196 M72 210 H168" stroke="${NV}" stroke-width="10" stroke-linecap="round"/><path d="M48 72 L192 62" stroke="${NV}" stroke-width="8" stroke-linecap="round"/><circle cx="120" cy="66" r="12" fill="${CO}"/><path d="M48 72 L28 128 M48 72 L68 128 M192 62 L172 116 M192 62 L212 116" stroke="${NV}" stroke-width="3"/><path d="M22 128 Q48 156 74 128Z" fill="${SKY}"/><path d="M166 116 Q192 144 218 116Z" fill="${CO}"/>`,
+ hosp:`<rect x="52" y="70" width="136" height="146" rx="10" fill="#fff"/><rect x="92" y="40" width="56" height="44" rx="8" fill="#fff"/><path d="M120 48 V76 M106 62 H134" stroke="${CO}" stroke-width="9" stroke-linecap="round"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${68+c*38}" y="${92+r*34}" width="26" height="20" rx="4" fill="${SKY}"/>`).join('')).join('')}<rect x="104" y="180" width="32" height="36" rx="4" fill="${NV}"/>`,
+ steth2:`<path d="M78 44 C74 112 94 142 120 142 C146 142 166 112 162 44" stroke="${NV}" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="78" cy="40" r="9" fill="${NV}"/><circle cx="162" cy="40" r="9" fill="${NV}"/><path d="M120 142 C120 192 150 206 172 194" stroke="${NV}" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="182" cy="182" r="28" fill="${NV}"/><circle cx="182" cy="182" r="15" fill="#fff"/><circle cx="182" cy="182" r="6" fill="${SKY}"/>`
 });
 const poster=(key,tag,sx=40,sy=40)=>`<div class="poster"><svg viewBox="0 0 240 250" aria-hidden="true">${ART[key]}${B&&B.theme?'':seal(sx,sy)}</svg>${tag||''}</div>`;
 const tagT=(rows,pos)=>`<table class="tag" style="${pos}">${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
@@ -337,7 +419,7 @@ bw:{no:'第三冊',title:'泡泡紙男孩',sub:'The Bubble Wrap Boy',mission:'�
  {t:'成長解密挑戰',goal:'幫助一位處境相似的國中生',steps:[{t:'小宇的困境',b:[{t:'reveal',k:'bw_ch5',timer:8,req:1,key:1,stories:['【新情境，非書中情節】小宇國二，從小被家人保護得很好：不能騎腳踏車、不能參加校外教學，連體育課都常被要求請假。他其實很想加入學校社團，卻不知道怎麼開口，越來越不想和同學說話。'],
   qs:[['need','小宇真正的困境是什麼？（不只是表面上「不能做什麼」）',''],['cause','可能的原因','從小宇自己、家人、同學三方面分析'],['plan','提出三個具體做法','先做什麼、再做什麼'],['book','書中哪個人物的經歷支持你的建議？','寫出人物、情節與頁碼'],['back','如果家人還是反對，你的備案是什麼？','']]}]}]}
  ]},
-bt:{no:'第四冊',short:'貝多芬',title:'貝多芬與他的音樂＋21個創意實驗',mission:'貝多芬創意探索展',core:'人物傳記理解、資料統整、跨領域轉化及創意企畫',note:'貝多芬創意探索展企畫與閱讀筆記',art:'metro',role:'策展人',
+bt:{no:'第四冊',short:'貝多芬',title:'貝多芬與他的音樂＋21個創意實驗',mission:'貝多芬創意探索展',core:'人物傳記理解、資料統整、跨領域轉化及創意企畫',note:'貝多芬創意探索展企畫與閱讀筆記',art:'grand',arts:['metroP','notes','flask','easel','grand'],theme:'bt',eng:['MUSIC','& LIFE.'],aside:'讀一個人的一生，<br>策一場自己的展',hero:{keys:1,l:[['grand','p1'],['notes','p2'],['metroP','p3']],w:[['♪','w1'],['♫','w2']]},role:'策展人',
  st:[
  {t:'貝多芬人生探索',goal:'人生事件、時間線與創作的關係',steps:[
   {t:'人生時間線',b:[CARDS('bt_life','人生時間線','人生事件',[F('when','年代或年紀','short',{b:1}),F('title','事件','short',{b:1}),F('cat','類別','chips',{opts:['家庭','學習','健康','人際','時代背景','創作'],b:1}),F('eff','這件事對他的音樂或想法有什麼影響？','text',{b:1}),F('page','頁碼','page',{b:1})],{need:['title','eff','page'],req:6,key:1,view:'tl'})]},
@@ -379,7 +461,7 @@ av:{no:'第五冊',short:'動物眼中的世界',title:'翻頁大驚奇：動物
  {t:'知識王觀察挑戰',goal:'用比較與推論觀察陌生情境',steps:[{t:'陌生情境',b:[{t:'reveal',k:'av_ch5',timer:8,draw:1,req:1,key:1,stories:['【假想生物】一種住在深海的生物：眼睛很大，只朝向一個方向，身體會發出微弱的光。','【假想生物】一種住在沙漠的小型動物：兩眼長在頭的兩側，白天躲在洞裡，黃昏才出來覓食。','【假想環境】四周都是玻璃帷幕大樓的城市廣場，中午陽光反射非常強烈。選一種書中的動物，推論牠在這裡會遇到什麼。'],
   qs:[['obs','觀察結果：這個情境中，視覺上最大的挑戰或優勢是什麼？',''],['cmp','拿書中哪一種動物來比較？相同與不同之處？','寫出頁碼'],['inf','你的推論是什麼？',''],['split','哪些是書中事實？哪些是你的推測？','分兩行寫'],['test','設計一個方法驗證你的推論','']]}]}]}
  ]},
-hd:{no:'第六冊',title:'大醫院小醫師',mission:'醫療倫理案例會議',core:'多角度閱讀、事件分析、價值判斷、倫理思辨及論證表達',note:'大醫院小醫師醫療倫理與閱讀思考筆記',art:'steth',role:'會議成員',
+hd:{no:'第六冊',title:'大醫院小醫師',mission:'醫療倫理案例會議',core:'多角度閱讀、事件分析、價值判斷、倫理思辨及論證表達',note:'大醫院小醫師醫療倫理與閱讀思考筆記',art:'steth2',arts:['clip','talk','scale','hosp','steth2'],theme:'hd',eng:['每一個選擇，','都有它的理由'],aside:'',hero:{l:[['clip','p1'],['steth2','p2']],w:[['多角度思考！','w1'],['說出理由！','w2']]},role:'會議成員',
  st:[
  {t:'醫療事件整理',goal:'背景、人物、問題、結果與衝突',steps:[
   {t:'事件卡',b:[CARDS('hd_ev','醫療事件','事件',[F('title','事件或篇名','short',{b:1}),F('page','頁碼','page',{b:1}),F('bg','背景','text'),F('who','人物','short',{b:1}),F('prob','遇到的問題','text',{b:1}),F('res','結果','text'),F('conf','最重要的衝突','chips',{opts:CONF,b:1}),F('proof','證據：書中哪一句或哪個細節？','text')],{need:['title','page','prob','conf','proof'],req:4,key:1})]},
@@ -541,7 +623,8 @@ function bookHome(){const id=data||LS.get('lastid')||{};const last=data&&data.la
    ${last?`<div class="lastpin">📌 上次（${dt(last.t)}）做到：${last.s?`第${last.s}站 ${B.st[last.s-1].t}`:'閱讀筆記'}</div>`:''}
    <div class="bigbtns"><button class="btn pri big" data-a="start">開始任務</button><div class="row2"><button class="btn" data-a="resume">繼續上次進度</button><button class="btn" data-a="notes">我的閱讀筆記</button></div></div>
    <div class="minilinks sans"><a href="index.html#shelf">← 回書櫃</a>${data?'<button data-a="logout">登出／換人</button>':''}</div></div>
- </div>${B.hero?`<div class="poster big">${B.hero.l.map(([a,c])=>`<svg viewBox="0 0 240 250" aria-hidden="true" class="${c}">${ART[a]}</svg>`).join('')}${B.hero.w.map(([t,c])=>`<b class="${c}">${t}</b>`).join('')}</div>`:poster(B.art,tagT([['書名',B.short||B.title],['任務',B.mission.slice(0,10)],['身分',B.role]],'right:5%;bottom:7%'),46,46)}</section>
+ </div>${B.hero?`<div class="poster big">${B.hero.l.map(([a,c])=>`<svg viewBox="0 0 240 250" aria-hidden="true" class="${c}">${ART[a]}</svg>`).join('')}${B.hero.w.map(([t,c])=>`<b class="${c}">${t}</b>`).join('')}${B.hero.keys?'<div class="keys"></div>':''}</div>`:poster(B.art,tagT([['書名',B.short||B.title],['任務',B.mission.slice(0,10)],['身分',B.role]],'right:5%;bottom:7%'),46,46)}</section>
+${B.hero&&B.hero.keys?'<div class="keystrip" aria-hidden="true"></div>':''}
  <section class="map"><h2>五站任務</h2><p class="sub">建議依序完成；每一站都可以隨時回來修改。</p><div class="stations">${B.st.map((s,i)=>{const dn=data&&data.done[i+1];return `<button class="st" data-go="${B.id}-s${i+1}">${poster(B.arts?B.arts[i]:B.art,B.theme?'':tagT([['站別','第'+CN[i]+'站']],'right:4%;bottom:6%'),40,40)}<span class="cap"><span class="no">第 ${i+1} 站</span><span class="nm">${s.t}</span><span class="stat ${dn?'done':''}">${dn?'✅ 已送出 '+dt(dn):s.goal}</span></span></button>`}).join('')}</div></section>`}
 function stationH(n){const st=B.st[n-1];let s=Math.min(ui.step[n]??(data.last&&data.last.s===n?data.last.step:0),st.steps.length-1);ui.step[n]=s;const last=s===st.steps.length-1;const dn=data.done[n];
  return `<div class="sheet"><div class="shead">${poster(B.arts?B.arts[n-1]:B.art,'',40,40)}<div><div class="no">${B.short||B.title}｜第 ${n} 站</div><h2>${st.t}</h2><p class="goal">${st.goal}</p><div class="steps">${st.steps.map((x,i)=>`<button data-a="step" data-i="${i}" class="${i===s?'cur':''}">${i+1} ${x.t}</button>`).join('')}</div></div></div>
