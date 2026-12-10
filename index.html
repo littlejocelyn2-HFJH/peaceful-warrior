@@ -264,9 +264,9 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     }
     a[ks[ks.length - 1]] = v;
   }, statusText2 = function() {
-    const a = savedAt ? "\u5DF2\u66AB\u5B58 ".concat(hm(savedAt)) : "\u5167\u5BB9\u6703\u81EA\u52D5\u66AB\u5B58";
-    if (!API || PV) return a + (savedAt ? "\uFF0C\u5BEB\u5B8C\u8A18\u5F97\u6309\u300C\u9001\u51FA\u300D" : "");
-    return a + (cloudErr ? "\u30FB\u26A0 \u66AB\u6642\u5B58\u4E0D\u5230\u96F2\u7AEF\uFF0C\u9019\u53F0\u96FB\u8166\u4ECD\u6709\u5B58" : cloudAt ? "\u30FB\u2601\uFE0F \u5DF2\u5B58\u5230\u96F2\u7AEF ".concat(hm(cloudAt)) : "") + "\uFF0C\u5BEB\u5B8C\u8A18\u5F97\u6309\u300C\u9001\u51FA\u300D";
+    const a = savedAt ? "已暫存 ".concat(hm(savedAt)) : "內容會自動暫存";
+    if (!API || PV) return a + (savedAt ? "，寫完記得按「送出」" : "");
+    return a + (cloudErr ? "・⚠ 暫時存不到雲端，這台電腦仍有存" : cloudAt ? "・☁️ 已存到雲端 ".concat(hm(cloudAt)) : "") + "，寫完記得按「送出」";
   }, paintStatus2 = function() {
     const s = document.querySelector(".savestat");
     if (s) s.textContent = statusText2();
@@ -285,12 +285,12 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
           LS.set("data:" + keyOf(data.cls, data.seat), data);
           cloudErr = false;
           cloudAt = Date.now();
-          toast2("\u53E6\u4E00\u53F0\u88DD\u7F6E\u6709\u6BD4\u8F03\u65B0\u7684\u9032\u5EA6\uFF0C\u5DF2\u8F09\u5165", 4e3);
+          toast2("另一台裝置有比較新的進度，已載入", 4e3);
           render2();
         } else {
           cloudErr = true;
           dirty = r.error !== "name";
-          if (r.error === "name") toast2("\u96F2\u7AEF\u4E0A\u9019\u500B\u73ED\u7D1A\u5EA7\u865F\u662F\u5225\u4EBA\u7684\u540D\u5B57\uFF0C\u8ACB\u767B\u51FA\u5F8C\u78BA\u8A8D\u73ED\u7D1A\u5EA7\u865F", 5e3);
+          if (r.error === "name") toast2("雲端上這個班級座號是別人的名字，請登出後確認班級座號", 5e3);
         }
       } catch (e) {
         cloudErr = true;
@@ -304,7 +304,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
   }, loading2 = function(on, msg) {
     const m = $("#modal");
     m.onclick = null;
-    m.innerHTML = on ? '<div class="mbg"><div class="mbox" style="text-align:center"><h4>\u2601\uFE0F '.concat(msg || "\u6B63\u5728\u5F9E\u96F2\u7AEF\u8F09\u5165\u9032\u5EA6\u2026", '</h4><p class="note">\u8ACB\u7A0D\u7B49\u5E7E\u79D2</p></div></div>') : "";
+    m.innerHTML = on ? '<div class="mbg"><div class="mbox" style="text-align:center"><h4>☁️ '.concat(msg || "正在從雲端載入進度…", '</h4><p class="note">請稍等幾秒</p></div></div>') : "";
     $("#app").inert = !!on;
   }, toast2 = function(m, ms = 2600) {
     const t = $("#toast");
@@ -313,7 +313,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     clearTimeout(t._h);
     t._h = setTimeout(() => t.classList.remove("show"), ms);
   }, ask2 = function(title, body, okText, cb, danger) {
-    $("#modal").innerHTML = '<div class="mbg"><div class="mbox" role="dialog" aria-modal="true"><h4>'.concat(title, "</h4><div>").concat(body, '</div><div class="acts"><button class="btn" data-m="no">\u53D6\u6D88</button><button class="btn ').concat(danger ? "pri" : "amb", '" data-m="ok">').concat(okText, "</button></div></div></div>");
+    $("#modal").innerHTML = '<div class="mbg"><div class="mbox" role="dialog" aria-modal="true"><h4>'.concat(title, "</h4><div>").concat(body, '</div><div class="acts"><button class="btn" data-m="no">取消</button><button class="btn ').concat(danger ? "pri" : "amb", '" data-m="ok">').concat(okText, "</button></div></div></div>");
     $("#modal").onclick = (e) => {
       const m = e.target.dataset.m;
       if (!m && !e.target.classList.contains("mbg")) return;
@@ -364,7 +364,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       const ok = LS.set("data:" + keyOf(data.cls, data.seat), data);
       dirty = true;
       paintStatus2();
-      if (!ok && !API) toast2("\u26A0 \u9019\u53F0\u96FB\u8166\u7121\u6CD5\u66AB\u5B58\uFF0C\u8ACB\u532F\u51FA\u5099\u4EFD");
+      if (!ok && !API) toast2("⚠ 這台電腦無法暫存，請匯出備份");
       if (now) push2();
     };
     now ? run() : saveT = setTimeout(run, 500);
@@ -373,11 +373,11 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     data.last = { where, t: Date.now() };
     save2();
   }, ta2 = function(k, label, ph, rows = 3) {
-    return '<label class="fld"><span class="lab">'.concat(label, '</span><textarea data-k="').concat(k, '" rows="').concat(rows, '" placeholder="').concat(ph || "\u9019\u984C\u6C92\u6709\u6A19\u6E96\u7B54\u6848\uFF0C\u5BEB\u4E0B\u4F60\u7684\u60F3\u6CD5", '">').concat(esc(val(k)), "</textarea>").concat(showHint(k), "</label>");
+    return '<label class="fld"><span class="lab">'.concat(label, '</span><textarea data-k="').concat(k, '" rows="').concat(rows, '" placeholder="').concat(ph || "這題沒有標準答案，寫下你的想法", '">').concat(esc(val(k)), "</textarea>").concat(showHint(k), "</label>");
   }, tx2 = function(k, label, ph) {
     return '<label class="fld"><span class="lab">'.concat(label, '</span><input type="text" data-k="').concat(k, '" value="').concat(esc(val(k)), '" placeholder="').concat(esc(ph || ""), '"></label>');
   }, pg2 = function(k) {
-    return '<label class="pg">\u{1F4D6} \u66F8\u4E2D\u9801\u78BC <input type="text" data-k="'.concat(k, '" value="').concat(esc(val(k)), '" placeholder="\u4F8B\uFF1Ap.35"></label>');
+    return '<label class="pg">📖 書中頁碼 <input type="text" data-k="'.concat(k, '" value="').concat(esc(val(k)), '" placeholder="例：p.35"></label>');
   }, chips2 = function(k, opts, multi = true) {
     const v = val(k);
     const on = (o) => multi ? Array.isArray(v) && v.includes(o) : v === o;
@@ -387,18 +387,18 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
   }, evCard2 = function(e, i) {
     const open = ui.open["e" + e.id];
     const m = +e.mood || 0;
-    const head = '<div class="evh"><b>'.concat(i + 1, ". ").concat(esc(e.title) || '<span class="empty">\uFF08\u5C1A\u672A\u547D\u540D\u7684\u4E8B\u4EF6\uFF09</span>', '</b><span class="pgl">').concat(e.stage ? esc(e.stage) + "\uFF5C" : "").concat(e.page ? esc(e.page) : "\u672A\u586B\u9801\u78BC", '</span>\n   <span class="tools noprint"><button data-a="evUp" data-i="').concat(i, '" aria-label="\u4E0A\u79FB">\u2191</button><button data-a="evDn" data-i="').concat(i, '" aria-label="\u4E0B\u79FB">\u2193</button><button data-a="evTog" data-id="').concat(e.id, '">').concat(open ? "\u6536\u5408" : "\u7DE8\u8F2F", '</button><button data-a="evDel" data-i="').concat(i, '">\u522A\u9664</button></span></div>');
-    if (!open) return '<div class="ev m'.concat(m, '">').concat(head, '<div class="sum">').concat(e.reaction ? "\u4E3B\u89D2\u53CD\u61C9\uFF1A" + esc(e.reaction) : "").concat(e.change ? "\n\u5E36\u4F86\u6539\u8B8A\uFF1A" + esc(e.change) : "", "</div></div>");
+    const head = '<div class="evh"><b>'.concat(i + 1, ". ").concat(esc(e.title) || '<span class="empty">（尚未命名的事件）</span>', '</b><span class="pgl">').concat(e.stage ? esc(e.stage) + "｜" : "").concat(e.page ? esc(e.page) : "未填頁碼", '</span>\n   <span class="tools noprint"><button data-a="evUp" data-i="').concat(i, '" aria-label="上移">↑</button><button data-a="evDn" data-i="').concat(i, '" aria-label="下移">↓</button><button data-a="evTog" data-id="').concat(e.id, '">').concat(open ? "收合" : "編輯", '</button><button data-a="evDel" data-i="').concat(i, '">刪除</button></span></div>');
+    if (!open) return '<div class="ev m'.concat(m, '">').concat(head, '<div class="sum">').concat(e.reaction ? "主角反應：" + esc(e.reaction) : "").concat(e.change ? "\n帶來改變：" + esc(e.change) : "", "</div></div>");
     const b = "s1.events.".concat(i, ".");
-    return '<div class="ev m'.concat(m, '">').concat(head, '\n   <div class="row2">').concat(tx2(b + "title", "\u4E8B\u4EF6\u540D\u7A31\uFF08\u81EA\u5DF1\u6982\u62EC\uFF09"), '<label class="fld"><span class="lab">\u5728\u6545\u4E8B\u4E2D\u7684\u4F4D\u7F6E</span><select data-k="').concat(b, 'stage"><option value="">\u8ACB\u9078\u64C7</option>').concat(STAGES.map((s) => "<option ".concat(e.stage === s ? "selected" : "", ">").concat(s, "</option>")).join(""), "</select></label></div>\n   ").concat(ta2(b + "what", "\u767C\u751F\u4E86\u4EC0\u9EBC\uFF1F\uFF08\u5169\u4E09\u53E5\u5C31\u597D\uFF09", "\u7528\u81EA\u5DF1\u7684\u8A71\u7C21\u77ED\u63CF\u8FF0", 2), "\n   ").concat(ta2(b + "reaction", "\u4E3B\u89D2\u7576\u6642\u7684\u53CD\u61C9\uFF08\u60F3\u6CD5\u3001\u60C5\u7DD2\u3001\u884C\u52D5\uFF09", "", 2), "\n   ").concat(ta2(b + "change", "\u9019\u4EF6\u4E8B\u8B93\u4ED6\u958B\u59CB\u6539\u8B8A\u4EC0\u9EBC\uFF1F\u6216\u9084\u6C92\u6539\u8B8A\uFF1F", "", 2), '\n   <div class="moodrow"><span>\u4E3B\u89D2\u7684\u5167\u5728\u72C0\u614B\uFF1A</span><input type="range" min="-2" max="2" step="1" data-k="').concat(b, 'mood" data-num="1" value="').concat(m, '" aria-label="\u5167\u5728\u72C0\u614B"><b data-moodlbl>').concat(MOOD[m + 2], "</b></div>\n   ").concat(pg2(b + "page"), "</div>");
+    return '<div class="ev m'.concat(m, '">').concat(head, '\n   <div class="row2">').concat(tx2(b + "title", "事件名稱（自己概括）"), '<label class="fld"><span class="lab">在故事中的位置</span><select data-k="').concat(b, 'stage"><option value="">請選擇</option>').concat(STAGES.map((s) => "<option ".concat(e.stage === s ? "selected" : "", ">").concat(s, "</option>")).join(""), "</select></label></div>\n   ").concat(ta2(b + "what", "發生了什麼？（兩三句就好）", "用自己的話簡短描述", 2), "\n   ").concat(ta2(b + "reaction", "主角當時的反應（想法、情緒、行動）", "", 2), "\n   ").concat(ta2(b + "change", "這件事讓他開始改變什麼？或還沒改變？", "", 2), '\n   <div class="moodrow"><span>主角的內在狀態：</span><input type="range" min="-2" max="2" step="1" data-k="').concat(b, 'mood" data-num="1" value="').concat(m, '" aria-label="內在狀態"><b data-moodlbl>').concat(MOOD[m + 2], "</b></div>\n   ").concat(pg2(b + "page"), "</div>");
   }, scView2 = function() {
     if (ui.sc) return scDetail2(ui.sc);
     const n = SCS.filter((s) => getP(data, "s4.sc.".concat(s.id, ".done"))).length;
-    return '<h3>\u4E00\u3001 \u9078\u4E00\u500B\u60C5\u5883</h3><p class="lead">\u9019\u4E9B\u662F\u570B\u4E2D\u751F\u5E38\u9047\u5230\u7684\u60C5\u6CC1\u3002\u6BCF\u500B\u60C5\u5883\u90FD\u8981<b>\u5148\u5BEB\u81EA\u5DF1\u7684\u65B9\u6CD5</b>\uFF0C\u518D\u770B\u770B\u66F8\u80FD\u7D66\u4F60\u4EC0\u9EBC\u3002<small>\uFF08\u81F3\u5C11\u5B8C\u6210 2 \u500B\uFF0C\u76EE\u524D '.concat(n, ' \u500B\uFF09</small></p>\n  <div class="scs">').concat(SCS.map((s) => {
+    return '<h3>一、 選一個情境</h3><p class="lead">這些是國中生常遇到的情況。每個情境都要<b>先寫自己的方法</b>，再看看書能給你什麼。<small>（至少完成 2 個，目前 '.concat(n, ' 個）</small></p>\n  <div class="scs">').concat(SCS.map((s) => {
       const d = getP(data, "s4.sc.".concat(s.id)) || {};
-      const title = s.id === "x" ? d.title || "\u81EA\u8A02\u60C5\u5883\uFF1A\u5BEB\u4F60\u81EA\u5DF1\u9047\u5230\u7684\u4E8B" : s.t;
+      const title = s.id === "x" ? d.title || "自訂情境：寫你自己遇到的事" : s.t;
       const k = SCQ.filter((q) => len(d[q[0]])).length;
-      return '<button class="sc '.concat(d.done ? "done" : "", '" data-a="scOpen" data-id="').concat(s.id, '"><b>').concat(esc(title), '</b><span class="st2">').concat(d.done ? "\u2705 \u5DF2\u5B8C\u6210" : k ? "\u9032\u884C\u4E2D ".concat(k, "/6") : "\u5C1A\u672A\u958B\u59CB", "</span></button>");
+      return '<button class="sc '.concat(d.done ? "done" : "", '" data-a="scOpen" data-id="').concat(s.id, '"><b>').concat(esc(title), '</b><span class="st2">').concat(d.done ? "✅ 已完成" : k ? "進行中 ".concat(k, "/6") : "尚未開始", "</span></button>");
     }).join(""), "</div>");
   }, scDetail2 = function(id) {
     const s = SCS.find((x) => x.id === id);
@@ -409,29 +409,29 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       d = getP(data, b);
     }
     const rev = PV ? 6 : Math.max(1, d.rev || 1);
-    const head = id === "x" ? "".concat(tx2(b + ".title", "\u60C5\u5883\u6A19\u984C", "")).concat(ta2(b + ".story", "\u63CF\u8FF0\u4F60\u9047\u5230\u7684\u60C5\u5883", "", 2)) : '<p class="lead"><b>'.concat(esc(s.t), '</b></p><div class="story">').concat(esc(s.story), "</div>");
+    const head = id === "x" ? "".concat(tx2(b + ".title", "情境標題", "")).concat(ta2(b + ".story", "描述你遇到的情境", "", 2)) : '<p class="lead"><b>'.concat(esc(s.t), '</b></p><div class="story">').concat(esc(s.story), "</div>");
     const qs = SCQ.slice(0, rev).map((q, i) => Q2(i + 1, q[1], q[2], ta2("".concat(b, ".").concat(q[0]), "", "", q[0] === "book" ? 2 : 3) + (q[0] === "book" ? pg2(b + ".page") : ""))).join("");
-    return '<p><button class="btn" data-a="scBack">\u2190 \u56DE\u60C5\u5883\u5927\u5EF3</button></p>'.concat(head).concat(qs, '\n  <p style="text-align:center">').concat(rev < 6 ? '<button class="btn amb" data-a="scNext" data-id="'.concat(id, '">\u4E0B\u4E00\u984C \u2192</button>') : '<button class="btn pri" data-a="scDone" data-id="'.concat(id, '">').concat(d.done ? "\u2705 \u9019\u500B\u60C5\u5883\u5DF2\u5B8C\u6210\uFF08\u53EF\u518D\u4FEE\u6539\uFF09" : "\u5B8C\u6210\u9019\u500B\u60C5\u5883", "</button>"), "</p>");
+    return '<p><button class="btn" data-a="scBack">← 回情境大廳</button></p>'.concat(head).concat(qs, '\n  <p style="text-align:center">').concat(rev < 6 ? '<button class="btn amb" data-a="scNext" data-id="'.concat(id, '">下一題 →</button>') : '<button class="btn pri" data-a="scDone" data-id="'.concat(id, '">').concat(d.done ? "✅ 這個情境已完成（可再修改）" : "完成這個情境", "</button>"), "</p>");
   }, campPoster2 = function(d) {
     const s = d.s5;
-    return '<div class="campposter"><svg viewBox="0 0 240 250" style="position:absolute;right:-10px;top:-10px;width:130px;opacity:.9" aria-hidden="true">'.concat(ART.rings, '</svg>\n  <div class="note">\u548C\u5E73\u52C7\u58EB\u6210\u9577\u8A13\u7DF4\u71DF</div><h4>').concat(esc(s.name) || "\uFF08\u6D3B\u52D5\u540D\u7A31\uFF09", "</h4><div>").concat(esc(s.who || ""), "</div>\n  <ol>").concat(s.levels.map((l) => "<li><b>".concat(esc(l.title) || "\uFF08\u95DC\u5361\uFF09", "</b>").concat(l.idea ? "\u2014" + esc(l.idea) : "", "</li>")).join(""), "</ol>\n  <div>\u5E36\u8D70\u7684\u89C0\u5FF5\uFF1A<b>").concat(esc(s.takeaway) || "\u2026\u2026", "</b></div></div>");
+    return '<div class="campposter"><svg viewBox="0 0 240 250" style="position:absolute;right:-10px;top:-10px;width:130px;opacity:.9" aria-hidden="true">'.concat(ART.rings, '</svg>\n  <div class="note">和平勇士成長訓練營</div><h4>').concat(esc(s.name) || "（活動名稱）", "</h4><div>").concat(esc(s.who || ""), "</div>\n  <ol>").concat(s.levels.map((l) => "<li><b>".concat(esc(l.title) || "（關卡）", "</b>").concat(l.idea ? "—" + esc(l.idea) : "", "</li>")).join(""), "</ol>\n  <div>帶走的觀念：<b>").concat(esc(s.takeaway) || "……", "</b></div></div>");
   }, summary2 = function(d) {
     const s1 = d.s1, s2 = d.s2, s3 = d.s3;
     const turn = s1.events.find((e) => e.id === s1.turn);
     const pages = pageIndex2(d);
-    return "<section><h4>\u6545\u4E8B\u7406\u89E3</h4><div>".concat(s1.events.length ? s1.events.map((e, i) => "".concat(i + 1, ". ").concat(esc(e.title || "\u672A\u547D\u540D"), "\uFF08").concat(esc(e.page || "\u2014"), "\uFF09")).join("<br>") : '<span class="empty">\u5C1A\u672A\u6574\u7406\u4E8B\u4EF6</span>', "</div><p>\u95DC\u9375\u8F49\u6298\uFF1A<b>").concat(esc(turn ? turn.title : "\u672A\u9078"), "</b></p></section>\n <section><h4>\u4EBA\u7269\u5206\u6790</h4><p>\u4E3B\u89D2\u7684\u8F49\u8B8A\uFF1A").concat(esc((s2.q4 || {}).from) || '<span class="empty">\u672A\u586B</span>', "</p></section>\n <section><h4>\u6838\u5FC3\u601D\u60F3</h4>").concat(nz(s3.core), "</section>\n <section><h4>\u91CD\u8981\u60C5\u7BC0\u8207\u9801\u78BC</h4><div>").concat(pages.length ? pages.slice(0, 12).map((p) => "".concat(esc(p.page), "\u3000").concat(esc(p.what))).join("<br>") : '<span class="empty">\u5C1A\u7121\u9801\u78BC</span>').concat(pages.length > 12 ? "<br>\u2026" : "", "</div></section>\n <section><h4>\u60C5\u5883\u5206\u6790</h4><div>").concat(SCS.filter((s) => getP(d, "s4.sc.".concat(s.id, ".done"))).map((s) => "\u2705 " + esc(s.id === "x" ? getP(d, "s4.sc.x.title") || "\u81EA\u8A02\u60C5\u5883" : s.t)).join("<br>") || '<span class="empty">\u5C1A\u672A\u5B8C\u6210\u60C5\u5883</span>', "</div></section>\n <section><h4>\u8A13\u7DF4\u71DF\u8A2D\u8A08</h4>").concat(campPoster2(d), "</section>");
+    return "<section><h4>故事理解</h4><div>".concat(s1.events.length ? s1.events.map((e, i) => "".concat(i + 1, ". ").concat(esc(e.title || "未命名"), "（").concat(esc(e.page || "—"), "）")).join("<br>") : '<span class="empty">尚未整理事件</span>', "</div><p>關鍵轉折：<b>").concat(esc(turn ? turn.title : "未選"), "</b></p></section>\n <section><h4>人物分析</h4><p>主角的轉變：").concat(esc((s2.q4 || {}).from) || '<span class="empty">未填</span>', "</p></section>\n <section><h4>核心思想</h4>").concat(nz(s3.core), "</section>\n <section><h4>重要情節與頁碼</h4><div>").concat(pages.length ? pages.slice(0, 12).map((p) => "".concat(esc(p.page), "　").concat(esc(p.what))).join("<br>") : '<span class="empty">尚無頁碼</span>').concat(pages.length > 12 ? "<br>…" : "", "</div></section>\n <section><h4>情境分析</h4><div>").concat(SCS.filter((s) => getP(d, "s4.sc.".concat(s.id, ".done"))).map((s) => "✅ " + esc(s.id === "x" ? getP(d, "s4.sc.x.title") || "自訂情境" : s.t)).join("<br>") || '<span class="empty">尚未完成情境</span>', "</div></section>\n <section><h4>訓練營設計</h4>").concat(campPoster2(d), "</section>");
   }, pageIndex2 = function(d) {
     const r = [];
     const add = (page, what, from) => {
       if (len(page)) r.push({ page, what, from });
     };
-    d.s1.events.forEach((e) => add(e.page, e.title || "\u4E8B\u4EF6", "\u6545\u4E8B\u7406\u89E3"));
+    d.s1.events.forEach((e) => add(e.page, e.title || "事件", "故事理解"));
     const s2 = d.s2;
-    [["q1", "\u4E3B\u89D2\u4E00\u958B\u59CB"], ["q2", "\u4E3B\u89D2\u7684\u56F0\u96E3"], ["q3", "\u8607\u683C\u62C9\u5E95\u7684\u5F15\u5C0E"], ["q4", "\u4E3B\u89D2\u7684\u6539\u8B8A"]].forEach(([k, w]) => add((s2[k] || {}).page, w, "\u4EBA\u7269\u5206\u6790"));
-    d.s3.ideas.forEach((x, i) => add(x.page, "\u89C0\u9EDE\uFF1A" + (x.title || x.quote || "").slice(0, 24), "\u601D\u60F3\u63A2\u7D22"));
-    SCS.forEach((s) => add(getP(d, "s4.sc.".concat(s.id, ".page")), "\u60C5\u5883\u5F15\u7528\uFF1A" + (getP(d, "s4.sc.".concat(s.id, ".book")) || "").slice(0, 20), "\u751F\u6D3B\u60C5\u5883"));
-    d.s5.levels.forEach((l, i) => add(l.page, "\u95DC\u5361\u53C3\u8003\uFF1A" + (l.ref || l.title || ""), "\u8A13\u7DF4\u71DF"));
-    add(d.s6.r1page, "\u6700\u6253\u52D5\u6211\u7684\uFF1A" + (d.s6.r1 || "").slice(0, 20), "\u95B1\u8B80\u5FC3\u5F97");
+    [["q1", "主角一開始"], ["q2", "主角的困難"], ["q3", "蘇格拉底的引導"], ["q4", "主角的改變"]].forEach(([k, w]) => add((s2[k] || {}).page, w, "人物分析"));
+    d.s3.ideas.forEach((x, i) => add(x.page, "觀點：" + (x.title || x.quote || "").slice(0, 24), "思想探索"));
+    SCS.forEach((s) => add(getP(d, "s4.sc.".concat(s.id, ".page")), "情境引用：" + (getP(d, "s4.sc.".concat(s.id, ".book")) || "").slice(0, 20), "生活情境"));
+    d.s5.levels.forEach((l, i) => add(l.page, "關卡參考：" + (l.ref || l.title || ""), "訓練營"));
+    add(d.s6.r1page, "最打動我的：" + (d.s6.r1 || "").slice(0, 20), "閱讀心得");
     const n = (p) => {
       const m = String(p).match(/\d+/);
       return m ? +m[0] : 9999;
@@ -443,48 +443,48 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     const turn = s1.events.find((e) => e.id === s1.turn);
     const done = Object.keys(d.done || {}).length;
     const parts = {
-      cover: () => '<div class="cover"><div class="k">\u77E5\u8B58\u738B\u95B1\u8B80\u601D\u7DAD\u8A13\u7DF4\u5BA4\u3000\u95B1\u8B80\u7B46\u8A18</div><h1>\u6DF1\u591C\u52A0\u6CB9\u7AD9\u9047\u898B\u8607\u683C\u62C9\u5E95</h1><div class="m">\u548C\u5E73\u52C7\u58EB\u6210\u9577\u8A13\u7DF4\u71DF</div>\n   <table><tr><td>\u73ED\u7D1A\u5EA7\u865F</td><td>'.concat(esc(CL(d.cls)), " ").concat(esc(d.seat), " \u865F</td></tr><tr><td>\u59D3\u540D</td><td>").concat(esc(d.name), "</td></tr><tr><td>\u95B1\u8B80\u65E5\u671F</td><td>").concat(esc(d.readDate || ""), "</td></tr><tr><td>\u5B8C\u6210\u4EFB\u52D9</td><td>").concat(done, " / 6 \u7AD9</td></tr></table></div>"),
-      story: () => '<section class="ch"><h2>\u4E00\u3001\u6545\u4E8B\u67B6\u69CB\u8207\u91CD\u8981\u4E8B\u4EF6</h2>\n   '.concat(s1.events.length ? '<table class="t"><thead><tr><th style="width:4%">#</th><th style="width:16%">\u4E8B\u4EF6</th><th style="width:9%">\u9801\u78BC</th><th>\u767C\u751F\u4E86\u4EC0\u9EBC</th><th>\u4E3B\u89D2\u7684\u53CD\u61C9</th><th>\u5E36\u4F86\u7684\u6539\u8B8A</th></tr></thead><tbody>'.concat(s1.events.map((e, i) => "<tr><td>".concat(i + 1, "</td><td>").concat(esc(e.title)).concat(e.stage ? '<br><span class="pgref">'.concat(esc(e.stage), "\uFF5C").concat(MOOD[(+e.mood || 0) + 2], "</span>") : "", "</td><td>").concat(esc(e.page), "</td><td>").concat(esc(e.what), "</td><td>").concat(esc(e.reaction), "</td><td>").concat(esc(e.change), "</td></tr>")).join(""), "</tbody></table>") : nz(""), "\n   ").concat(q("\u8B80\u4E4B\u524D\uFF0C\u6211\u731C\u4E3B\u89D2\u7F3A\u5C11\u7684\u662F", s1.pre)).concat(q("\u6210\u9577\u66F2\u7DDA\u7684\u6700\u4F4E\u9EDE", s1.curveLow)).concat(q("\u6210\u9577\u662F\u4EC0\u9EBC\u6A23\u5B50", s1.curveShape), '\n   <div class="blk"><h3>\u95DC\u9375\u8F49\u6298\uFF1A').concat(esc(turn ? turn.title : "\uFF08\u672A\u9078\uFF09")).concat(turn && turn.page ? ' <span class="pgref">'.concat(esc(turn.page), "</span>") : "", "</h3>").concat(nz(s1.turnWhy), "</div>").concat(q("\u5982\u679C\u9019\u4EF6\u4E8B\u6C92\u6709\u767C\u751F", s1.turnIf), "</section>"),
+      cover: () => '<div class="cover"><div class="k">知識王閱讀思維訓練室　閱讀筆記</div><h1>深夜加油站遇見蘇格拉底</h1><div class="m">和平勇士成長訓練營</div>\n   <table><tr><td>班級座號</td><td>'.concat(esc(CL(d.cls)), " ").concat(esc(d.seat), " 號</td></tr><tr><td>姓名</td><td>").concat(esc(d.name), "</td></tr><tr><td>閱讀日期</td><td>").concat(esc(d.readDate || ""), "</td></tr><tr><td>完成任務</td><td>").concat(done, " / 6 站</td></tr></table></div>"),
+      story: () => '<section class="ch"><h2>一、故事架構與重要事件</h2>\n   '.concat(s1.events.length ? '<table class="t"><thead><tr><th style="width:4%">#</th><th style="width:16%">事件</th><th style="width:9%">頁碼</th><th>發生了什麼</th><th>主角的反應</th><th>帶來的改變</th></tr></thead><tbody>'.concat(s1.events.map((e, i) => "<tr><td>".concat(i + 1, "</td><td>").concat(esc(e.title)).concat(e.stage ? '<br><span class="pgref">'.concat(esc(e.stage), "｜").concat(MOOD[(+e.mood || 0) + 2], "</span>") : "", "</td><td>").concat(esc(e.page), "</td><td>").concat(esc(e.what), "</td><td>").concat(esc(e.reaction), "</td><td>").concat(esc(e.change), "</td></tr>")).join(""), "</tbody></table>") : nz(""), "\n   ").concat(q("讀之前，我猜主角缺少的是", s1.pre)).concat(q("成長曲線的最低點", s1.curveLow)).concat(q("成長是什麼樣子", s1.curveShape), '\n   <div class="blk"><h3>關鍵轉折：').concat(esc(turn ? turn.title : "（未選）")).concat(turn && turn.page ? ' <span class="pgref">'.concat(esc(turn.page), "</span>") : "", "</h3>").concat(nz(s1.turnWhy), "</div>").concat(q("如果這件事沒有發生", s1.turnIf), "</section>"),
       char: () => {
         const g = (k) => s2[k] || {};
-        return '<section class="ch"><h2>\u4E8C\u3001\u4EBA\u7269\u5206\u6790\u53CA\u6210\u9577\u6B77\u7A0B</h2>\n   <div class="blk"><h3>\u4E3B\u89D2\u4E00\u958B\u59CB\uFF1A'.concat(esc(g("q1").adj), ' <span class="pgref">').concat(esc(g("q1").page || ""), "</span></h3>").concat(nz(g("q1").evidence), '<div style="margin-top:4px">\u4ED6\u600E\u9EBC\u770B\u81EA\u5DF1\uFF1A</div>').concat(nz(g("q1").self), '</div>\n   <table class="t"><tr><th style="width:50%">\u5916\u5728\u56F0\u96E3</th><th>\u5167\u5728\u56F0\u96E3</th></tr><tr><td>').concat(esc(g("q2").outer), "</td><td>").concat(esc(g("q2").inner), "</td></tr></table>").concat(q("\u771F\u6B63\u64CB\u4F4F\u4ED6\u7684\u56F0\u96E3", g("q2").harder), '\n   <div class="blk"><h3>\u8607\u683C\u62C9\u5E95\u7684\u5F15\u5C0E\u65B9\u5F0F</h3><div>').concat((g("q3").ways || []).map(esc).join("\u3001") || "\uFF08\u672A\u9078\uFF09", '</div></div>\n   <div class="blk"><h3>\u5370\u8C61\u6700\u6DF1\u7684\u5F15\u5C0E <span class="pgref">').concat(esc(g("q3").page || ""), "</span></h3>").concat(nz(g("q3").example), "</div>").concat(q("\u70BA\u4EC0\u9EBC\u4E0D\u76F4\u63A5\u544A\u8A34\u7B54\u6848", g("q3").why), '\n   <div class="blk"><h3>\u4E3B\u89D2\u7684\u8F49\u8B8A <span class="pgref">').concat(esc(g("q4").page || ""), "</span></h3>").concat(nz(g("q4").from)).concat(nz(g("q4").what), '</div>\n   <div class="blk"><h3>\u8607\u683C\u62C9\u5E95\u662F\u597D\u8001\u5E2B\u55CE\uFF1F\u2014\u2014').concat(esc(g("q5").agree || "\u672A\u9078"), "</h3>").concat(nz(g("q5").reason), "</div>").concat(q("\u6211\u751F\u6D3B\u4E2D\u7684\u300C\u8607\u683C\u62C9\u5E95\u300D", g("q5").life), "</section>");
+        return '<section class="ch"><h2>二、人物分析及成長歷程</h2>\n   <div class="blk"><h3>主角一開始：'.concat(esc(g("q1").adj), ' <span class="pgref">').concat(esc(g("q1").page || ""), "</span></h3>").concat(nz(g("q1").evidence), '<div style="margin-top:4px">他怎麼看自己：</div>').concat(nz(g("q1").self), '</div>\n   <table class="t"><tr><th style="width:50%">外在困難</th><th>內在困難</th></tr><tr><td>').concat(esc(g("q2").outer), "</td><td>").concat(esc(g("q2").inner), "</td></tr></table>").concat(q("真正擋住他的困難", g("q2").harder), '\n   <div class="blk"><h3>蘇格拉底的引導方式</h3><div>').concat((g("q3").ways || []).map(esc).join("、") || "（未選）", '</div></div>\n   <div class="blk"><h3>印象最深的引導 <span class="pgref">').concat(esc(g("q3").page || ""), "</span></h3>").concat(nz(g("q3").example), "</div>").concat(q("為什麼不直接告訴答案", g("q3").why), '\n   <div class="blk"><h3>主角的轉變 <span class="pgref">').concat(esc(g("q4").page || ""), "</span></h3>").concat(nz(g("q4").from)).concat(nz(g("q4").what), '</div>\n   <div class="blk"><h3>蘇格拉底是好老師嗎？——').concat(esc(g("q5").agree || "未選"), "</h3>").concat(nz(g("q5").reason), "</div>").concat(q("我生活中的「蘇格拉底」", g("q5").life), "</section>");
       },
-      core: () => '<section class="ch"><h2>\u4E09\u3001\u6838\u5FC3\u601D\u60F3\u8207\u91CD\u8981\u60C5\u7BC0</h2>'.concat(q("\u672C\u66F8\u6838\u5FC3\u601D\u60F3\uFF08\u6211\u7684\u7D50\u8AD6\uFF09", s3.core), '\n   <div class="blk"><h3>\u4E09\u500B\u89C0\u9EDE\u7684\u95DC\u4FC2\uFF1A').concat(esc(s3.rel || ""), "</h3>").concat(nz(s3.link), "</div>").concat(q("\u6211\u540C\u610F\u55CE\uFF1F\u5B83\u7684\u9650\u5236", s3.agreeWhy), '\n   <div class="blk"><h3>\u652F\u6490\u6838\u5FC3\u601D\u60F3\u7684\u91CD\u8981\u60C5\u7BC0</h3><div>').concat(turn ? "\u95DC\u9375\u8F49\u6298\uFF1A".concat(esc(turn.title), "\uFF08").concat(esc(turn.page || "\u2014"), "\uFF09<br>") : "").concat(s3.ideas.map((x, i) => len(x.context) ? "\u89C0\u9EDE".concat(i + 1, "\u60C5\u5883\uFF1A").concat(esc(x.context), "\uFF08").concat(esc(x.page || "\u2014"), "\uFF09") : "").filter(Boolean).join("<br>"), "</div></div></section>"),
+      core: () => '<section class="ch"><h2>三、核心思想與重要情節</h2>'.concat(q("本書核心思想（我的結論）", s3.core), '\n   <div class="blk"><h3>三個觀點的關係：').concat(esc(s3.rel || ""), "</h3>").concat(nz(s3.link), "</div>").concat(q("我同意嗎？它的限制", s3.agreeWhy), '\n   <div class="blk"><h3>支撐核心思想的重要情節</h3><div>').concat(turn ? "關鍵轉折：".concat(esc(turn.title), "（").concat(esc(turn.page || "—"), "）<br>") : "").concat(s3.ideas.map((x, i) => len(x.context) ? "觀點".concat(i + 1, "情境：").concat(esc(x.context), "（").concat(esc(x.page || "—"), "）") : "").filter(Boolean).join("<br>"), "</div></div></section>"),
       index: () => {
         const P2 = pageIndex2(d);
-        return '<section class="ch"><h2>\u56DB\u3001\u66F8\u4E2D\u91CD\u8981\u89C0\u9EDE\u53CA\u9801\u78BC\u7D22\u5F15</h2>\n   '.concat(s3.ideas.map((x, i) => '<div class="blk"><h3>\u89C0\u9EDE '.concat(i + 1, "\uFF1A").concat(esc(x.title || ""), ' <span class="pgref">').concat(esc(x.page || ""), '</span></h3><table class="t"><tr><th style="width:22%">\u91CD\u8981\u8A9E\u53E5\uFF0F\u6982\u62EC</th><td>').concat(esc(x.quote), "</td></tr><tr><th>\u51FA\u73FE\u60C5\u5883</th><td>").concat(esc(x.context), '</td></tr><tr><th>\u6211\u7684\u7406\u89E3</th><td style="white-space:pre-wrap">').concat(esc(x.mine), "</td></tr></table></div>")).join(""), "\n   <h3>\u9801\u78BC\u7D22\u5F15\uFF08\u4F9D\u9801\u78BC\u6392\u5E8F\uFF09</h3>").concat(P2.length ? '<table class="t"><thead><tr><th style="width:14%">\u9801\u78BC</th><th>\u5167\u5BB9</th><th style="width:18%">\u51FA\u81EA</th></tr></thead><tbody>'.concat(P2.map((p) => "<tr><td>".concat(esc(p.page), "</td><td>").concat(esc(p.what), "</td><td>").concat(esc(p.from), "</td></tr>")).join(""), "</tbody></table>") : nz(""), "</section>");
+        return '<section class="ch"><h2>四、書中重要觀點及頁碼索引</h2>\n   '.concat(s3.ideas.map((x, i) => '<div class="blk"><h3>觀點 '.concat(i + 1, "：").concat(esc(x.title || ""), ' <span class="pgref">').concat(esc(x.page || ""), '</span></h3><table class="t"><tr><th style="width:22%">重要語句／概括</th><td>').concat(esc(x.quote), "</td></tr><tr><th>出現情境</th><td>").concat(esc(x.context), '</td></tr><tr><th>我的理解</th><td style="white-space:pre-wrap">').concat(esc(x.mine), "</td></tr></table></div>")).join(""), "\n   <h3>頁碼索引（依頁碼排序）</h3>").concat(P2.length ? '<table class="t"><thead><tr><th style="width:14%">頁碼</th><th>內容</th><th style="width:18%">出自</th></tr></thead><tbody>'.concat(P2.map((p) => "<tr><td>".concat(esc(p.page), "</td><td>").concat(esc(p.what), "</td><td>").concat(esc(p.from), "</td></tr>")).join(""), "</tbody></table>") : nz(""), "</section>");
       },
       scene: () => {
         const L = SCS.filter((s) => {
           const x = getP(d, "s4.sc.".concat(s.id));
           return x && SCQ.some((q2) => len(x[q2[0]]));
         });
-        return '<section class="ch"><h2>\u4E94\u3001\u60C5\u5883\u5206\u6790\u8207\u89E3\u6C7A\u65B9\u6CD5</h2>\n   '.concat(L.length ? L.map((s) => {
+        return '<section class="ch"><h2>五、情境分析與解決方法</h2>\n   '.concat(L.length ? L.map((s) => {
           const x = getP(d, "s4.sc.".concat(s.id));
-          return '<div class="blk"><h3>'.concat(esc(s.id === "x" ? x.title || "\u81EA\u8A02\u60C5\u5883" : s.t)).concat(x.done ? "" : "\uFF08\u672A\u5B8C\u6210\uFF09", "</h3>").concat(s.id === "x" ? len(x.story) ? '<div class="pgref">'.concat(esc(x.story), "</div>") : "" : '<div class="pgref">'.concat(esc(s.story), "</div>"), '\n   <table class="t">').concat(SCQ.map((q2) => '<tr><th style="width:26%">'.concat(q2[1].split("\uFF1F")[0].split("\uFF0C")[0], '</th><td style="white-space:pre-wrap">').concat(esc(x[q2[0]])).concat(q2[0] === "book" && x.page ? "\uFF08".concat(esc(x.page), "\uFF09") : "", "</td></tr>")).join(""), "</table></div>");
+          return '<div class="blk"><h3>'.concat(esc(s.id === "x" ? x.title || "自訂情境" : s.t)).concat(x.done ? "" : "（未完成）", "</h3>").concat(s.id === "x" ? len(x.story) ? '<div class="pgref">'.concat(esc(x.story), "</div>") : "" : '<div class="pgref">'.concat(esc(s.story), "</div>"), '\n   <table class="t">').concat(SCQ.map((q2) => '<tr><th style="width:26%">'.concat(q2[1].split("？")[0].split("，")[0], '</th><td style="white-space:pre-wrap">').concat(esc(x[q2[0]])).concat(q2[0] === "book" && x.page ? "（".concat(esc(x.page), "）") : "", "</td></tr>")).join(""), "</table></div>");
         }).join("") : nz(""), "</section>");
       },
-      camp: () => '<section class="ch"><h2>\u516D\u3001\u548C\u5E73\u52C7\u58EB\u6210\u9577\u8A13\u7DF4\u71DF\u4F01\u756B</h2>\n   <table class="t"><tr><th style="width:22%">\u6D3B\u52D5\u540D\u7A31</th><td>'.concat(esc(s5.name), "</td></tr><tr><th>\u53C3\u52A0\u5C0D\u8C61</th><td>").concat(esc(s5.who), '</td></tr><tr><th>\u6D3B\u52D5\u76EE\u7684</th><td style="white-space:pre-wrap">').concat(esc(s5.purpose), "</td></tr></table>\n   ").concat(s5.levels.map((l, i) => '<div class="blk"><table class="t"><tr><th colspan="2">\u7B2C '.concat(i + 1, " \u95DC\uFF1A").concat(esc(l.title), '</th></tr><tr><th style="width:22%">\u64CD\u4F5C\u65B9\u5F0F</th><td style="white-space:pre-wrap">').concat(esc(l.how), "</td></tr><tr><th>\u5C0D\u61C9\u66F8\u4E2D\u601D\u60F3</th><td>").concat(esc(l.idea), "</td></tr><tr><th>\u53C3\u8003\u60C5\u7BC0\uFF0F\u9801\u78BC</th><td>").concat(esc(l.ref), " ").concat(esc(l.page), "</td></tr></table></div>")).join(""), "\n   ").concat(q("\u5E0C\u671B\u53C3\u52A0\u8005\u5E36\u8D70\u7684\u89C0\u5FF5", s5.takeaway)).concat(q("\u5982\u679C\u53C3\u52A0\u8005\u4E0D\u6295\u5165\uFF0C\u6211\u6703\u9019\u6A23\u8ABF\u6574", s5.risk), "</section>"),
-      refl: () => '<section class="ch"><h2>\u4E03\u3001\u6211\u7684\u95B1\u8B80\u53CD\u601D</h2><div class="blk"><h3>\u6700\u6253\u52D5\u6211\u7684\u4E00\u53E5\u8A71\u6216\u756B\u9762 <span class="pgref">'.concat(esc(s6.r1page || ""), "</span></h3>").concat(nz(s6.r1), "</div>").concat(q("\u6211\u6539\u8B8A\u7684\u60F3\u6CD5", s6.r2)).concat(q("\u6211\u60F3\u5BE6\u8E10\u7684\u4E00\u4EF6\u4E8B", s6.r3)).concat(q("\u5B8C\u6574\u95B1\u8B80\u5FC3\u5F97", s6.whole), "</section>")
+      camp: () => '<section class="ch"><h2>六、和平勇士成長訓練營企畫</h2>\n   <table class="t"><tr><th style="width:22%">活動名稱</th><td>'.concat(esc(s5.name), "</td></tr><tr><th>參加對象</th><td>").concat(esc(s5.who), '</td></tr><tr><th>活動目的</th><td style="white-space:pre-wrap">').concat(esc(s5.purpose), "</td></tr></table>\n   ").concat(s5.levels.map((l, i) => '<div class="blk"><table class="t"><tr><th colspan="2">第 '.concat(i + 1, " 關：").concat(esc(l.title), '</th></tr><tr><th style="width:22%">操作方式</th><td style="white-space:pre-wrap">').concat(esc(l.how), "</td></tr><tr><th>對應書中思想</th><td>").concat(esc(l.idea), "</td></tr><tr><th>參考情節／頁碼</th><td>").concat(esc(l.ref), " ").concat(esc(l.page), "</td></tr></table></div>")).join(""), "\n   ").concat(q("希望參加者帶走的觀念", s5.takeaway)).concat(q("如果參加者不投入，我會這樣調整", s5.risk), "</section>"),
+      refl: () => '<section class="ch"><h2>七、我的閱讀反思</h2><div class="blk"><h3>最打動我的一句話或畫面 <span class="pgref">'.concat(esc(s6.r1page || ""), "</span></h3>").concat(nz(s6.r1), "</div>").concat(q("我改變的想法", s6.r2)).concat(q("我想實踐的一件事", s6.r3)).concat(q("完整閱讀心得", s6.whole), "</section>")
     };
     return '<div class="doc '.concat(newpage ? "newpage" : "", '">').concat(SECS.filter((s) => sel.includes(s[0])).map((s) => parts[s[0]]()).join(""), "</div>");
   }, header2 = function(route3) {
-    const pv = PV ? '<div class="pvbar sans"><b>\u{1F440} \u9810\u89BD\u6A21\u5F0F\uFF08\u4E0D\u6703\u4FDD\u5B58\uFF09</b>'.concat([1, 2, 3, 4, 5, 6].map((n) => '<button data-go="s'.concat(n, '" class="').concat(route3 === "s" + n ? "on" : "", '">').concat(n, " ").concat(SINFO[n][1], "</button>")).join(""), '<button data-go="notes" class="').concat(route3 === "notes" ? "on" : "", '">\u95B1\u8B80\u7B46\u8A18</button><button data-a="pvClear">\u6E05\u7A7A\u9810\u89BD</button><button data-a="pvExit">\u96E2\u958B\u9810\u89BD</button></div>') : "";
-    $("#top").innerHTML = '<div class="top sans"><button class="brand" data-go=""><span class="dot">\u77E5</span>\u77E5\u8B58\u738B\u95B1\u8B80\u601D\u7DAD\u8A13\u7DF4\u5BA4</button><div class="who">'.concat(data && !PV ? "<span>\u95B1\u8B80\u8005\uFF1A<b>".concat(esc(who(data)), '</b></span><button class="tbtn" data-go="notes">\u6211\u7684\u95B1\u8B80\u7B46\u8A18</button><button class="tbtn" data-a="logout">\u767B\u51FA</button>') : "", '<a class="tbtn" href="plan.html" style="text-decoration:none;display:inline-flex;align-items:center">\u{1F4C4} \u4F01\u5283\u66F8</a>').concat(route3 !== "" ? '<button class="tbtn" data-go="">\u{1F3E0} \u56DE\u4E3B\u756B\u9762</button>' : "", "</div></div>").concat(pv);
+    const pv = PV ? '<div class="pvbar sans"><b>👀 預覽模式（不會保存）</b>'.concat([1, 2, 3, 4, 5, 6].map((n) => '<button data-go="s'.concat(n, '" class="').concat(route3 === "s" + n ? "on" : "", '">').concat(n, " ").concat(SINFO[n][1], "</button>")).join(""), '<button data-go="notes" class="').concat(route3 === "notes" ? "on" : "", '">閱讀筆記</button><button data-a="pvClear">清空預覽</button><button data-a="pvExit">離開預覽</button></div>') : "";
+    $("#top").innerHTML = '<div class="top sans"><button class="brand" data-go=""><span class="dot">知</span>知識王閱讀思維訓練室</button><div class="who">'.concat(data && !PV ? "<span>閱讀者：<b>".concat(esc(who(data)), '</b></span><button class="tbtn" data-go="notes">我的閱讀筆記</button><button class="tbtn" data-a="logout">登出</button>') : "", '<a class="tbtn" href="plan.html" style="text-decoration:none;display:inline-flex;align-items:center">📄 企劃書</a>').concat(route3 !== "" ? '<button class="tbtn" data-go="">🏠 回主畫面</button>' : "", "</div></div>").concat(pv);
   }, home2 = function() {
     const last = data && data.last;
     const id = data || LS.get("lastid") || {};
-    const where = last ? last.where === "notes" ? "\u6211\u7684\u95B1\u8B80\u7B46\u8A18" : "\u7B2C".concat(last.where.s, "\u7AD9 ").concat(SINFO[last.where.s][1], "\u30FB").concat((STATIONS[last.where.s].steps[last.where.step] || {}).t || "") : "";
-    return '<section class="hero"><div>\n  <span class="vol">\u7B2C\u4E00\u518A</span><h1>\u77E5\u8B58\u738B\u95B1\u8B80\u601D\u7DAD\u8A13\u7DF4\u5BA4</h1><p class="book">\u6DF1\u591C\u52A0\u6CB9\u7AD9\u9047\u898B\u8607\u683C\u62C9\u5E95</p><p class="mission">\u4EFB\u52D9\uFF1A\u548C\u5E73\u52C7\u58EB\u6210\u9577\u8A13\u7DF4\u71DF</p>\n  <div class="namebox"><div class="idrow"><label>\u73ED\u7D1A<input id="cls" type="text" maxlength="10" placeholder="\u4F8B\uFF1A801" value="'.concat(esc(id.cls || ""), '"></label><label>\u5EA7\u865F<input id="seat" type="text" inputmode="numeric" maxlength="2" placeholder="1\uFF5E60" value="').concat(esc(id.seat || ""), '"></label><label>\u59D3\u540D<input id="nm" type="text" maxlength="20" placeholder="\u4F60\u7684\u59D3\u540D" value="').concat(esc(id.name || ""), '"></label></div>\n   ').concat(data ? '<div class="welcome">\u6B61\u8FCE\u56DE\u4F86\uFF0C'.concat(esc(who(data)), "\u3002\u5DF2\u5B8C\u6210 ").concat(Object.keys(data.done).length, " / 6 \u7AD9\u3002").concat(API ? "\u2601\uFE0F \u9032\u5EA6\u5B58\u5728\u96F2\u7AEF\uFF0C\u63DB\u96FB\u8166\u8F38\u5165\u540C\u6A23\u7684\u73ED\u7D1A\u3001\u5EA7\u865F\u3001\u59D3\u540D\u5C31\u80FD\u63A5\u8457\u505A\u3002" : "", "</div>") : '<div class="welcome">'.concat(API ? "\u586B\u597D\u73ED\u7D1A\u3001\u5EA7\u865F\u3001\u59D3\u540D\u5C31\u80FD\u958B\u59CB\u3002\u9032\u5EA6\u6703\u81EA\u52D5\u5B58\u5230\u96F2\u7AEF\uFF0C\u63DB\u96FB\u8166\u4E5F\u80FD\u63A5\u8457\u505A\u3002" : "\u586B\u597D\u73ED\u7D1A\u3001\u5EA7\u865F\u3001\u59D3\u540D\u5C31\u80FD\u958B\u59CB\u3002\u6BCF\u500B\u4EBA\u7684\u8CC7\u6599\u5206\u958B\u4FDD\u5B58\u5728\u9019\u53F0\u96FB\u8166\u3002", "</div>"), "\n   ").concat(last ? '<div class="lastpin">\u{1F4CC} \u4E0A\u6B21\uFF08'.concat(dt(last.t), "\uFF09\u505A\u5230\uFF1A").concat(esc(where), "</div>") : "", '\n   <div class="bigbtns"><button class="btn pri big" data-a="start">\u958B\u59CB\u95B1\u8B80</button><div class="row2"><button class="btn" data-a="resume">\u7E7C\u7E8C\u4E0A\u6B21\u9032\u5EA6</button><button class="btn" data-a="mynotes">\u6211\u7684\u95B1\u8B80\u7B46\u8A18</button></div></div>\n   <div class="minilinks sans"><button data-a="export">\u532F\u51FA\u6211\u7684\u5099\u4EFD\uFF08JSON\uFF09</button>').concat(API ? "" : '<button data-a="import">\u532F\u5165\u5099\u4EFD</button>').concat(data ? '<button data-a="logout">\u767B\u51FA\uFF0F\u63DB\u4EBA</button>' : "", '<button data-go="teacher">\u8001\u5E2B\u5165\u53E3</button><a href="plan.html" style="color:var(--night3);padding:6px 0">\u57F9\u8A13\u4F01\u5283\u66F8</a></div></div>\n </div>').concat(poster2("pump", tagT2([["\u66F8\u540D", "\u6DF1\u591C\u52A0\u6CB9\u7AD9\u9047\u898B\u8607\u683C\u62C9\u5E95"], ["\u4EFB\u52D9", "\u548C\u5E73\u52C7\u58EB\u6210\u9577\u8A13\u7DF4\u71DF"], ["\u6642\u9593", "\u51CC\u6668\u4E09\u9EDE\u7684\u601D\u8003"]], "right:5%;bottom:8%"), 46, 46), '</section>\n <section class="shelf" id="shelf"><h2>\u66F8\u6AC3\uFF5C\u516D\u518A\u95B1\u8B80\u4EFB\u52D9</h2><p class="sub">\u6BCF\u4E00\u518A\u90FD\u6709\u81EA\u5DF1\u7684\u4EFB\u52D9\u8207\u95B1\u8B80\u7B46\u8A18\uFF0C\u9032\u5EA6\u5206\u958B\u4FDD\u5B58\u3002</p><a class="planlink" href="plan.html"><b>\u{1F4C4} 115\u5B78\u5E74\u5EA6\u95B1\u8B80\u77E5\u8B58\u738B\u7AF6\u8CFD\u5B78\u751F\u57F9\u8A13\u4F01\u5283\u66F8</b><span>\u8A08\u756B\u76EE\u7684\u30FB\u57F9\u8A13\u5C0D\u8C61\u30FB\u516D\u672C\u66F8\u76EE\u8207\u4EFB\u52D9\u30FB\u5BE6\u65BD\u65B9\u5F0F\u30FB\u9032\u7A0B\u8207\u6210\u679C\u8A55\u4F30\u3000\u2192</span></a><div class="books">').concat(SHELF.map((b, i) => {
+    const where = last ? last.where === "notes" ? "我的閱讀筆記" : "第".concat(last.where.s, "站 ").concat(SINFO[last.where.s][1], "・").concat((STATIONS[last.where.s].steps[last.where.step] || {}).t || "") : "";
+    return '<section class="hero"><div>\n  <span class="vol">第一冊</span><h1>知識王閱讀思維訓練室</h1><p class="book">深夜加油站遇見蘇格拉底</p><p class="mission">任務：和平勇士成長訓練營</p>\n  <div class="namebox"><div class="idrow"><label>班級<input id="cls" type="text" maxlength="10" placeholder="例：801" value="'.concat(esc(id.cls || ""), '"></label><label>座號<input id="seat" type="text" inputmode="numeric" maxlength="2" placeholder="1～60" value="').concat(esc(id.seat || ""), '"></label><label>姓名<input id="nm" type="text" maxlength="20" placeholder="你的姓名" value="').concat(esc(id.name || ""), '"></label></div>\n   ').concat(data ? '<div class="welcome">歡迎回來，'.concat(esc(who(data)), "。已完成 ").concat(Object.keys(data.done).length, " / 6 站。").concat(API ? "☁️ 進度存在雲端，換電腦輸入同樣的班級、座號、姓名就能接著做。" : "", "</div>") : '<div class="welcome">'.concat(API ? "填好班級、座號、姓名就能開始。進度會自動存到雲端，換電腦也能接著做。" : "填好班級、座號、姓名就能開始。每個人的資料分開保存在這台電腦。", "</div>"), "\n   ").concat(last ? '<div class="lastpin">📌 上次（'.concat(dt(last.t), "）做到：").concat(esc(where), "</div>") : "", '\n   <div class="bigbtns"><button class="btn pri big" data-a="start">開始閱讀</button><div class="row2"><button class="btn" data-a="resume">繼續上次進度</button><button class="btn" data-a="mynotes">我的閱讀筆記</button></div></div>\n   <div class="minilinks sans"><button data-a="export">匯出我的備份（JSON）</button>').concat(API ? "" : '<button data-a="import">匯入備份</button>').concat(data ? '<button data-a="logout">登出／換人</button>' : "", '<button data-go="teacher">老師入口</button><a href="plan.html" style="color:var(--night3);padding:6px 0">培訓企劃書</a></div></div>\n </div>').concat(poster2("pump", tagT2([["書名", "深夜加油站遇見蘇格拉底"], ["任務", "和平勇士成長訓練營"], ["時間", "凌晨三點的思考"]], "right:5%;bottom:8%"), 46, 46), '</section>\n <section class="shelf" id="shelf"><h2>書櫃｜六冊閱讀任務</h2><p class="sub">每一冊都有自己的任務與閱讀筆記，進度分開保存。</p><a class="planlink" href="plan.html"><b>📄 115學年度閱讀知識王競賽學生培訓企劃書</b><span>計畫目的・培訓對象・六本書目與任務・實施方式・進程與成果評估　→</span></a><div class="books">').concat(SHELF.map((b, i) => {
       const id2 = data || LS.get("lastid");
       const d = i ? id2 && LS.get("bk:" + b[0] + ":" + id2.cls + "|" + id2.seat) : data;
       const n = d && d.name === (id2 || {}).name ? Object.keys(d.done || {}).length : 0;
       const tot = i ? 5 : 6;
-      return '<a class="bk '.concat(i ? "" : "cur", '" href="').concat(i ? "book.html?v=9#" + b[0] : "#", '" ').concat(i ? "" : 'data-go=""', '><span class="no">').concat(b[1], "</span><b>").concat(b[2], "</b><span>").concat(b[3], '</span><span class="pr">').concat(i ? "" : "\u76EE\u524D\u5728\u9019\u672C\u30FB").concat(n ? "\u5DF2\u5B8C\u6210 ".concat(n, " / ").concat(tot, " \u7AD9") : "\u5C1A\u672A\u958B\u59CB", '</span><i style="width:').concat(n / tot * 100, '%"></i></a>');
-    }).join(""), '</div></section>\n <section class="map"><h2>\u7B2C\u4E00\u518A\uFF5C\u516D\u7AD9\u4EFB\u52D9\u5730\u5716</h2><p class="sub">\u5EFA\u8B70\u4F9D\u5E8F\u5B8C\u6210\uFF1B\u6BCF\u4E00\u7AD9\u90FD\u53EF\u4EE5\u96A8\u6642\u56DE\u4F86\u4FEE\u6539\u3002</p><div class="stations">').concat([1, 2, 3, 4, 5, 6].map((n) => {
+      return '<a class="bk '.concat(i ? "" : "cur", '" href="').concat(i ? "book.html?v=9#" + b[0] : "#", '" ').concat(i ? "" : 'data-go=""', '><span class="no">').concat(b[1], "</span><b>").concat(b[2], "</b><span>").concat(b[3], '</span><span class="pr">').concat(i ? "" : "目前在這本・").concat(n ? "已完成 ".concat(n, " / ").concat(tot, " 站") : "尚未開始", '</span><i style="width:').concat(n / tot * 100, '%"></i></a>');
+    }).join(""), '</div></section>\n <section class="map"><h2>第一冊｜六站任務地圖</h2><p class="sub">建議依序完成；每一站都可以隨時回來修改。</p><div class="stations">').concat([1, 2, 3, 4, 5, 6].map((n) => {
       const dn = data && data.done[n];
-      return '<button class="st" data-go="s'.concat(n, '">').concat(poster2(SINFO[n][0], tagT2([["\u7AD9\u5225", "\u7B2C" + "\u4E00\u4E8C\u4E09\u56DB\u4E94\u516D"[n - 1] + "\u7AD9"], ["\u4EFB\u52D9", SINFO[n][1]]], "right:4%;bottom:6%"), 40, 40), '<span class="cap"><span class="no">\u7B2C ').concat(n, ' \u7AD9</span><span class="nm">').concat(SINFO[n][1], '</span><span class="stat ').concat(dn ? "done" : "", '">').concat(dn ? "\u2705 \u5DF2\u9001\u51FA " + dt(dn) : SINFO[n][2], "</span></span></button>");
-    }).join(""), '</div>\n <div class="howto"><b>\u600E\u9EBC\u4F7F\u7528</b><ol><li>\u8B80\u5BE6\u9AD4\u66F8\uFF0C\u8B80\u5B8C\u4E00\u6BB5\u5C31\u56DE\u4F86\u505A\u5C0D\u61C9\u7684\u4EFB\u52D9\u3002</li><li>\u6BCF\u4E00\u9801\u5BEB\u5B8C\u6309\u300C\u4E0B\u4E00\u6B65\u300D\uFF1B\u6574\u7AD9\u5BEB\u5B8C\u6309\u6700\u4E0B\u9762\u7684\u300C\u2705 \u9001\u51FA\u9019\u4E00\u7AD9\u300D\u3002</li><li>').concat(API ? "\u5167\u5BB9\u6703\u81EA\u52D5\u5B58\u5230\u96F2\u7AEF\uFF1B\u63DB\u96FB\u8166\u6642\u8F38\u5165\u540C\u6A23\u7684\u73ED\u7D1A\u3001\u5EA7\u865F\u3001\u59D3\u540D\u5C31\u80FD\u63A5\u8457\u505A\u3002" : "\u5167\u5BB9\u6703\u81EA\u52D5\u66AB\u5B58\u5728\u9019\u53F0\u96FB\u8166\uFF1B\u63DB\u96FB\u8166\u524D\u8ACB\u300C\u532F\u51FA\u6211\u7684\u5099\u4EFD\u300D\u3002", "</li><li>\u516D\u7AD9\u5B8C\u6210\u5F8C\uFF0C\u5230\u300C\u6211\u7684\u95B1\u8B80\u7B46\u8A18\u300D\u5217\u5370\u6216\u53E6\u5B58 PDF\uFF0C\u5E36\u53BB\u6BD4\u8CFD\u3002</li></ol></div></section>");
+      return '<button class="st" data-go="s'.concat(n, '">').concat(poster2(SINFO[n][0], tagT2([["站別", "第" + "一二三四五六"[n - 1] + "站"], ["任務", SINFO[n][1]]], "right:4%;bottom:6%"), 40, 40), '<span class="cap"><span class="no">第 ').concat(n, ' 站</span><span class="nm">').concat(SINFO[n][1], '</span><span class="stat ').concat(dn ? "done" : "", '">').concat(dn ? "✅ 已送出 " + dt(dn) : SINFO[n][2], "</span></span></button>");
+    }).join(""), '</div>\n <div class="howto"><b>怎麼使用</b><ol><li>讀實體書，讀完一段就回來做對應的任務。</li><li>每一頁寫完按「下一步」；整站寫完按最下面的「✅ 送出這一站」。</li><li>').concat(API ? "內容會自動存到雲端；換電腦時輸入同樣的班級、座號、姓名就能接著做。" : "內容會自動暫存在這台電腦；換電腦前請「匯出我的備份」。", "</li><li>六站完成後，到「我的閱讀筆記」列印或另存 PDF，帶去比賽。</li></ol></div></section>");
   }, stationView2 = function(n) {
     var _a;
     const S = STATIONS[n];
@@ -493,7 +493,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     const last = st === S.steps.length - 1;
     const dn = data.done[n];
     const filled = (i) => (S.req || []).filter((r) => r.s === i).some((r) => len(Array.isArray(val(r.k)) ? val(r.k).join("") : val(r.k)));
-    return '<div class="sheet"><div class="shead">'.concat(poster2(SINFO[n][0], "", 40, 40), '<div><div class="no">\u7B2C ').concat(n, " \u7AD9</div><h2>").concat(SINFO[n][1], '</h2><p class="goal">').concat(SINFO[n][2], '</p>\n   <div class="steps">').concat(S.steps.map((s, i) => '<button data-a="step" data-i="'.concat(i, '" class="').concat(i === st ? "cur" : filled(i) ? "fill" : "", '">').concat(i + 1, " ").concat(s.t, "</button>")).join(""), '</div></div></div>\n  <div class="paper" id="paper">').concat(dn ? '<div class="donebar">\u2705 \u9019\u4E00\u7AD9\u5DF2\u5728 '.concat(dt(dn), " \u9001\u51FA\u3002\u4ECD\u7136\u53EF\u4EE5\u4FEE\u6539\uFF0C\u6539\u5B8C\u518D\u6309\u4E00\u6B21\u9001\u51FA\u3002</div>") : "").concat(S.steps[st].r(), "\n   ").concat(last && !(n === 4 && ui.sc) ? '<div class="submitzone"><div class="how">\u2460 \u6BCF\u4E00\u984C\u5BEB\u597D \u2461 \u6309\u4E0B\u9762\u7684\u300C\u9001\u51FA\u9019\u4E00\u7AD9\u300D \u2462 \u770B\u5230\u300C\u5DF2\u9001\u51FA\u300D\u624D\u7B97\u5B8C\u6210</div><button class="btn pri big" data-a="submit" data-n="'.concat(n, '">\u2705 \u9001\u51FA\u9019\u4E00\u7AD9</button><div class="msg" id="smsg"></div></div>') : "", '</div>\n  <div class="nav sans"><button class="btn" data-a="prev" ').concat(st === 0 ? "disabled" : "", '>\u2190 \u4E0A\u4E00\u6B65</button><span class="savestat">').concat(statusText2(), "</span>").concat(last ? n < 6 ? '<button class="btn amb" data-go="s'.concat(n + 1, '">\u524D\u5F80\u7B2C ').concat(n + 1, " \u7AD9 \u2192</button>") : '<button class="btn amb" data-a="mynotes">\u7522\u751F\u6211\u7684\u95B1\u8B80\u7B46\u8A18 \u2192</button>' : '<button class="btn amb" data-a="next">\u4E0B\u4E00\u6B65 \u2192</button>', "</div></div>");
+    return '<div class="sheet"><div class="shead">'.concat(poster2(SINFO[n][0], "", 40, 40), '<div><div class="no">第 ').concat(n, " 站</div><h2>").concat(SINFO[n][1], '</h2><p class="goal">').concat(SINFO[n][2], '</p>\n   <div class="steps">').concat(S.steps.map((s, i) => '<button data-a="step" data-i="'.concat(i, '" class="').concat(i === st ? "cur" : filled(i) ? "fill" : "", '">').concat(i + 1, " ").concat(s.t, "</button>")).join(""), '</div></div></div>\n  <div class="paper" id="paper">').concat(dn ? '<div class="donebar">✅ 這一站已在 '.concat(dt(dn), " 送出。仍然可以修改，改完再按一次送出。</div>") : "").concat(S.steps[st].r(), "\n   ").concat(last && !(n === 4 && ui.sc) ? '<div class="submitzone"><div class="how">① 每一題寫好 ② 按下面的「送出這一站」 ③ 看到「已送出」才算完成</div><button class="btn pri big" data-a="submit" data-n="'.concat(n, '">✅ 送出這一站</button><div class="msg" id="smsg"></div></div>') : "", '</div>\n  <div class="nav sans"><button class="btn" data-a="prev" ').concat(st === 0 ? "disabled" : "", '>← 上一步</button><span class="savestat">').concat(statusText2(), "</span>").concat(last ? n < 6 ? '<button class="btn amb" data-go="s'.concat(n + 1, '">前往第 ').concat(n + 1, " 站 →</button>") : '<button class="btn amb" data-a="mynotes">產生我的閱讀筆記 →</button>' : '<button class="btn amb" data-a="next">下一步 →</button>', "</div></div>");
   }, drawCurve2 = function() {
     const f = $("#curve");
     if (!f) return;
@@ -501,7 +501,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     const draw = () => {
       const W = f.clientWidth, H = f.clientHeight, ev = data.s1.events;
       if (!ev.length) {
-        s.innerHTML = '<text x="'.concat(W / 2, '" y="').concat(H / 2, '" text-anchor="middle" font-size="18" fill="#888">\u5148\u5728\u4E0A\u4E00\u6B65\u65B0\u589E\u4E8B\u4EF6</text>');
+        s.innerHTML = '<text x="'.concat(W / 2, '" y="').concat(H / 2, '" text-anchor="middle" font-size="18" fill="#888">先在上一步新增事件</text>');
         return;
       }
       const L = W < 520 ? 14 : 96, R = 20, T = 24, B = W < 520 ? 30 : 60;
@@ -525,12 +525,12 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       f._ro.observe(f);
     }
   }, notesView2 = function(d, forTeacher, docs, title) {
-    return '<div class="notesctl sans noprint"><h2 style="margin:0 0 6px;font-size:30px">'.concat(title || (forTeacher ? esc(d.name) + " \u7684\u95B1\u8B80\u7B46\u8A18" : "\u7522\u751F\u6211\u7684\u95B1\u8B80\u7B46\u8A18"), '</h2>\n  <div class="note">\u9078\u64C7\u8981\u5217\u5370\u7684\u7AE0\u7BC0\uFF08\u9810\u8A2D\u5168\u90E8\uFF09\u3002\u5217\u5370\u6642\u9078\u300CA4\u3001\u76F4\u5411\u300D\uFF0C\u6216\u76EE\u7684\u5730\u9078\u300C\u53E6\u5B58\u70BA PDF\u300D\u3002</div>\n  ').concat(forTeacher || !d ? "" : '<label class="pg" style="margin:10px 0">\u95B1\u8B80\u65E5\u671F <input type="date" data-k="readDate" value="'.concat(esc(d.readDate || ""), '" style="width:220px"></label>'), '\n  <div class="chips">').concat(SECS.map((s) => '<button class="chip '.concat(noteSel.includes(s[0]) ? "on" : "", '" data-a="nsel" data-id="').concat(s[0], '">').concat(s[1], "</button>")).join(""), '</div>\n  <div class="chips" style="margin-top:4px"><button class="chip" data-a="nall">\u5168\u9078</button><button class="chip ').concat(notePage ? "on" : "", '" data-a="npage">\u6BCF\u7AE0\u5F9E\u65B0\u7684\u4E00\u9801\u958B\u59CB</button></div>\n  <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri big" data-a="print">\u{1F5A8} \u5217\u5370\uFF0F\u53E6\u5B58 PDF</button>').concat(forTeacher ? '<button class="btn" data-go="teacher">\u2190 \u56DE\u6559\u5E2B\u9801</button>' : "", '</p>\n  <div class="note" id="printnote"></div></div><div class="printarea">').concat(docs || notesDoc2(d, noteSel, notePage), "</div>");
+    return '<div class="notesctl sans noprint"><h2 style="margin:0 0 6px;font-size:30px">'.concat(title || (forTeacher ? esc(d.name) + " 的閱讀筆記" : "產生我的閱讀筆記"), '</h2>\n  <div class="note">選擇要列印的章節（預設全部）。列印時選「A4、直向」，或目的地選「另存為 PDF」。</div>\n  ').concat(forTeacher || !d ? "" : '<label class="pg" style="margin:10px 0">閱讀日期 <input type="date" data-k="readDate" value="'.concat(esc(d.readDate || ""), '" style="width:220px"></label>'), '\n  <div class="chips">').concat(SECS.map((s) => '<button class="chip '.concat(noteSel.includes(s[0]) ? "on" : "", '" data-a="nsel" data-id="').concat(s[0], '">').concat(s[1], "</button>")).join(""), '</div>\n  <div class="chips" style="margin-top:4px"><button class="chip" data-a="nall">全選</button><button class="chip ').concat(notePage ? "on" : "", '" data-a="npage">每章從新的一頁開始</button></div>\n  <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri big" data-a="print">🖨 列印／另存 PDF</button>').concat(forTeacher ? '<button class="btn" data-go="teacher">← 回教師頁</button>' : "", '</p>\n  <div class="note" id="printnote"></div></div><div class="printarea">').concat(docs || notesDoc2(d, noteSel, notePage), "</div>");
   }, notesAll2 = function() {
     const L = inCls2();
     if (!L.length) return teacherView2();
     const docs = L.map((d, i) => '<div class="stu" style="'.concat(i ? "break-before:page;margin-top:28px" : "", '">').concat(notesDoc2(d, noteSel, notePage), "</div>")).join("");
-    return notesView2(null, true, docs, "".concat(esc(CL(curCls2())), "\u5168\u90E8\u5B78\u751F\u7684\u95B1\u8B80\u7B46\u8A18\uFF08").concat(L.length, " \u4EBA\uFF09"));
+    return notesView2(null, true, docs, "".concat(esc(CL(curCls2())), "全部學生的閱讀筆記（").concat(L.length, " 人）"));
   }, allStu2 = function() {
     if (API) return TD || [];
     const m = {};
@@ -563,25 +563,25 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
   }, teacherView2 = function() {
     if (!tIn()) {
       const has = !!LS.get("tpw");
-      return '<div class="panel" style="max-width:620px;margin:0 auto"><h2>\u8001\u5E2B\u5165\u53E3</h2>\n  <p>'.concat(API ? "\u8ACB\u8F38\u5165\u6559\u5E2B\u5BC6\u78BC\uFF08Apps Script \u7A0B\u5F0F\u7B2C 8 \u884C\uFF09\u3002" : has ? "\u8ACB\u8F38\u5165\u6559\u5E2B\u5BC6\u78BC\u3002" : "\u7B2C\u4E00\u6B21\u4F7F\u7528\uFF0C\u8ACB\u8A2D\u5B9A\u6559\u5E2B\u5BC6\u78BC\uFF08\u53EA\u5B58\u5728\u9019\u53F0\u96FB\u8166\uFF09\u3002", '</p>\n  <input type="password" id="tpw" style="width:100%;background:var(--gray);border:1px solid var(--bd);border-radius:4px;padding:10px 14px;font-size:22px" placeholder="\u6559\u5E2B\u5BC6\u78BC">\n  <p><button class="btn pri" data-a="tlogin">').concat(has || API ? "\u767B\u5165" : "\u8A2D\u5B9A\u4E26\u767B\u5165", '</button></p>\n  <p class="note">').concat(API ? "\u5BC6\u78BC\u7531\u96F2\u7AEF\u9A57\u8B49\uFF1B\u9023\u7E8C\u932F 5 \u6B21\u6703\u66AB\u505C 10 \u5206\u9418\u3002" : "\u6B64\u70BA\u7C21\u6613\u4FDD\u8B77\uFF1A\u8CC7\u6599\u53EA\u5728\u700F\u89BD\u5668\u4E2D\uFF0C\u4E3B\u8981\u9632\u6B62\u5B78\u751F\u8AA4\u5165\u3002", "</p></div>");
+      return '<div class="panel" style="max-width:620px;margin:0 auto"><h2>老師入口</h2>\n  <p>'.concat(API ? "請輸入教師密碼（Apps Script 程式第 8 行）。" : has ? "請輸入教師密碼。" : "第一次使用，請設定教師密碼（只存在這台電腦）。", '</p>\n  <input type="password" id="tpw" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="current-password" style="width:100%;background:var(--gray);border:1px solid var(--bd);border-radius:4px;padding:10px 14px;font-size:22px" placeholder="教師密碼">\n  <p><button class="btn pri" data-a="tlogin">').concat(has || API ? "登入" : "設定並登入", '</button></p>\n  <p class="note">').concat(API ? "密碼由雲端驗證；連續錯 5 次會暫停 10 分鐘。" : "此為簡易保護：資料只在瀏覽器中，主要防止學生誤入。", "</p></div>");
     }
     const cs = classes2(), c = curCls2(), L = inCls2(), det = ui.tsel;
     const rows = L.map((d) => {
       const k = keyOf(d.cls, d.seat), p = prog2(d);
-      return "<tr><td>".concat(esc(d.seat), "</td><td>").concat(esc(d.name), "</td>").concat([1, 2, 3, 4, 5, 6].map((i) => "<td>".concat(d.done[i] ? '<span class="ok">\u2714</span><br><span class="note">'.concat(dt(d.done[i]), "</span>") : '<span class="no">\u672A\u5B8C\u6210</span>', "</td>")).join(""), '<td class="note">').concat(dt(d.upd), '</td><td><button class="mini" data-a="tsee" data-id="').concat(esc(k), '">\u6AA2\u8996\u601D\u8003</button> <button class="mini" data-a="tnotes" data-id="').concat(esc(k), '">\u95B1\u8B80\u7B46\u8A18</button> <button class="mini" data-a="tdel" data-id="').concat(esc(k), '">\u522A\u9664</button></td></tr>\n   <tr><td></td><td colspan="9" class="note" style="text-align:left">\u6642\u9593\u7DDA ').concat(p.ev, " \u500B\u4E8B\u4EF6\uFF5C\u89C0\u9EDE ").concat(p.ideas, "/3\uFF5C\u60C5\u5883\u5B8C\u6210 ").concat(p.sc, "\uFF5C\u95DC\u5361 ").concat(p.lv, "\uFF5C\u5FC3\u5F97 ").concat(p.whole, " \u5B57</td></tr>");
+      return "<tr><td>".concat(esc(d.seat), "</td><td>").concat(esc(d.name), "</td>").concat([1, 2, 3, 4, 5, 6].map((i) => "<td>".concat(d.done[i] ? '<span class="ok">✔</span><br><span class="note">'.concat(dt(d.done[i]), "</span>") : '<span class="no">未完成</span>', "</td>")).join(""), '<td class="note">').concat(dt(d.upd), '</td><td><button class="mini" data-a="tsee" data-id="').concat(esc(k), '">檢視思考</button> <button class="mini" data-a="tnotes" data-id="').concat(esc(k), '">閱讀筆記</button> <button class="mini" data-a="tdel" data-id="').concat(esc(k), '">刪除</button></td></tr>\n   <tr><td></td><td colspan="9" class="note" style="text-align:left">時間線 ').concat(p.ev, " 個事件｜觀點 ").concat(p.ideas, "/3｜情境完成 ").concat(p.sc, "｜關卡 ").concat(p.lv, "｜心得 ").concat(p.whole, " 字</td></tr>");
     }).join("");
-    return '<div class="panel sans"><h2>\u6559\u5E2B\u6AA2\u8996</h2>\n  <p class="note">'.concat(API ? "\u2601\uFE0F \u5B78\u751F\u586B\u73ED\u7D1A\u3001\u5EA7\u865F\u3001\u59D3\u540D\u5C31\u80FD\u958B\u59CB\uFF0C\u9032\u5EA6\u81EA\u52D5\u5B58\u5230\u8001\u5E2B\u7684 Google \u8A66\u7B97\u8868\u3002" : "\u672C\u6A5F\u6A21\u5F0F\uFF1A\u53EA\u770B\u5F97\u5230\u9019\u53F0\u96FB\u8166\u4E0A\u7684\u7D00\u9304\uFF1B\u5B78\u751F\u7528\u81EA\u5DF1\u7684\u96FB\u8166\u6642\uFF0C\u8ACB\u4ED6\u5011\u300C\u532F\u51FA\u6211\u7684\u5099\u4EFD\u300D\uFF0C\u8001\u5E2B\u5728\u9019\u88E1\u532F\u5165\u3002", "</p>\n  ").concat(cs.length ? '<div class="chips" style="margin:6px 0 10px">'.concat(cs.map((x) => '<button class="chip '.concat(x === c ? "on" : "", '" data-a="tcls" data-id="').concat(esc(x), '">').concat(esc(CL(x)), "</button>")).join(""), "</div>") : "", '\n  <p style="display:flex;gap:10px;flex-wrap:wrap">').concat(API ? '<button class="btn" data-a="trefresh">\u{1F504} \u91CD\u65B0\u6574\u7406</button>' : '<button class="btn" data-a="timport">\u532F\u5165\u5B78\u751F\u5099\u4EFD\uFF08\u53EF\u591A\u9078\uFF09</button>', '<button class="btn pri" data-go="tall">\u{1F5A8} \u5217\u5370\u672C\u73ED\u5168\u90E8\u7B46\u8A18</button><button class="btn amb" data-go="screen">\u958B\u555F\u5927\u5C4F\u9032\u5EA6</button><button class="btn" data-go="preview">\u9810\u89BD\u5B78\u751F\u9801\u9762</button><button class="btn" data-a="tlogout">\u767B\u51FA</button></p>\n  <div class="scroll"><table class="ttab"><thead><tr><th>\u5EA7\u865F</th><th>\u59D3\u540D</th>').concat([1, 2, 3, 4, 5, 6].map((i) => "<th>".concat(i, "<br>").concat(SINFO[i][1], "</th>")).join(""), "<th>\u6700\u5F8C\u66F4\u65B0</th><th>\u67E5\u770B</th></tr></thead><tbody>").concat(rows || '<tr><td colspan="10">\u9084\u6C92\u6709\u5B78\u751F\u7684\u7D00\u9304</td></tr>', '</tbody></table></div>\n  <p class="note">\u7528\u516C\u7528\u96FB\u8166\u770B\u5B8C\u8ACB\u6309\u300C\u767B\u51FA\u300D\u3002</p></div>').concat(det ? thinkView2(det) : "");
+    return '<div class="panel sans"><h2>教師檢視</h2>\n  <p class="note">'.concat(API ? "☁️ 學生填班級、座號、姓名就能開始，進度自動存到老師的 Google 試算表。" : "本機模式：只看得到這台電腦上的紀錄；學生用自己的電腦時，請他們「匯出我的備份」，老師在這裡匯入。", "</p>\n  ").concat(cs.length ? '<div class="chips" style="margin:6px 0 10px">'.concat(cs.map((x) => '<button class="chip '.concat(x === c ? "on" : "", '" data-a="tcls" data-id="').concat(esc(x), '">').concat(esc(CL(x)), "</button>")).join(""), "</div>") : "", '\n  <p style="display:flex;gap:10px;flex-wrap:wrap">').concat(API ? '<button class="btn" data-a="trefresh">🔄 重新整理</button>' : '<button class="btn" data-a="timport">匯入學生備份（可多選）</button>', '<button class="btn pri" data-go="tall">🖨 列印本班全部筆記</button><button class="btn amb" data-go="screen">開啟大屏進度</button><button class="btn" data-go="preview">預覽學生頁面</button><button class="btn" data-a="tlogout">登出</button></p>\n  <div class="scroll"><table class="ttab"><thead><tr><th>座號</th><th>姓名</th>').concat([1, 2, 3, 4, 5, 6].map((i) => "<th>".concat(i, "<br>").concat(SINFO[i][1], "</th>")).join(""), "<th>最後更新</th><th>查看</th></tr></thead><tbody>").concat(rows || '<tr><td colspan="10">還沒有學生的紀錄</td></tr>', '</tbody></table></div>\n  <p class="note">用公用電腦看完請按「登出」。</p></div>').concat(det ? thinkView2(det) : "");
   }, thinkView2 = function(k) {
     const d = tData2(k);
     if (!d) return "";
     const todo = [1, 2, 3, 4, 5, 6].filter((i) => !d.done[i]).map((i) => SINFO[i][1]);
-    return '<div class="panel" id="think"><h2>'.concat(esc(who(d)), ' \u7559\u4E0B\u7684\u601D\u8003</h2><p class="sans">\u5C1A\u672A\u5B8C\u6210\uFF1A').concat(todo.length ? todo.join("\u3001") : '<span class="ok">\u5168\u90E8\u5B8C\u6210 \u{1F389}</span>', "</p>").concat(notesDoc2(d, SECS.slice(1).map((s) => s[0]), false), "</div>");
+    return '<div class="panel" id="think"><h2>'.concat(esc(who(d)), ' 留下的思考</h2><p class="sans">尚未完成：').concat(todo.length ? todo.join("、") : '<span class="ok">全部完成 🎉</span>', "</p>").concat(notesDoc2(d, SECS.slice(1).map((s) => s[0]), false), "</div>");
   }, screenView2 = function() {
     const L = inCls2();
-    return '<div class="screen"><h1>\u548C\u5E73\u52C7\u58EB\u6210\u9577\u8A13\u7DF4\u71DF\uFF5C\u95B1\u8B80\u9032\u5EA6</h1><p style="font-size:26px;margin:6px 0 20px">'.concat(esc(CL(curCls2())), '\u3000\xB7\u3000\u6DF1\u591C\u52A0\u6CB9\u7AD9\u9047\u898B\u8607\u683C\u62C9\u5E95\u3000\xB7\u3000\u6BCF 15 \u79D2\u81EA\u52D5\u66F4\u65B0\u3000\xB7\u3000<button class="btn noprint" data-go="teacher" style="font-size:20px;min-height:44px">\u96E2\u958B\u5927\u5C4F</button></p>\n  ').concat(L.map((d) => {
+    return '<div class="screen"><h1>和平勇士成長訓練營｜閱讀進度</h1><p style="font-size:26px;margin:6px 0 20px">'.concat(esc(CL(curCls2())), '　·　深夜加油站遇見蘇格拉底　·　每 15 秒自動更新　·　<button class="btn noprint" data-go="teacher" style="font-size:20px;min-height:44px">離開大屏</button></p>\n  ').concat(L.map((d) => {
       const k = Object.keys(d.done).length;
       return '<div class="sr"><b>'.concat(esc(d.seat), " ").concat(esc(d.name), '</b><div class="bars">').concat([1, 2, 3, 4, 5, 6].map((i) => '<span class="'.concat(d.done[i] ? "on" : "", '">').concat(SINFO[i][1].slice(0, 2), "</span>")).join(""), '</div><b style="text-align:right">').concat(k, "/6</b></div>");
-    }).join("") || '<p style="font-size:28px">\u9084\u6C92\u6709\u5B78\u751F\u7684\u7D00\u9304</p>', "</div>");
+    }).join("") || '<p style="font-size:28px">還沒有學生的紀錄</p>', "</div>");
   }, download2 = function(name, text) {
     try {
       const a = document.createElement("a");
@@ -592,16 +592,16 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       a.remove();
     } catch (e) {
     }
-    $("#modal").innerHTML = '<div class="mbg"><div class="mbox"><h4>\u5099\u4EFD\u5DF2\u7522\u751F</h4><p class="note">\u5982\u679C\u6C92\u6709\u81EA\u52D5\u4E0B\u8F09\uFF0C\u8ACB\u6309\u300C\u8907\u88FD\u300D\u5F8C\u8CBC\u5230\u8A18\u4E8B\u672C\u5B58\u6210 .json \u6A94\u3002</p><textarea id="bk" rows="6" readonly style="font-size:14px">'.concat(esc(text), '</textarea><div class="acts"><button class="btn" data-m="copy">\u8907\u88FD</button><button class="btn amb" data-m="no">\u95DC\u9589</button></div></div></div>');
+    $("#modal").innerHTML = '<div class="mbg"><div class="mbox"><h4>備份已產生</h4><p class="note">如果沒有自動下載，請按「複製」後貼到記事本存成 .json 檔。</p><textarea id="bk" rows="6" readonly style="font-size:14px">'.concat(esc(text), '</textarea><div class="acts"><button class="btn" data-m="copy">複製</button><button class="btn amb" data-m="no">關閉</button></div></div></div>');
     $("#modal").onclick = (e) => {
       const m = e.target.dataset.m;
       if (m === "copy") {
         const t = $("#bk");
         t.select();
-        (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => toast2("\u5DF2\u8907\u88FD"), () => {
+        (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => toast2("已複製"), () => {
           try {
             document.execCommand("copy");
-            toast2("\u5DF2\u8907\u88FD");
+            toast2("已複製");
           } catch (x) {
           }
         });
@@ -623,7 +623,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
             if (d.app !== "pw1" || !d.name) throw 0;
             cb(d);
           } catch (e) {
-            toast2("\u300C" + f.name + "\u300D\u4E0D\u662F\u9019\u500B\u7DB2\u7AD9\u7684\u5099\u4EFD\u6A94");
+            toast2("「" + f.name + "」不是這個網站的備份檔");
           }
         };
         r.readAsText(f);
@@ -644,7 +644,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     if (PV) h = h.replace(/^preview-?/, "");
     if (PV && !wasPV) {
       real = data;
-      data = blank2("\u9810\u89BD", "0", "\u9810\u89BD\u5B78\u751F");
+      data = blank2("預覽", "0", "預覽學生");
     }
     if (!PV && wasPV) {
       data = real;
@@ -656,13 +656,13 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     const app = $("#app");
     ui.route = r;
     if (API && tIn() && !TD && (r === "teacher" || r === "screen" || r === "tall" || r.startsWith("tnotes-"))) {
-      app.innerHTML = '<p style="color:#cfe0dc">\u2601\uFE0F \u6B63\u5728\u8B80\u53D6\u5B78\u751F\u8CC7\u6599\u2026</p>';
+      app.innerHTML = '<p style="color:#cfe0dc">☁️ 正在讀取學生資料…</p>';
       tload().then(render2).catch((e) => {
         try {
           sessionStorage.removeItem("pw1:tpw");
         } catch (x) {
         }
-        toast2(e === "locked" ? "\u5BC6\u78BC\u932F\u592A\u591A\u6B21\uFF0C\u8ACB 10 \u5206\u9418\u5F8C\u518D\u8A66" : "\u6559\u5E2B\u5BC6\u78BC\u4E0D\u6B63\u78BA\u6216\u9023\u4E0D\u5230\u96F2\u7AEF", 4500);
+        toast2(e === "locked" ? "密碼錯太多次，請 10 分鐘後再試" : e === "password" ? "密碼不正確（請確認 Apps Script 第 8 行的密碼；改過後要「部署新版本」）" : e === "unknown action" ? "後端程式不是最新版：請貼上新版 Code.gs 並部署新版本" : typeof e === "string" ? "後端回覆：" + e : "連不到雲端：請確認網路，或 Apps Script 部署時「存取權」是否為「所有人」", 7000);
         render2();
       });
       return;
@@ -770,15 +770,15 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     const d = t ? new Date(t) : /* @__PURE__ */ new Date();
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   };
-  const dt = (t) => t ? ymd(t).slice(5).replace("-", "/") + " " + hm(t) : "\u2014";
+  const dt = (t) => t ? ymd(t).slice(5).replace("-", "/") + " " + hm(t) : "—";
   const getP = (o, p) => p.split(".").reduce((a, k) => a == null ? a : a[k], o);
   const uid = () => "x" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const len = (s) => String(s || "").replace(/\s/g, "").length;
   const API = String((window.PW_CONFIG || {}).api || "").trim();
   let cloudAt = 0, cloudErr = false, dirty = false, pushing = null;
   const keyOf = (c, s) => c + "|" + s;
-  const CL = (c) => /^\d+$/.test(String(c)) ? c + " \u73ED" : String(c);
-  const who = (d) => d ? "".concat(CL(d.cls), " ").concat(d.seat, " \u865F ").concat(d.name) : "";
+  const CL = (c) => /^\d+$/.test(String(c)) ? c + " 班" : String(c);
+  const who = (d) => d ? "".concat(CL(d.cls), " ").concat(d.seat, " 號 ").concat(d.name) : "";
   async function call(action, body, ms = 12e3) {
     const c = new AbortController();
     const t = setTimeout(() => c.abort(), ms);
@@ -797,7 +797,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     const local = LS.get("data:" + k);
     if (!API) {
       if (local && local.name !== name) {
-        toast2("\u9019\u53F0\u96FB\u8166\u4E0A ".concat(CL(cls), " ").concat(seat, " \u865F\u662F\u300C").concat(local.name, "\u300D\uFF0C\u8ACB\u78BA\u8A8D\u73ED\u7D1A\u5EA7\u865F"), 5e3);
+        toast2("這台電腦上 ".concat(CL(cls), " ").concat(seat, " 號是「").concat(local.name, "」，請確認班級座號"), 5e3);
         return false;
       }
       loadStudent2(cls, seat, name);
@@ -808,7 +808,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       const r = await call("load", { cls, seat, name }, 8e3);
       loading2(false);
       if (!r.ok) {
-        toast2(r.error === "name" ? "".concat(CL(cls), " ").concat(seat, " \u865F\u5DF2\u7D93\u6709\u5176\u4ED6\u540C\u5B78\u7684\u7D00\u9304\uFF0C\u8ACB\u78BA\u8A8D\u73ED\u7D1A\u548C\u5EA7\u865F\uFF08\u6709\u554F\u984C\u8ACB\u627E\u8001\u5E2B\uFF09") : "\u767B\u5165\u5931\u6557\uFF1A" + r.error, 5500);
+        toast2(r.error === "name" ? "".concat(CL(cls), " ").concat(seat, " 號已經有其他同學的紀錄，請確認班級和座號（有問題請找老師）") : "登入失敗：" + r.error, 5500);
         return false;
       }
       if (local && local.name !== name) LS.del("data:" + k);
@@ -819,22 +819,22 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       } else if (data.upd) push2();
       cloudAt = Date.now();
       cloudErr = false;
-      if (r.data && !silent) toast2("\u2601\uFE0F \u5DF2\u8F09\u5165\u4F60\u4E0A\u6B21\u7684\u9032\u5EA6");
+      if (r.data && !silent) toast2("☁️ 已載入你上次的進度");
       return true;
     } catch (e) {
       loading2(false);
       if (local && local.name !== name) {
-        toast2("\u9023\u4E0D\u5230\u96F2\u7AEF\uFF0C\u800C\u4E14\u9019\u53F0\u96FB\u8166\u4E0A\u9019\u500B\u5EA7\u865F\u662F\u5225\u4EBA\u7684\u7D00\u9304", 5e3);
+        toast2("連不到雲端，而且這台電腦上這個座號是別人的紀錄", 5e3);
         return false;
       }
       loadStudent2(cls, seat, name);
       cloudErr = true;
-      toast2("\u9023\u4E0D\u5230\u96F2\u7AEF\uFF0C\u5148\u7528\u9019\u53F0\u96FB\u8166\u7684\u7D00\u9304\uFF08\u9023\u4E0A\u5F8C\u6703\u81EA\u52D5\u88DC\u5B58\uFF09", 5e3);
+      toast2("連不到雲端，先用這台電腦的紀錄（連上後會自動補存）", 5e3);
       return true;
     }
   }
   const C = "#c8432b", PA = "#f3ead8", INK = "#1d3a40";
-  const seal = (x, y, r = -14) => '<g transform="translate('.concat(x, " ").concat(y, ") rotate(").concat(r, ')"><circle r="25" fill="').concat(PA, '" stroke="').concat(INK, '" stroke-width="3"/><circle r="20.5" fill="none" stroke="').concat(INK, '" stroke-width="1.2"/><text y="-2" text-anchor="middle" font-size="13" font-weight="900" fill="').concat(INK, '" font-family="Noto Serif TC,serif">\u77E5\u8B58</text><text y="14" text-anchor="middle" font-size="14" font-weight="900" fill="').concat(INK, '" font-family="Noto Serif TC,serif">\u738B</text></g>');
+  const seal = (x, y, r = -14) => '<g transform="translate('.concat(x, " ").concat(y, ") rotate(").concat(r, ')"><circle r="25" fill="').concat(PA, '" stroke="').concat(INK, '" stroke-width="3"/><circle r="20.5" fill="none" stroke="').concat(INK, '" stroke-width="1.2"/><text y="-2" text-anchor="middle" font-size="13" font-weight="900" fill="').concat(INK, '" font-family="Noto Serif TC,serif">知識</text><text y="14" text-anchor="middle" font-size="14" font-weight="900" fill="').concat(INK, '" font-family="Noto Serif TC,serif">王</text></g>');
   const cuts = (d) => '<path d="'.concat(d, '" stroke="').concat(PA, '" stroke-width="1.6" fill="none" opacity=".85"/>');
   const ART = {
     pump: '<path d="M74 54 L150 50 L156 204 L68 208Z" fill="'.concat(C, '"/><path d="M80 40 L146 37 L150 53 L76 56Z" fill="').concat(C, '"/><path d="M88 70 L138 68 L139 108 L89 110Z" fill="').concat(PA, '"/><path d="M96 82h30M96 95h18" stroke="').concat(C, '" stroke-width="5"/><path d="M60 204 L166 200 L168 218 L58 220Z" fill="').concat(C, '"/><path d="M152 84 C190 86 196 124 186 154 C181 170 181 180 190 188" stroke="').concat(C, '" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M180 186 l24 -7 l5 11 l-26 9z" fill="').concat(C, '"/>').concat(cuts("M102 124 L97 196 M120 122 L124 194 M86 130 L82 160"), '<path d="M186 40 a16 16 0 1 0 12 28 a13 13 0 1 1 -12 -28z" fill="').concat(INK, '"/>'),
@@ -844,125 +844,125 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     rings: '<path d="M30 30 L210 26 L210 38 L30 42Z" fill="'.concat(C, '"/><path d="M78 40 L82 140 M162 38 L158 140" stroke="').concat(C, '" stroke-width="7"/><circle cx="82" cy="164" r="26" fill="none" stroke="').concat(C, '" stroke-width="12"/><circle cx="158" cy="164" r="26" fill="none" stroke="').concat(C, '" stroke-width="12"/><path d="M70 134 L94 134 L92 142 L72 142Z M146 134 L170 134 L168 142 L148 142Z" fill="').concat(C, '"/>').concat(cuts("M60 34 L120 32")),
     note: '<path d="M30 70 Q76 52 118 72 L118 206 Q76 188 30 204Z" fill="'.concat(C, '"/><path d="M122 72 Q164 52 210 70 L210 204 Q164 188 122 206Z" fill="').concat(C, '"/><path d="M46 96 Q76 86 104 100M46 120 Q76 110 104 124M46 144 Q76 134 104 148M136 100 Q164 86 194 96M136 124 Q164 110 194 120" stroke="').concat(PA, '" stroke-width="2.5" fill="none"/><path d="M168 40 L178 34 L190 150 L180 156Z" fill="').concat(INK, '"/>')
   };
-  const SINFO = { 1: ["pump", "\u6545\u4E8B\u7406\u89E3", "\u6574\u7406\u4E3B\u89D2\u7684\u6210\u9577\u6642\u9593\u7DDA"], 2: ["cup", "\u4EBA\u7269\u5206\u6790", "\u8607\u683C\u62C9\u5E95\u5982\u4F55\u5F71\u97FF\u4E3B\u89D2"], 3: ["lamp", "\u601D\u60F3\u63A2\u7D22", "\u9078\u51FA\u4E09\u500B\u91CD\u8981\u89C0\u9EDE"], 4: ["exam", "\u751F\u6D3B\u60C5\u5883\u6311\u6230", "\u628A\u66F8\u4E2D\u601D\u60F3\u5E36\u56DE\u751F\u6D3B"], 5: ["rings", "\u95B1\u8B80\u8F49\u5316\u4EFB\u52D9", "\u8A2D\u8A08\u548C\u5E73\u52C7\u58EB\u6210\u9577\u8A13\u7DF4\u71DF"], 6: ["note", "\u6211\u7684\u95B1\u8B80\u6210\u679C", "\u6574\u7406\u6210\u679C\u8207\u95B1\u8B80\u5FC3\u5F97"] };
+  const SINFO = { 1: ["pump", "故事理解", "整理主角的成長時間線"], 2: ["cup", "人物分析", "蘇格拉底如何影響主角"], 3: ["lamp", "思想探索", "選出三個重要觀點"], 4: ["exam", "生活情境挑戰", "把書中思想帶回生活"], 5: ["rings", "閱讀轉化任務", "設計和平勇士成長訓練營"], 6: ["note", "我的閱讀成果", "整理成果與閱讀心得"] };
   let data = null, real = null, PV = false, ui = { step: {}, open: {}, sc: null };
   let saveT = null, savedAt = 0;
   const HINT = {
-    "s1.curveLow": "\u56DE\u982D\u770B\u66F2\u7DDA\u6700\u4F4E\u7684\u90A3\u4E00\u9EDE\uFF1A\u90A3\u6642\u4E3B\u89D2\u76F8\u4FE1\u4EC0\u9EBC\uFF1F\u4ED6\u6700\u5BB3\u6015\u5931\u53BB\u4EC0\u9EBC\uFF1F",
-    "s1.curveShape": "\u6BD4\u8F03\u66F2\u7DDA\u7684\u8D77\u9EDE\u548C\u7D42\u9EDE\uFF1A\u6700\u5F8C\u300C\u5E73\u975C\u300D\u662F\u56E0\u70BA\u5916\u5728\u8B8A\u597D\u4E86\uFF0C\u9084\u662F\u770B\u4E8B\u60C5\u7684\u65B9\u5F0F\u4E0D\u4E00\u6A23\u4E86\uFF1F",
-    "s1.turnWhy": "\u8A66\u8457\u5BEB\u300C\u5728\u9019\u4EF6\u4E8B\u4E4B\u524D\uFF0C\u4ED6\u2026\u2026\uFF1B\u5728\u9019\u4E4B\u5F8C\uFF0C\u4ED6\u958B\u59CB\u2026\u2026\u300D\u3002",
-    "s1.turnIf": "\u60F3\u4E00\u60F3\uFF1A\u5982\u679C\u6C92\u6709\u9019\u4EF6\u4E8B\uFF0C\u4E3B\u89D2\u6703\u7E7C\u7E8C\u7528\u4EC0\u9EBC\u65B9\u5F0F\u9762\u5C0D\u56F0\u96E3\uFF1F\u7D50\u679C\u53EF\u80FD\u662F\uFF1F",
-    "s2.q1.evidence": "\u627E\u4E00\u500B\u5177\u9AD4\u7684\u884C\u70BA\u6216\u4E00\u53E5\u8A71\uFF0C\u8AAA\u660E\u4F60\u70BA\u4EC0\u9EBC\u9019\u6A23\u5F62\u5BB9\u4ED6\u3002",
-    "s2.q2.harder": "\u5916\u5728\u56F0\u96E3\uFF08\u8EAB\u9AD4\u3001\u6BD4\u8CFD\u3001\u751F\u6D3B\uFF09\u548C\u5167\u5728\u56F0\u96E3\uFF08\u60F3\u6CD5\u3001\u60C5\u7DD2\u3001\u57F7\u8457\uFF09\uFF0C\u54EA\u4E00\u500B\u624D\u662F\u771F\u6B63\u64CB\u4F4F\u4ED6\u7684\uFF1F\u70BA\u4EC0\u9EBC\uFF1F",
-    "s2.q3.why": "\u5982\u679C\u8607\u683C\u62C9\u5E95\u76F4\u63A5\u628A\u9053\u7406\u8AAA\u51FA\u4F86\uFF0C\u4E3B\u89D2\u6703\u807D\u9032\u53BB\u55CE\uFF1F\u89AA\u8EAB\u7D93\u6B77\u548C\u807D\u5225\u4EBA\u8B1B\uFF0C\u6709\u4EC0\u9EBC\u5DEE\u5225\uFF1F",
-    "s2.q4.what": "\u5206\u958B\u60F3\uFF1A\u4ED6\u7684\u80FD\u529B\u3001\u5916\u8868\u3001\u8655\u5883\u6539\u8B8A\u4E86\u591A\u5C11\uFF1F\u4ED6\u770B\u5F85\u81EA\u5DF1\u548C\u4E16\u754C\u7684\u65B9\u5F0F\u53C8\u6539\u8B8A\u4E86\u591A\u5C11\uFF1F",
-    "s2.q5.reason": "\u627E\u51FA\u8607\u683C\u62C9\u5E95\u505A\u5F97\u597D\u7684\u4E00\u9762\uFF0C\u4E5F\u60F3\u60F3\u4ED6\u7684\u65B9\u6CD5\u6709\u6C92\u6709\u8B93\u4EBA\u96E3\u4EE5\u63A5\u53D7\u7684\u5730\u65B9\u3002",
-    "s3.ideas.0.mine": "\u7528\u300C\u9019\u53E5\u8A71\u63D0\u9192\u6211\u2026\u2026\uFF0C\u5C31\u50CF\u6211\u5728\u751F\u6D3B\u4E2D\u2026\u2026\u300D\u7684\u53E5\u578B\uFF0C\u52A0\u4E00\u500B\u4F60\u81EA\u5DF1\u7684\u4F8B\u5B50\u3002",
-    "s3.ideas.1.mine": "\u7528\u300C\u9019\u53E5\u8A71\u63D0\u9192\u6211\u2026\u2026\uFF0C\u5C31\u50CF\u6211\u5728\u751F\u6D3B\u4E2D\u2026\u2026\u300D\u7684\u53E5\u578B\uFF0C\u52A0\u4E00\u500B\u4F60\u81EA\u5DF1\u7684\u4F8B\u5B50\u3002",
-    "s3.ideas.2.mine": "\u7528\u300C\u9019\u53E5\u8A71\u63D0\u9192\u6211\u2026\u2026\uFF0C\u5C31\u50CF\u6211\u5728\u751F\u6D3B\u4E2D\u2026\u2026\u300D\u7684\u53E5\u578B\uFF0C\u52A0\u4E00\u500B\u4F60\u81EA\u5DF1\u7684\u4F8B\u5B50\u3002",
-    "s3.link": "\u4E09\u500B\u89C0\u9EDE\u88E1\uFF0C\u54EA\u4E00\u500B\u662F\u300C\u57FA\u790E\u300D\uFF1F\u5176\u4ED6\u5169\u500B\u662F\u5F9E\u5B83\u9577\u51FA\u4F86\u7684\uFF0C\u9084\u662F\u88DC\u8DB3\u5B83\u7684\uFF1F",
-    "s3.core": "\u8A66\u8457\u5BEB\u6210\uFF1A\u300C\u771F\u6B63\u7684____\uFF0C\u4E0D\u662F____\uFF0C\u800C\u662F____\u3002\u300D",
-    "s3.agreeWhy": "\u6709\u6C92\u6709\u54EA\u4E00\u7A2E\u60C5\u6CC1\uFF0C\u9019\u500B\u60F3\u6CD5\u5F88\u96E3\u505A\u5230\u6216\u4E0D\u9069\u7528\uFF1F",
-    "s5.purpose": "\u5BEB\u6E05\u695A\uFF1A\u53C3\u52A0\u8005\u539F\u672C\u53EF\u80FD\u6709\u4EC0\u9EBC\u56F0\u64FE\uFF1F\u6D3B\u52D5\u7D50\u675F\u5F8C\u4F60\u5E0C\u671B\u4ED6\u5011\u6709\u4EC0\u9EBC\u4E0D\u540C\uFF1F",
-    "s5.takeaway": "\u7528\u4E00\u53E5\u8A71\u5BEB\uFF0C\u6700\u597D\u80FD\u8B93\u53C3\u52A0\u8005\u56DE\u5BB6\u5F8C\u9084\u8A18\u5F97\u3001\u7528\u5F97\u4E0A\u3002",
-    "s6.r3": "\u5BEB\u4E00\u4EF6\u9019\u9031\u5C31\u80FD\u505A\u5230\u7684\u5C0F\u4E8B\uFF0C\u8D8A\u5177\u9AD4\u8D8A\u597D\uFF08\u4EC0\u9EBC\u6642\u5019\u3001\u5728\u54EA\u88E1\u3001\u505A\u4EC0\u9EBC\uFF09\u3002",
-    "s6.whole": "\u53EF\u4EE5\u5F9E\u300C\u8B80\u4E4B\u524D\u6211\u4EE5\u70BA\u2026\u2026\uFF0C\u8B80\u5B8C\u6211\u767C\u73FE\u2026\u2026\uFF0C\u63A5\u4E0B\u4F86\u6211\u60F3\u2026\u2026\u300D\u958B\u59CB\u5BEB\u3002"
+    "s1.curveLow": "回頭看曲線最低的那一點：那時主角相信什麼？他最害怕失去什麼？",
+    "s1.curveShape": "比較曲線的起點和終點：最後「平靜」是因為外在變好了，還是看事情的方式不一樣了？",
+    "s1.turnWhy": "試著寫「在這件事之前，他……；在這之後，他開始……」。",
+    "s1.turnIf": "想一想：如果沒有這件事，主角會繼續用什麼方式面對困難？結果可能是？",
+    "s2.q1.evidence": "找一個具體的行為或一句話，說明你為什麼這樣形容他。",
+    "s2.q2.harder": "外在困難（身體、比賽、生活）和內在困難（想法、情緒、執著），哪一個才是真正擋住他的？為什麼？",
+    "s2.q3.why": "如果蘇格拉底直接把道理說出來，主角會聽進去嗎？親身經歷和聽別人講，有什麼差別？",
+    "s2.q4.what": "分開想：他的能力、外表、處境改變了多少？他看待自己和世界的方式又改變了多少？",
+    "s2.q5.reason": "找出蘇格拉底做得好的一面，也想想他的方法有沒有讓人難以接受的地方。",
+    "s3.ideas.0.mine": "用「這句話提醒我……，就像我在生活中……」的句型，加一個你自己的例子。",
+    "s3.ideas.1.mine": "用「這句話提醒我……，就像我在生活中……」的句型，加一個你自己的例子。",
+    "s3.ideas.2.mine": "用「這句話提醒我……，就像我在生活中……」的句型，加一個你自己的例子。",
+    "s3.link": "三個觀點裡，哪一個是「基礎」？其他兩個是從它長出來的，還是補足它的？",
+    "s3.core": "試著寫成：「真正的____，不是____，而是____。」",
+    "s3.agreeWhy": "有沒有哪一種情況，這個想法很難做到或不適用？",
+    "s5.purpose": "寫清楚：參加者原本可能有什麼困擾？活動結束後你希望他們有什麼不同？",
+    "s5.takeaway": "用一句話寫，最好能讓參加者回家後還記得、用得上。",
+    "s6.r3": "寫一件這週就能做到的小事，越具體越好（什麼時候、在哪裡、做什麼）。",
+    "s6.whole": "可以從「讀之前我以為……，讀完我發現……，接下來我想……」開始寫。"
   };
-  const showHint = (k) => (PV || data.hinted[k]) && HINT[k] ? '<div class="hint">\u{1F4A1} '.concat(HINT[k], "</div>") : "";
+  const showHint = (k) => (PV || data.hinted[k]) && HINT[k] ? '<div class="hint">💡 '.concat(HINT[k], "</div>") : "";
   const val = (k) => {
     var _a;
     return (_a = getP(data, k)) != null ? _a : "";
   };
-  const MOOD = ["\u8FF7\u60D8\u75DB\u82E6", "\u4E0D\u5B89", "\u666E\u901A", "\u6709\u9AD4\u609F", "\u5E73\u975C\u6E05\u660E"];
-  const STAGES = ["\u958B\u59CB", "\u76F8\u9047", "\u8003\u9A57", "\u4F4E\u8C37", "\u8F49\u6298", "\u9818\u609F", "\u7D50\u5C40"];
+  const MOOD = ["迷惘痛苦", "不安", "普通", "有體悟", "平靜清明"];
+  const STAGES = ["開始", "相遇", "考驗", "低谷", "轉折", "領悟", "結局"];
   const STATIONS = {
     1: {
       steps: [
-        { t: "\u4EFB\u52D9\u8AAA\u660E", r: () => '<h3>\u4E00\u3001 \u5148\u60F3\u518D\u6574\u7406</h3><p class="lead">\u9019\u4E00\u7AD9\u8981\u628A\u4E3B\u89D2\u7684\u6210\u9577\u6574\u7406\u6210<b>\u4E00\u689D\u6642\u9593\u7DDA</b>\u3002\u4E0D\u7528\u8A18\u4F4F\u6BCF\u500B\u7D30\u7BC0\uFF0C\u53EA\u6311\u771F\u6B63\u6539\u8B8A\u4ED6\u7684\u4E8B\u4EF6\u3002</p>\n   '.concat(Q2(1, "\u8B80\u4E4B\u524D\u5148\u60F3", "\u7FFB\u4E00\u7FFB\u76EE\u9304\u8207\u4F60\u8B80\u904E\u7684\u90E8\u5206", ta2("s1.pre", "\u4F60\u89BA\u5F97\u9019\u672C\u66F8\u7684\u4E3B\u89D2\uFF0C\u4E00\u958B\u59CB\u6700\u7F3A\u5C11\u7684\u662F\u4EC0\u9EBC\uFF1F\u8B80\u5B8C\u518D\u56DE\u4F86\u770B\u770B\u4F60\u731C\u5F97\u5C0D\u4E0D\u5C0D\u3002", "", 2)), '\n   <p class="note">\u5EFA\u8B70\uFF1A\u6BCF\u8B80\u5B8C\u4E00\u90E8\u5206\u5C31\u56DE\u4F86\u65B0\u589E\u4E00\u5169\u500B\u4E8B\u4EF6\u3002\u81F3\u5C11\u6574\u7406 5 \u500B\u4E8B\u4EF6\u3002</p>') },
-        { t: "\u6210\u9577\u6642\u9593\u7DDA", r: () => {
+        { t: "任務說明", r: () => '<h3>一、 先想再整理</h3><p class="lead">這一站要把主角的成長整理成<b>一條時間線</b>。不用記住每個細節，只挑真正改變他的事件。</p>\n   '.concat(Q2(1, "讀之前先想", "翻一翻目錄與你讀過的部分", ta2("s1.pre", "你覺得這本書的主角，一開始最缺少的是什麼？讀完再回來看看你猜得對不對。", "", 2)), '\n   <p class="note">建議：每讀完一部分就回來新增一兩個事件。至少整理 5 個事件。</p>') },
+        { t: "成長時間線", r: () => {
           const ev = data.s1.events;
-          return '<h3>\u4E8C\u3001 \u6210\u9577\u6642\u9593\u7DDA</h3><p class="lead">\u4F9D\u6545\u4E8B\u9806\u5E8F\u65B0\u589E\u4E8B\u4EF6\uFF0C\u5BEB\u4E0B<b>\u4E3B\u89D2\u7684\u53CD\u61C9</b>\u8207<b>\u5E36\u4F86\u7684\u6539\u8B8A</b>\uFF0C\u4E26\u62C9\u52D5\u300C\u5167\u5728\u72C0\u614B\u300D\u3002<small>\uFF08\u76EE\u524D '.concat(ev.length, ' \u500B\uFF0C\u81F3\u5C11 5 \u500B\uFF09</small></p>\n   <div class="tl">').concat(ev.length ? ev.map(evCard2).join("") : '<p class="note">\u9084\u6C92\u6709\u4E8B\u4EF6\u3002\u6309\u4E0B\u9762\u7684\u6309\u9215\u65B0\u589E\u7B2C\u4E00\u500B\u3002</p>', '</div>\n   <button class="btn amb" data-a="evAdd">\uFF0B \u65B0\u589E\u4E8B\u4EF6</button>');
+          return '<h3>二、 成長時間線</h3><p class="lead">依故事順序新增事件，寫下<b>主角的反應</b>與<b>帶來的改變</b>，並拉動「內在狀態」。<small>（目前 '.concat(ev.length, ' 個，至少 5 個）</small></p>\n   <div class="tl">').concat(ev.length ? ev.map(evCard2).join("") : '<p class="note">還沒有事件。按下面的按鈕新增第一個。</p>', '</div>\n   <button class="btn amb" data-a="evAdd">＋ 新增事件</button>');
         } },
-        { t: "\u6210\u9577\u66F2\u7DDA", r: () => '<h3>\u4E09\u3001 \u4E3B\u89D2\u7684\u6210\u9577\u66F2\u7DDA</h3><p class="lead">\u9019\u662F\u4F9D\u4F60\u586B\u7684\u300C\u5167\u5728\u72C0\u614B\u300D\u756B\u51FA\u7684\u66F2\u7DDA\u3002\u770B\u8457\u5B83\u56DE\u7B54\uFF1A</p>\n   <div class="fig" id="curve"><svg></svg></div>\n   '.concat(Q2(1, "\u66F2\u7DDA\u7684\u6700\u4F4E\u9EDE\u662F\u54EA\u500B\u4E8B\u4EF6\uFF1F\u4ED6\u70BA\u4EC0\u9EBC\u6703\u8DCC\u5230\u8C37\u5E95\uFF1F", "", ta2("s1.curveLow", "", "")), "\n   ").concat(Q2(2, "\u9019\u689D\u66F2\u7DDA\u662F\u4E00\u8DEF\u5F80\u4E0A\u55CE\uFF1F\u9019\u544A\u8A34\u4F60\u300C\u6210\u9577\u300D\u662F\u4EC0\u9EBC\u6A23\u5B50\uFF1F", "", ta2("s1.curveShape", "", ""))) },
-        { t: "\u95DC\u9375\u8F49\u6298", r: () => "<h3>\u56DB\u3001 \u627E\u51FA\u95DC\u9375\u8F49\u6298</h3>\n   ".concat(Q2(1, "\u4F60\u8A8D\u70BA\u54EA\u4E00\u500B\u4E8B\u4EF6\u662F\u4E3B\u89D2\u6700\u91CD\u8981\u7684\u8F49\u6298\uFF1F", "", '<select data-k="s1.turn"><option value="">\u8ACB\u5F9E\u4F60\u7684\u6642\u9593\u7DDA\u9078\u4E00\u500B</option>'.concat(data.s1.events.map((e) => '<option value="'.concat(e.id, '" ').concat(data.s1.turn === e.id ? "selected" : "", ">").concat(esc(e.title || "\uFF08\u672A\u547D\u540D\uFF09"), "</option>")).join(""), "</select>")), "\n   ").concat(Q2(2, "\u70BA\u4EC0\u9EBC\u5B83\u662F\u8F49\u6298\uFF1F", "\u524D\u5F8C\u7684\u4E3B\u89D2\u6709\u4EC0\u9EBC\u4E0D\u540C", ta2("s1.turnWhy", "", "")), "\n   ").concat(Q2(3, "\u5982\u679C\u9019\u4EF6\u4E8B\u6C92\u6709\u767C\u751F\uFF0C\u6545\u4E8B\u6703\u600E\u9EBC\u767C\u5C55\uFF1F", "", ta2("s1.turnIf", "", ""))) }
+        { t: "成長曲線", r: () => '<h3>三、 主角的成長曲線</h3><p class="lead">這是依你填的「內在狀態」畫出的曲線。看著它回答：</p>\n   <div class="fig" id="curve"><svg></svg></div>\n   '.concat(Q2(1, "曲線的最低點是哪個事件？他為什麼會跌到谷底？", "", ta2("s1.curveLow", "", "")), "\n   ").concat(Q2(2, "這條曲線是一路往上嗎？這告訴你「成長」是什麼樣子？", "", ta2("s1.curveShape", "", ""))) },
+        { t: "關鍵轉折", r: () => "<h3>四、 找出關鍵轉折</h3>\n   ".concat(Q2(1, "你認為哪一個事件是主角最重要的轉折？", "", '<select data-k="s1.turn"><option value="">請從你的時間線選一個</option>'.concat(data.s1.events.map((e) => '<option value="'.concat(e.id, '" ').concat(data.s1.turn === e.id ? "selected" : "", ">").concat(esc(e.title || "（未命名）"), "</option>")).join(""), "</select>")), "\n   ").concat(Q2(2, "為什麼它是轉折？", "前後的主角有什麼不同", ta2("s1.turnWhy", "", "")), "\n   ").concat(Q2(3, "如果這件事沒有發生，故事會怎麼發展？", "", ta2("s1.turnIf", "", ""))) }
       ],
-      req: [{ k: "s1.curveLow", s: 2, l: "\u66F2\u7DDA\u6700\u4F4E\u9EDE", min: 20 }, { k: "s1.curveShape", s: 2, l: "\u6210\u9577\u7684\u6A23\u5B50", min: 20 }, { k: "s1.turn", s: 3, l: "\u95DC\u9375\u8F49\u6298\u4E8B\u4EF6" }, { k: "s1.turnWhy", s: 3, l: "\u70BA\u4EC0\u9EBC\u662F\u8F49\u6298", min: 20 }, { k: "s1.turnIf", s: 3, l: "\u5982\u679C\u6C92\u6709\u767C\u751F", min: 15 }],
+      req: [{ k: "s1.curveLow", s: 2, l: "曲線最低點", min: 20 }, { k: "s1.curveShape", s: 2, l: "成長的樣子", min: 20 }, { k: "s1.turn", s: 3, l: "關鍵轉折事件" }, { k: "s1.turnWhy", s: 3, l: "為什麼是轉折", min: 20 }, { k: "s1.turnIf", s: 3, l: "如果沒有發生", min: 15 }],
       check: () => {
         const ev = data.s1.events.filter((e) => len(e.title) && len(e.reaction));
-        return ev.length >= 5 ? null : { s: 1, m: "\u6642\u9593\u7DDA\u81F3\u5C11\u8981 5 \u500B\u4E8B\u4EF6\uFF0C\u800C\u4E14\u6BCF\u500B\u90FD\u8981\u6709\u540D\u7A31\u548C\u4E3B\u89D2\u53CD\u61C9\uFF08\u76EE\u524D\u5B8C\u6210 ".concat(ev.length, " \u500B\uFF09") };
+        return ev.length >= 5 ? null : { s: 1, m: "時間線至少要 5 個事件，而且每個都要有名稱和主角反應（目前完成 ".concat(ev.length, " 個）") };
       }
     },
     2: {
       steps: [
-        { t: "\u4E00\u958B\u59CB\u7684\u4ED6", r: () => "<h3>\u4E00\u3001 \u4E3B\u89D2\u4E00\u958B\u59CB\u662F\u600E\u6A23\u7684\u4EBA\uFF1F</h3>\n   ".concat(Q2(1, "\u7528\u4E09\u500B\u8A5E\u5F62\u5BB9\u6545\u4E8B\u958B\u982D\u7684\u4E3B\u89D2", "", tx2("s2.q1.adj", "", "\u4F8B\uFF1A\u81EA\u4FE1\u3001\u7126\u8E81\u3001\u2026")), "\n   ").concat(Q2(2, "\u66F8\u4E2D\u54EA\u500B\u884C\u70BA\u6216\u54EA\u53E5\u8A71\u8B93\u4F60\u9019\u6A23\u8A8D\u70BA\uFF1F", "", ta2("s2.q1.evidence", "", "") + pg2("s2.q1.page")), "\n   ").concat(Q2(3, "\u4ED6\u81EA\u5DF1\u600E\u9EBC\u770B\u81EA\u5DF1\uFF1F\u548C\u4F60\u770B\u5230\u7684\u4E00\u6A23\u55CE\uFF1F", "", ta2("s2.q1.self", "", "", 2))) },
-        { t: "\u9047\u5230\u7684\u56F0\u96E3", r: () => '<h3>\u4E8C\u3001 \u4ED6\u9047\u5230\u4E86\u4EC0\u9EBC\u56F0\u96E3\uFF1F</h3>\n   <div class="row2">'.concat(ta2("s2.q2.outer", "\u5916\u5728\u7684\u56F0\u96E3", "\u8EAB\u9AD4\u3001\u6BD4\u8CFD\u3001\u751F\u6D3B\u4E2D\u767C\u751F\u7684\u4E8B")).concat(ta2("s2.q2.inner", "\u5167\u5728\u7684\u56F0\u96E3", "\u60F3\u6CD5\u3001\u60C5\u7DD2\u3001\u653E\u4E0D\u4E0B\u7684\u6771\u897F"), "</div>").concat(pg2("s2.q2.page"), "\n   ").concat(Q2(1, "\u54EA\u4E00\u7A2E\u56F0\u96E3\u624D\u662F\u771F\u6B63\u64CB\u4F4F\u4ED6\u7684\uFF1F\u70BA\u4EC0\u9EBC\uFF1F", "", ta2("s2.q2.harder", "", ""))) },
-        { t: "\u8607\u683C\u62C9\u5E95\u7684\u5F15\u5C0E", r: () => "<h3>\u4E09\u3001 \u8607\u683C\u62C9\u5E95\u5982\u4F55\u5F15\u5C0E\u4ED6\uFF1F</h3>\n   ".concat(Q2(1, "\u8607\u683C\u62C9\u5E95\u7528\u4E86\u54EA\u4E9B\u65B9\u5F0F\uFF1F\uFF08\u53EF\u8907\u9078\uFF09", "", chips2("s2.q3.ways", ["\u63D0\u51FA\u554F\u984C", "\u89AA\u81EA\u793A\u7BC4", "\u51FA\u96E3\u984C\u8003\u9A57", "\u4E0D\u56DE\u7B54\uFF0F\u6C89\u9ED8", "\u56B4\u53B2\u5C0D\u5F85", "\u8AAA\u6545\u4E8B\u6216\u6BD4\u55BB", "\u8B93\u4ED6\u81EA\u5DF1\u53BB\u9AD4\u9A57", "\u5176\u4ED6"])), "\n   ").concat(Q2(2, "\u6311\u4E00\u6B21\u8B93\u4F60\u5370\u8C61\u6700\u6DF1\u7684\u5F15\u5C0E", "\u767C\u751F\u4EC0\u9EBC\u4E8B\uFF1F\u8607\u683C\u62C9\u5E95\u505A\u4E86\u4EC0\u9EBC\uFF1F", ta2("s2.q3.example", "", "") + pg2("s2.q3.page")), "\n   ").concat(Q2(3, "\u8607\u683C\u62C9\u5E95\u70BA\u4EC0\u9EBC\u4E0D\u76F4\u63A5\u544A\u8A34\u4ED6\u7B54\u6848\uFF1F", "", ta2("s2.q3.why", "", ""))) },
-        { t: "\u6700\u5F8C\u7684\u6539\u8B8A", r: () => "<h3>\u56DB\u3001 \u4E3B\u89D2\u6700\u5F8C\u6539\u8B8A\u7684\u662F\u4EC0\u9EBC\uFF1F</h3>\n   ".concat(Q2(1, "\u7528\u4E00\u53E5\u8A71\u5BEB\u51FA\u4ED6\u7684\u8F49\u8B8A", "\u5F9E\uFF3F\uFF3F\u7684\u4EBA\uFF0C\u8B8A\u6210\uFF3F\uFF3F\u7684\u4EBA", tx2("s2.q4.from", "", "")), "\n   ").concat(Q2(2, "\u4EC0\u9EBC\u771F\u6B63\u6539\u8B8A\u4E86\uFF1F\u4EC0\u9EBC\u5176\u5BE6\u6C92\u6709\u8B8A\uFF1F", "", ta2("s2.q4.what", "", "") + pg2("s2.q4.page"))) },
-        { t: "\u8A55\u50F9\u8207\u9023\u7D50", r: () => "<h3>\u4E94\u3001 \u4F60\u600E\u9EBC\u770B\uFF1F</h3>\n   ".concat(Q2(1, "\u300C\u8607\u683C\u62C9\u5E95\u662F\u4E00\u4F4D\u597D\u8001\u5E2B\u3002\u300D\u4F60\u540C\u610F\u55CE\uFF1F", "", chips2("s2.q5.agree", ["\u975E\u5E38\u540C\u610F", "\u5927\u81F4\u540C\u610F", "\u4E00\u534A\u4E00\u534A", "\u4E0D\u592A\u540C\u610F", "\u4E0D\u540C\u610F"], false)), "\n   ").concat(Q2(2, "\u7406\u7531\uFF08\u8981\u6709\u66F8\u4E2D\u7684\u6839\u64DA\uFF09", "", ta2("s2.q5.reason", "", "")), "\n   ").concat(Q2(3, "\u4F60\u7684\u751F\u6D3B\u4E2D\uFF0C\u6709\u6C92\u6709\u626E\u6F14\u300C\u8607\u683C\u62C9\u5E95\u300D\u89D2\u8272\u7684\u4EBA\u6216\u4E8B\uFF1F", "\u4E0D\u4E00\u5B9A\u662F\u4EBA\uFF0C\u4E5F\u53EF\u80FD\u662F\u4E00\u6B21\u5931\u6557\u3001\u4E00\u672C\u66F8", ta2("s2.q5.life", "", "", 2))) }
+        { t: "一開始的他", r: () => "<h3>一、 主角一開始是怎樣的人？</h3>\n   ".concat(Q2(1, "用三個詞形容故事開頭的主角", "", tx2("s2.q1.adj", "", "例：自信、焦躁、…")), "\n   ").concat(Q2(2, "書中哪個行為或哪句話讓你這樣認為？", "", ta2("s2.q1.evidence", "", "") + pg2("s2.q1.page")), "\n   ").concat(Q2(3, "他自己怎麼看自己？和你看到的一樣嗎？", "", ta2("s2.q1.self", "", "", 2))) },
+        { t: "遇到的困難", r: () => '<h3>二、 他遇到了什麼困難？</h3>\n   <div class="row2">'.concat(ta2("s2.q2.outer", "外在的困難", "身體、比賽、生活中發生的事")).concat(ta2("s2.q2.inner", "內在的困難", "想法、情緒、放不下的東西"), "</div>").concat(pg2("s2.q2.page"), "\n   ").concat(Q2(1, "哪一種困難才是真正擋住他的？為什麼？", "", ta2("s2.q2.harder", "", ""))) },
+        { t: "蘇格拉底的引導", r: () => "<h3>三、 蘇格拉底如何引導他？</h3>\n   ".concat(Q2(1, "蘇格拉底用了哪些方式？（可複選）", "", chips2("s2.q3.ways", ["提出問題", "親自示範", "出難題考驗", "不回答／沉默", "嚴厲對待", "說故事或比喻", "讓他自己去體驗", "其他"])), "\n   ").concat(Q2(2, "挑一次讓你印象最深的引導", "發生什麼事？蘇格拉底做了什麼？", ta2("s2.q3.example", "", "") + pg2("s2.q3.page")), "\n   ").concat(Q2(3, "蘇格拉底為什麼不直接告訴他答案？", "", ta2("s2.q3.why", "", ""))) },
+        { t: "最後的改變", r: () => "<h3>四、 主角最後改變的是什麼？</h3>\n   ".concat(Q2(1, "用一句話寫出他的轉變", "從＿＿的人，變成＿＿的人", tx2("s2.q4.from", "", "")), "\n   ").concat(Q2(2, "什麼真正改變了？什麼其實沒有變？", "", ta2("s2.q4.what", "", "") + pg2("s2.q4.page"))) },
+        { t: "評價與連結", r: () => "<h3>五、 你怎麼看？</h3>\n   ".concat(Q2(1, "「蘇格拉底是一位好老師。」你同意嗎？", "", chips2("s2.q5.agree", ["非常同意", "大致同意", "一半一半", "不太同意", "不同意"], false)), "\n   ").concat(Q2(2, "理由（要有書中的根據）", "", ta2("s2.q5.reason", "", "")), "\n   ").concat(Q2(3, "你的生活中，有沒有扮演「蘇格拉底」角色的人或事？", "不一定是人，也可能是一次失敗、一本書", ta2("s2.q5.life", "", "", 2))) }
       ],
-      req: [{ k: "s2.q1.adj", s: 0, l: "\u4E09\u500B\u5F62\u5BB9\u8A5E" }, { k: "s2.q1.evidence", s: 0, l: "\u66F8\u4E2D\u6839\u64DA", min: 15 }, { k: "s2.q2.outer", s: 1, l: "\u5916\u5728\u56F0\u96E3" }, { k: "s2.q2.inner", s: 1, l: "\u5167\u5728\u56F0\u96E3" }, { k: "s2.q2.harder", s: 1, l: "\u54EA\u7A2E\u56F0\u96E3\u64CB\u4F4F\u4ED6", min: 20 }, { k: "s2.q3.example", s: 2, l: "\u5370\u8C61\u6700\u6DF1\u7684\u5F15\u5C0E" }, { k: "s2.q3.why", s: 2, l: "\u70BA\u4EC0\u9EBC\u4E0D\u76F4\u63A5\u8AAA", min: 20 }, { k: "s2.q4.from", s: 3, l: "\u4E00\u53E5\u8A71\u7684\u8F49\u8B8A" }, { k: "s2.q4.what", s: 3, l: "\u4EC0\u9EBC\u6539\u8B8A\u4E86", min: 20 }, { k: "s2.q5.agree", s: 4, l: "\u540C\u610F\u7A0B\u5EA6" }, { k: "s2.q5.reason", s: 4, l: "\u7406\u7531", min: 20 }]
+      req: [{ k: "s2.q1.adj", s: 0, l: "三個形容詞" }, { k: "s2.q1.evidence", s: 0, l: "書中根據", min: 15 }, { k: "s2.q2.outer", s: 1, l: "外在困難" }, { k: "s2.q2.inner", s: 1, l: "內在困難" }, { k: "s2.q2.harder", s: 1, l: "哪種困難擋住他", min: 20 }, { k: "s2.q3.example", s: 2, l: "印象最深的引導" }, { k: "s2.q3.why", s: 2, l: "為什麼不直接說", min: 20 }, { k: "s2.q4.from", s: 3, l: "一句話的轉變" }, { k: "s2.q4.what", s: 3, l: "什麼改變了", min: 20 }, { k: "s2.q5.agree", s: 4, l: "同意程度" }, { k: "s2.q5.reason", s: 4, l: "理由", min: 20 }]
     },
     3: {
-      steps: [0, 1, 2].map((i) => ({ t: "\u89C0\u9EDE " + (i + 1), r: () => "<h3>".concat(["\u4E00", "\u4E8C", "\u4E09"][i], "\u3001 \u7B2C ").concat(i + 1, ' \u500B\u91CD\u8981\u89C0\u9EDE</h3>\n   <p class="lead">\u6311\u4E00\u500B\u4F60\u89BA\u5F97<b>\u6700\u91CD\u8981</b>\u6216<b>\u6700\u60F3\u4E0D\u901A</b>\u7684\u89C0\u9EDE\u3002</p>\n   ').concat(tx2("s3.ideas.".concat(i, ".title"), "\u7D66\u9019\u500B\u89C0\u9EDE\u53D6\u500B\u77ED\u6A19\u984C", ""), "\n   ").concat(ta2("s3.ideas.".concat(i, ".quote"), "\u91CD\u8981\u8A9E\u53E5\uFF08\u53EF\u6458\u9304\u77ED\u53E5\uFF09\u6216\u81EA\u5DF1\u7684\u6982\u62EC", "", 2), "\n   ").concat(ta2("s3.ideas.".concat(i, ".context"), "\u51FA\u73FE\u60C5\u5883\uFF1A\u7576\u6642\u767C\u751F\u4EC0\u9EBC\u4E8B\u3001\u8AB0\u8AAA\u7684\uFF1F", "", 2), "\n   ").concat(ta2("s3.ideas.".concat(i, ".mine"), "\u6211\u7684\u7406\u89E3\uFF1A\u7528\u81EA\u5DF1\u7684\u8A71\u8AAA\uFF0C\u4E26\u8209\u4E00\u500B\u751F\u6D3B\u4F8B\u5B50", ""), "\n   ").concat(pg2("s3.ideas.".concat(i, ".page"))) })).concat([
-        { t: "\u7D71\u6574\u6838\u5FC3", r: () => {
+      steps: [0, 1, 2].map((i) => ({ t: "觀點 " + (i + 1), r: () => "<h3>".concat(["一", "二", "三"][i], "、 第 ").concat(i + 1, ' 個重要觀點</h3>\n   <p class="lead">挑一個你覺得<b>最重要</b>或<b>最想不通</b>的觀點。</p>\n   ').concat(tx2("s3.ideas.".concat(i, ".title"), "給這個觀點取個短標題", ""), "\n   ").concat(ta2("s3.ideas.".concat(i, ".quote"), "重要語句（可摘錄短句）或自己的概括", "", 2), "\n   ").concat(ta2("s3.ideas.".concat(i, ".context"), "出現情境：當時發生什麼事、誰說的？", "", 2), "\n   ").concat(ta2("s3.ideas.".concat(i, ".mine"), "我的理解：用自己的話說，並舉一個生活例子", ""), "\n   ").concat(pg2("s3.ideas.".concat(i, ".page"))) })).concat([
+        { t: "統整核心", r: () => {
           const I = data.s3.ideas;
-          return '<h3>\u56DB\u3001 \u7D71\u6574\u672C\u66F8\u7684\u6838\u5FC3\u601D\u60F3</h3>\n   <div class="cards">'.concat(I.map((x, i) => '<div class="card"><b>\u89C0\u9EDE '.concat(i + 1, "\uFF1A</b>").concat(esc(x.title) || '<span class="empty">\u672A\u586B</span>', ' <span class="note">').concat(esc(x.page || ""), "</span></div>")).join(""), "</div>\n   ").concat(Q2(1, "\u9019\u4E09\u500B\u89C0\u9EDE\u4E4B\u9593\u662F\u4EC0\u9EBC\u95DC\u4FC2\uFF1F", "", chips2("s3.rel", ["\u4E00\u500B\u662F\u57FA\u790E\uFF0C\u5176\u4ED6\u7531\u5B83\u5EF6\u4F38", "\u5C64\u5C64\u6DF1\u5165", "\u4E92\u76F8\u88DC\u5145", "\u770B\u8D77\u4F86\u6709\u9EDE\u77DB\u76FE"], false) + ta2("s3.link", "\u8AAA\u660E", "", 2)), "\n   ").concat(Q2(2, "\u7528\u4E00\u53E5\u8A71\u5BEB\u51FA\u672C\u66F8\u7684\u6838\u5FC3\u601D\u60F3", "", ta2("s3.core", "", "\u9019\u662F\u4F60\u81EA\u5DF1\u7684\u7D50\u8AD6", 2)), "\n   ").concat(Q2(3, "\u4F60\u540C\u610F\u9019\u500B\u6838\u5FC3\u601D\u60F3\u55CE\uFF1F\u5B83\u6709\u6C92\u6709\u505A\u4E0D\u5230\u6216\u4E0D\u9069\u7528\u7684\u6642\u5019\uFF1F", "", ta2("s3.agreeWhy", "", "")));
+          return '<h3>四、 統整本書的核心思想</h3>\n   <div class="cards">'.concat(I.map((x, i) => '<div class="card"><b>觀點 '.concat(i + 1, "：</b>").concat(esc(x.title) || '<span class="empty">未填</span>', ' <span class="note">').concat(esc(x.page || ""), "</span></div>")).join(""), "</div>\n   ").concat(Q2(1, "這三個觀點之間是什麼關係？", "", chips2("s3.rel", ["一個是基礎，其他由它延伸", "層層深入", "互相補充", "看起來有點矛盾"], false) + ta2("s3.link", "說明", "", 2)), "\n   ").concat(Q2(2, "用一句話寫出本書的核心思想", "", ta2("s3.core", "", "這是你自己的結論", 2)), "\n   ").concat(Q2(3, "你同意這個核心思想嗎？它有沒有做不到或不適用的時候？", "", ta2("s3.agreeWhy", "", "")));
         } }
       ]),
-      req: [0, 1, 2].flatMap((i) => [{ k: "s3.ideas.".concat(i, ".quote"), s: i, l: "\u89C0\u9EDE".concat(i + 1, "\u7684\u8A9E\u53E5\u6216\u6982\u62EC") }, { k: "s3.ideas.".concat(i, ".context"), s: i, l: "\u89C0\u9EDE".concat(i + 1, "\u7684\u51FA\u73FE\u60C5\u5883") }, { k: "s3.ideas.".concat(i, ".mine"), s: i, l: "\u89C0\u9EDE".concat(i + 1, "\u7684\u6211\u7684\u7406\u89E3"), min: 20 }, { k: "s3.ideas.".concat(i, ".page"), s: i, l: "\u89C0\u9EDE".concat(i + 1, "\u7684\u9801\u78BC") }]).concat([{ k: "s3.link", s: 3, l: "\u4E09\u500B\u89C0\u9EDE\u7684\u95DC\u4FC2", min: 15 }, { k: "s3.core", s: 3, l: "\u6838\u5FC3\u601D\u60F3", min: 10 }, { k: "s3.agreeWhy", s: 3, l: "\u540C\u610F\u8207\u9650\u5236", min: 20 }])
+      req: [0, 1, 2].flatMap((i) => [{ k: "s3.ideas.".concat(i, ".quote"), s: i, l: "觀點".concat(i + 1, "的語句或概括") }, { k: "s3.ideas.".concat(i, ".context"), s: i, l: "觀點".concat(i + 1, "的出現情境") }, { k: "s3.ideas.".concat(i, ".mine"), s: i, l: "觀點".concat(i + 1, "的我的理解"), min: 20 }, { k: "s3.ideas.".concat(i, ".page"), s: i, l: "觀點".concat(i + 1, "的頁碼") }]).concat([{ k: "s3.link", s: 3, l: "三個觀點的關係", min: 15 }, { k: "s3.core", s: 3, l: "核心思想", min: 10 }, { k: "s3.agreeWhy", s: 3, l: "同意與限制", min: 20 }])
     },
     4: {
-      steps: [{ t: "\u60C5\u5883\u5927\u5EF3", r: () => scView2() }],
+      steps: [{ t: "情境大廳", r: () => scView2() }],
       req: [],
       check: () => {
         const n = SCS.filter((s) => getP(data, "s4.sc.".concat(s.id, ".done"))).length;
-        return n >= 2 ? null : { s: 0, m: "\u81F3\u5C11\u5B8C\u6210 2 \u500B\u60C5\u5883\uFF08\u76EE\u524D ".concat(n, " \u500B\uFF09") };
+        return n >= 2 ? null : { s: 0, m: "至少完成 2 個情境（目前 ".concat(n, " 個）") };
       }
     },
     5: {
       steps: [
-        { t: "\u6D3B\u52D5\u5B9A\u4F4D", r: () => '<h3>\u4E00\u3001 \u6D3B\u52D5\u5B9A\u4F4D</h3><p class="lead">\u4F60\u662F\u6D3B\u52D5\u8A2D\u8A08\u8005\u3002\u5C0D\u8C61\u662F\u548C\u4F60\u4E00\u6A23\u7684\u570B\u4E2D\u751F\u3002</p>\n   '.concat(tx2("s5.name", "\u6D3B\u52D5\u540D\u7A31", "\u53D6\u4E00\u500B\u8B93\u4EBA\u60F3\u53C3\u52A0\u7684\u540D\u5B57"), "\n   ").concat(tx2("s5.who", "\u53C3\u52A0\u5C0D\u8C61\u8207\u4EBA\u6578", "\u4F8B\uFF1A\u570B\u4E2D\u751F 20 \u4EBA"), "\n   ").concat(ta2("s5.purpose", "\u6D3B\u52D5\u76EE\u7684\uFF1A\u53C3\u52A0\u8005\u53EF\u80FD\u6709\u4EC0\u9EBC\u56F0\u64FE\uFF1F\u4F60\u60F3\u5E6B\u4ED6\u5011\u4EC0\u9EBC\uFF1F", "")) },
-        { t: "\u9AD4\u9A57\u95DC\u5361", r: () => {
+        { t: "活動定位", r: () => '<h3>一、 活動定位</h3><p class="lead">你是活動設計者。對象是和你一樣的國中生。</p>\n   '.concat(tx2("s5.name", "活動名稱", "取一個讓人想參加的名字"), "\n   ").concat(tx2("s5.who", "參加對象與人數", "例：國中生 20 人"), "\n   ").concat(ta2("s5.purpose", "活動目的：參加者可能有什麼困擾？你想幫他們什麼？", "")) },
+        { t: "體驗關卡", r: () => {
           const L = data.s5.levels;
-          return '<h3>\u4E8C\u3001 \u9AD4\u9A57\u95DC\u5361</h3><p class="lead">\u81F3\u5C11\u4E09\u500B\u95DC\u5361\u3002\u6BCF\u4E00\u95DC\u90FD\u8981\u8B93\u53C3\u52A0\u8005<b>\u89AA\u8EAB\u9AD4\u9A57</b>\uFF0C\u800C\u4E0D\u662F\u807D\u6F14\u8B1B\u3002</p>\n   <div class="cards">'.concat(L.map((l, i) => {
+          return '<h3>二、 體驗關卡</h3><p class="lead">至少三個關卡。每一關都要讓參加者<b>親身體驗</b>，而不是聽演講。</p>\n   <div class="cards">'.concat(L.map((l, i) => {
             const b = "s5.levels.".concat(i, ".");
-            return '<div class="card"><div class="ch"><b>\u7B2C '.concat(i + 1, ' \u95DC</b><span class="tools"><button class="mini" data-a="lvUp" data-i="').concat(i, '">\u2191</button><button class="mini" data-a="lvDn" data-i="').concat(i, '">\u2193</button><button class="mini" data-a="lvDel" data-i="').concat(i, '">\u522A\u9664</button></span></div>\n     ').concat(tx2(b + "title", "\u95DC\u5361\u540D\u7A31", "")).concat(ta2(b + "how", "\u64CD\u4F5C\u65B9\u5F0F\uFF1A\u53C3\u52A0\u8005\u8981\u505A\u4EC0\u9EBC\uFF1F\u9700\u8981\u4EC0\u9EBC\u9053\u5177\uFF1F\u591A\u4E45\uFF1F", "", 3), "\n     ").concat(ta2(b + "idea", "\u5C0D\u61C9\u7684\u66F8\u4E2D\u601D\u60F3", "", 2), '<div class="row2">').concat(tx2(b + "ref", "\u53C3\u8003\u60C5\u7BC0", "")).concat(tx2(b + "page", "\u9801\u78BC", "\u4F8B\uFF1Ap.120"), "</div></div>");
-          }).join(""), '</div>\n   <p><button class="btn amb" data-a="lvAdd">\uFF0B \u65B0\u589E\u95DC\u5361</button></p>');
+            return '<div class="card"><div class="ch"><b>第 '.concat(i + 1, ' 關</b><span class="tools"><button class="mini" data-a="lvUp" data-i="').concat(i, '">↑</button><button class="mini" data-a="lvDn" data-i="').concat(i, '">↓</button><button class="mini" data-a="lvDel" data-i="').concat(i, '">刪除</button></span></div>\n     ').concat(tx2(b + "title", "關卡名稱", "")).concat(ta2(b + "how", "操作方式：參加者要做什麼？需要什麼道具？多久？", "", 3), "\n     ").concat(ta2(b + "idea", "對應的書中思想", "", 2), '<div class="row2">').concat(tx2(b + "ref", "參考情節", "")).concat(tx2(b + "page", "頁碼", "例：p.120"), "</div></div>");
+          }).join(""), '</div>\n   <p><button class="btn amb" data-a="lvAdd">＋ 新增關卡</button></p>');
         } },
-        { t: "\u5E36\u8D70\u7684\u89C0\u5FF5", r: () => "<h3>\u4E09\u3001 \u53C3\u52A0\u8005\u5E36\u8D70\u7684\u89C0\u5FF5</h3>\n   ".concat(ta2("s5.takeaway", "\u6D3B\u52D5\u7D50\u675F\u6642\uFF0C\u4F60\u6700\u5E0C\u671B\u53C3\u52A0\u8005\u5E36\u8D70\u4EC0\u9EBC\u89C0\u5FF5\uFF1F", "", 2), "\n   ").concat(ta2("s5.risk", "\u53EF\u80FD\u6709\u53C3\u52A0\u8005\u89BA\u5F97\u7121\u804A\u6216\u4E0D\u8A8D\u771F\uFF0C\u4F60\u6703\u600E\u9EBC\u8ABF\u6574\uFF1F", "", 2), '\n   <p class="lead" style="margin-top:20px">\u6D3B\u52D5\u6D77\u5831\u9810\u89BD</p>').concat(campPoster2(data)) }
+        { t: "帶走的觀念", r: () => "<h3>三、 參加者帶走的觀念</h3>\n   ".concat(ta2("s5.takeaway", "活動結束時，你最希望參加者帶走什麼觀念？", "", 2), "\n   ").concat(ta2("s5.risk", "可能有參加者覺得無聊或不認真，你會怎麼調整？", "", 2), '\n   <p class="lead" style="margin-top:20px">活動海報預覽</p>').concat(campPoster2(data)) }
       ],
-      req: [{ k: "s5.name", s: 0, l: "\u6D3B\u52D5\u540D\u7A31" }, { k: "s5.purpose", s: 0, l: "\u6D3B\u52D5\u76EE\u7684", min: 20 }, { k: "s5.takeaway", s: 2, l: "\u5E36\u8D70\u7684\u89C0\u5FF5", min: 10 }],
+      req: [{ k: "s5.name", s: 0, l: "活動名稱" }, { k: "s5.purpose", s: 0, l: "活動目的", min: 20 }, { k: "s5.takeaway", s: 2, l: "帶走的觀念", min: 10 }],
       check: () => {
         const L = data.s5.levels.filter((l) => len(l.title) && len(l.how) && len(l.idea));
-        return L.length >= 3 ? null : { s: 1, m: "\u81F3\u5C11\u8981\u6709 3 \u500B\u5B8C\u6574\u95DC\u5361\uFF08\u540D\u7A31\u3001\u64CD\u4F5C\u65B9\u5F0F\u3001\u66F8\u4E2D\u601D\u60F3\u90FD\u8981\u586B\uFF0C\u76EE\u524D ".concat(L.length, " \u500B\uFF09") };
+        return L.length >= 3 ? null : { s: 1, m: "至少要有 3 個完整關卡（名稱、操作方式、書中思想都要填，目前 ".concat(L.length, " 個）") };
       }
     },
     6: {
       steps: [
-        { t: "\u6210\u679C\u7E3D\u89BD", r: () => '<h3>\u4E00\u3001 \u6211\u7684\u95B1\u8B80\u6210\u679C</h3><p class="lead">\u9019\u662F\u4F60\u524D\u9762\u5BEB\u4E0B\u7684\u5167\u5BB9\uFF0C\u81EA\u52D5\u6574\u7406\u5728\u9019\u88E1\u3002\u8981\u4FEE\u6539\uFF0C\u56DE\u5230\u90A3\u4E00\u7AD9\u6539\u5C31\u597D\u3002</p><div class="summ">'.concat(summary2(data), "</div>") },
-        { t: "\u95B1\u8B80\u5FC3\u5F97", r: () => "<h3>\u4E8C\u3001 \u6211\u7684\u95B1\u8B80\u5FC3\u5F97</h3>\n   ".concat(Q2(1, "\u66F8\u4E2D\u6700\u6253\u52D5\u6211\u7684\u4E00\u53E5\u8A71\u6216\u4E00\u500B\u756B\u9762", "", ta2("s6.r1", "", "", 2) + pg2("s6.r1page")), "\n   ").concat(Q2(2, "\u8B80\u5B8C\u4E4B\u5F8C\uFF0C\u6211\u6539\u8B8A\u4E86\u54EA\u4E00\u500B\u60F3\u6CD5\uFF1F", "", ta2("s6.r2", "", "")), "\n   ").concat(Q2(3, "\u63A5\u4E0B\u4F86\uFF0C\u6211\u60F3\u5728\u751F\u6D3B\u4E2D\u5BE6\u8E10\u7684\u4E00\u4EF6\u4E8B", "", ta2("s6.r3", "", "", 2)), "\n   ").concat(Q2(4, "\u5B8C\u6574\u7684\u95B1\u8B80\u5FC3\u5F97", "\u628A\u4E0A\u9762\u7684\u60F3\u6CD5\u4E32\u8D77\u4F86\uFF0C\u5BEB\u6210\u4E00\u6BB5\u5B8C\u6574\u7684\u5FC3\u5F97", ta2("s6.whole", "", "", 8))) }
+        { t: "成果總覽", r: () => '<h3>一、 我的閱讀成果</h3><p class="lead">這是你前面寫下的內容，自動整理在這裡。要修改，回到那一站改就好。</p><div class="summ">'.concat(summary2(data), "</div>") },
+        { t: "閱讀心得", r: () => "<h3>二、 我的閱讀心得</h3>\n   ".concat(Q2(1, "書中最打動我的一句話或一個畫面", "", ta2("s6.r1", "", "", 2) + pg2("s6.r1page")), "\n   ").concat(Q2(2, "讀完之後，我改變了哪一個想法？", "", ta2("s6.r2", "", "")), "\n   ").concat(Q2(3, "接下來，我想在生活中實踐的一件事", "", ta2("s6.r3", "", "", 2)), "\n   ").concat(Q2(4, "完整的閱讀心得", "把上面的想法串起來，寫成一段完整的心得", ta2("s6.whole", "", "", 8))) }
       ],
-      req: [{ k: "s6.r1", s: 1, l: "\u6700\u6253\u52D5\u6211\u7684\u4E00\u53E5\u8A71" }, { k: "s6.r2", s: 1, l: "\u6539\u8B8A\u7684\u60F3\u6CD5", min: 15 }, { k: "s6.r3", s: 1, l: "\u60F3\u5BE6\u8E10\u7684\u4E00\u4EF6\u4E8B", min: 12 }, { k: "s6.whole", s: 1, l: "\u5B8C\u6574\u5FC3\u5F97", min: 120 }]
+      req: [{ k: "s6.r1", s: 1, l: "最打動我的一句話" }, { k: "s6.r2", s: 1, l: "改變的想法", min: 15 }, { k: "s6.r3", s: 1, l: "想實踐的一件事", min: 12 }, { k: "s6.whole", s: 1, l: "完整心得", min: 120 }]
     }
   };
   const SCS = [
-    { id: "a", t: "\u8003\u8A66\u5931\u6557\u5F8C\uFF0C\u8A8D\u70BA\u81EA\u5DF1\u6C92\u6709\u80FD\u529B", story: "\u6BB5\u8003\u6578\u5B78\u8003\u4E86 52 \u5206\u3002\u770B\u8457\u8003\u5377\uFF0C\u4F60\u5FC3\u88E1\u5192\u51FA\u4E00\u53E5\u8A71\uFF1A\u300C\u6211\u5C31\u662F\u4E0D\u9069\u5408\u8B80\u6578\u5B78\uFF0C\u518D\u600E\u9EBC\u52AA\u529B\u4E5F\u6C92\u7528\u3002\u300D" },
-    { id: "b", t: "\u70BA\u4E86\u8FFD\u6C42\u6210\u7E3E\uFF0C\u751F\u6D3B\u5145\u6EFF\u7126\u616E", story: "\u77E5\u8B58\u738B\u6BD4\u8CFD\u524D\u4E00\u9031\uFF0C\u4F60\u6BCF\u5929\u8B80\u5230\u534A\u591C\uFF0C\u8EBA\u5728\u5E8A\u4E0A\u9084\u5728\u60F3\u984C\u76EE\u3002\u5403\u98EF\u3001\u804A\u5929\u90FD\u89BA\u5F97\u5728\u6D6A\u8CBB\u6642\u9593\uFF0C\u5FC3\u4E00\u76F4\u975C\u4E0D\u4E0B\u4F86\u3002" },
-    { id: "c", t: "\u4E00\u76F4\u5728\u610F\u5225\u4EBA\u5982\u4F55\u770B\u5F85\u81EA\u5DF1", story: "\u4E0A\u53F0\u5831\u544A\u6642\u8B1B\u932F\u4E00\u500B\u5B57\uFF0C\u6709\u540C\u5B78\u7B11\u4E86\u3002\u4E4B\u5F8C\u4E00\u6574\u5929\uFF0C\u4F60\u4E00\u76F4\u60F3\uFF1A\u300C\u5927\u5BB6\u4E00\u5B9A\u89BA\u5F97\u6211\u5F88\u4E1F\u81C9\u3002\u300D" },
-    { id: "d", t: "\u660E\u660E\u52AA\u529B\uFF0C\u537B\u7121\u6CD5\u63A5\u53D7\u81EA\u5DF1\u7684\u4E0D\u8DB3", story: "\u4E00\u984C\u7DF4\u4E86\u5F88\u591A\u6B21\u7684\u984C\u76EE\uFF0C\u6BD4\u8CFD\u6642\u9084\u662F\u7B54\u932F\u3002\u4F60\u89BA\u5F97\u52AA\u529B\u90FD\u767D\u8CBB\u4E86\uFF0C\u5F88\u6C23\u81EA\u5DF1\u300C\u600E\u9EBC\u9019\u9EBC\u4E0D\u722D\u6C23\u300D\u3002" },
-    { id: "x", t: "\u81EA\u8A02\u60C5\u5883", story: "" }
+    { id: "a", t: "考試失敗後，認為自己沒有能力", story: "段考數學考了 52 分。看著考卷，你心裡冒出一句話：「我就是不適合讀數學，再怎麼努力也沒用。」" },
+    { id: "b", t: "為了追求成績，生活充滿焦慮", story: "知識王比賽前一週，你每天讀到半夜，躺在床上還在想題目。吃飯、聊天都覺得在浪費時間，心一直靜不下來。" },
+    { id: "c", t: "一直在意別人如何看待自己", story: "上台報告時講錯一個字，有同學笑了。之後一整天，你一直想：「大家一定覺得我很丟臉。」" },
+    { id: "d", t: "明明努力，卻無法接受自己的不足", story: "一題練了很多次的題目，比賽時還是答錯。你覺得努力都白費了，很氣自己「怎麼這麼不爭氣」。" },
+    { id: "x", t: "自訂情境", story: "" }
   ];
   const SCQ = [
-    ["mine1", "\u5982\u679C\u4F60\u662F\u6545\u4E8B\u4E2D\u7684\u4EBA\uFF0C\u7B2C\u4E00\u500B\u5FF5\u982D\u548C\u611F\u53D7\u662F\u4EC0\u9EBC\uFF1F", ""],
-    ["mine2", "\u5148\u4E0D\u770B\u66F8\uFF1A\u4F60\u6703\u600E\u9EBC\u89E3\u6C7A\uFF1F", "\u5BEB\u51FA\u4F60\u81EA\u5DF1\u7684\u65B9\u6CD5"],
-    ["result", "\u4F60\u7684\u65B9\u6CD5\u53EF\u80FD\u5E36\u4F86\u4EC0\u9EBC\u7D50\u679C\uFF1F\u6709\u4EC0\u9EBC\u597D\u8655\u3001\u6709\u4EC0\u9EBC\u554F\u984C\uFF1F", ""],
-    ["book", "\u66F8\u4E2D\u54EA\u500B\u60F3\u6CD5\u6216\u60C5\u7BC0\u53EF\u4EE5\u5E6B\u4E0A\u5FD9\uFF1F", "\u5BEB\u51FA\u662F\u54EA\u4E00\u6BB5\u3001\u4E3B\u89D2\u7576\u6642\u600E\u9EBC\u505A"],
-    ["redo", "\u904B\u7528\u66F8\u4E2D\u7684\u601D\u60F3\uFF0C\u91CD\u65B0\u8A2D\u8A08\u4F60\u7684\u505A\u6CD5", "\u5177\u9AD4\u5BEB\u51FA\u300C\u6211\u6703\u2026\u2026\u300D"],
-    ["compare", "\u6BD4\u4E00\u6BD4\uFF1A\u524D\u5F8C\u5169\u7A2E\u505A\u6CD5\u5DEE\u5728\u54EA\u88E1\uFF1F\u66F8\u4E2D\u7684\u601D\u60F3\u5728\u9019\u88E1\u6709\u6C92\u6709\u9650\u5236\uFF1F", ""]
+    ["mine1", "如果你是故事中的人，第一個念頭和感受是什麼？", ""],
+    ["mine2", "先不看書：你會怎麼解決？", "寫出你自己的方法"],
+    ["result", "你的方法可能帶來什麼結果？有什麼好處、有什麼問題？", ""],
+    ["book", "書中哪個想法或情節可以幫上忙？", "寫出是哪一段、主角當時怎麼做"],
+    ["redo", "運用書中的思想，重新設計你的做法", "具體寫出「我會……」"],
+    ["compare", "比一比：前後兩種做法差在哪裡？書中的思想在這裡有沒有限制？", ""]
   ];
-  const nz = (v, dflt = "\uFF08\u672A\u586B\u5BEB\uFF09") => len(v) ? '<div class="ans">'.concat(esc(v), "</div>") : '<div class="ans e">'.concat(dflt, "</div>");
-  const SECS = [["cover", "\u5C01\u9762"], ["story", "\u6545\u4E8B\u67B6\u69CB\u8207\u91CD\u8981\u4E8B\u4EF6"], ["char", "\u4EBA\u7269\u5206\u6790\u53CA\u6210\u9577\u6B77\u7A0B"], ["core", "\u6838\u5FC3\u601D\u60F3\u8207\u91CD\u8981\u60C5\u7BC0"], ["index", "\u91CD\u8981\u89C0\u9EDE\u53CA\u9801\u78BC\u7D22\u5F15"], ["scene", "\u60C5\u5883\u5206\u6790\u8207\u89E3\u6C7A\u65B9\u6CD5"], ["camp", "\u8A13\u7DF4\u71DF\u4F01\u756B"], ["refl", "\u6211\u7684\u95B1\u8B80\u53CD\u601D"]];
-  const SHELF = [["b1", "\u7B2C\u4E00\u518A", "\u6DF1\u591C\u52A0\u6CB9\u7AD9\u9047\u898B\u8607\u683C\u62C9\u5E95", "\u548C\u5E73\u52C7\u58EB\u6210\u9577\u8A13\u7DF4\u71DF"], ["af", "\u7B2C\u4E8C\u518A", "\u52D5\u7269\u8FB2\u838A", "\u5236\u5EA6\u6539\u9769\u59D4\u54E1\u6703"], ["bw", "\u7B2C\u4E09\u518A", "\u6CE1\u6CE1\u7D19\u7537\u5B69", "\u4EBA\u7269\u5C08\u8A2A\u8207\u6210\u9577\u89E3\u5BC6"], ["bt", "\u7B2C\u56DB\u518A", "\u8C9D\u591A\u82AC\u8207\u4ED6\u7684\u97F3\u6A02\uFF0B21\u500B\u5275\u610F\u5BE6\u9A57", "\u8C9D\u591A\u82AC\u5275\u610F\u63A2\u7D22\u5C55"], ["av", "\u7B2C\u4E94\u518A", "\u7FFB\u9801\u5927\u9A5A\u5947\uFF1A\u52D5\u7269\u773C\u4E2D\u7684\u4E16\u754C", "\u52D5\u7269\u8996\u89D2\u89C0\u5BDF\u7814\u7A76\u5BA4"], ["hd", "\u7B2C\u516D\u518A", "\u5927\u91AB\u9662\u5C0F\u91AB\u5E2B", "\u91AB\u7642\u502B\u7406\u6848\u4F8B\u6703\u8B70"]];
+  const nz = (v, dflt = "（未填寫）") => len(v) ? '<div class="ans">'.concat(esc(v), "</div>") : '<div class="ans e">'.concat(dflt, "</div>");
+  const SECS = [["cover", "封面"], ["story", "故事架構與重要事件"], ["char", "人物分析及成長歷程"], ["core", "核心思想與重要情節"], ["index", "重要觀點及頁碼索引"], ["scene", "情境分析與解決方法"], ["camp", "訓練營企畫"], ["refl", "我的閱讀反思"]];
+  const SHELF = [["b1", "第一冊", "深夜加油站遇見蘇格拉底", "和平勇士成長訓練營"], ["af", "第二冊", "動物農莊", "制度改革委員會"], ["bw", "第三冊", "泡泡紙男孩", "人物專訪與成長解密"], ["bt", "第四冊", "貝多芬與他的音樂＋21個創意實驗", "貝多芬創意探索展"], ["av", "第五冊", "翻頁大驚奇：動物眼中的世界", "動物視角觀察研究室"], ["hd", "第六冊", "大醫院小醫師", "醫療倫理案例會議"]];
   async function submitStation(n) {
     const S = STATIONS[n];
     const msg = (t) => {
@@ -970,8 +970,8 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       if (m) m.textContent = t;
     };
     if (PV) {
-      toast2("\u9810\u89BD\u6A21\u5F0F\u4E0D\u6703\u9001\u51FA\uFF08\u5B78\u751F\u6309\u4E0B\u6703\u6AA2\u67E5\u4E26\u6A19\u8A18\u5B8C\u6210\uFF09");
-      msg("\u9810\u89BD\u6A21\u5F0F\u4E0D\u6703\u9001\u51FA");
+      toast2("預覽模式不會送出（學生按下會檢查並標記完成）");
+      msg("預覽模式不會送出");
       return;
     }
     const c = S.check && S.check();
@@ -986,7 +986,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       if (!len(Array.isArray(v) ? v.join("") : v)) {
         ui.step[n] = r.s;
         render2();
-        toast2("\u8ACB\u5148\u5BEB\u4E0B\u300C".concat(r.l, "\u300D\u518D\u9001\u51FA"), 3600);
+        toast2("請先寫下「".concat(r.l, "」再送出"), 3600);
         const el = document.querySelector('[data-k="'.concat(r.k, '"]'));
         if (el) {
           el.focus();
@@ -1001,7 +1001,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       save2(true);
       ui.step[n] = thin[0].s;
       render2();
-      toast2("\u6709 ".concat(thin.length, " \u984C\u53EF\u4EE5\u60F3\u5F97\u66F4\u6DF1\u4E00\u9EDE\uFF0C\u770B\u770B\u{1F4A1}\u63D0\u793A\u518D\u6539\u6539\uFF1B\u60F3\u597D\u4E86\u518D\u6309\u4E00\u6B21\u9001\u51FA"), 5200);
+      toast2("有 ".concat(thin.length, " 題可以想得更深一點，看看💡提示再改改；想好了再按一次送出"), 5200);
       const el = document.querySelector('[data-k="'.concat(thin[0].k, '"]'));
       if (el) el.scrollIntoView({ block: "center" });
       return;
@@ -1009,12 +1009,12 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     data.done[n] = Date.now();
     save2(true);
     render2();
-    msg("\u9001\u51FA\u4E2D\u2026");
+    msg("送出中…");
     const ok = await push2();
     if (ok) {
-      msg("\u{1F389} \u5DF2\u9001\u51FA\uFF01\u7B2C ".concat(n, " \u7AD9\u5B8C\u6210\uFF08").concat(hm(data.done[n]), "\uFF09").concat(API ? "\uFF0C\u5DF2\u5B58\u5230\u96F2\u7AEF" : "\uFF0C\u7D00\u9304\u4FDD\u5B58\u5728\u9019\u53F0\u96FB\u8166", "\u3002"));
-      toast2("\u{1F389} \u5DF2\u9001\u51FA\uFF01");
-    } else msg("\u9001\u51FA\u5931\u6557\uFF1A\u66AB\u6642\u9023\u4E0D\u5230\u96F2\u7AEF\uFF0C\u8ACB\u518D\u6309\u4E00\u6B21\u300C\u9001\u51FA\u300D\uFF08\u9019\u53F0\u96FB\u8166\u4ECD\u6709\u5B58\uFF09");
+      msg("🎉 已送出！第 ".concat(n, " 站完成（").concat(hm(data.done[n]), "）").concat(API ? "，已存到雲端" : "，紀錄保存在這台電腦", "。"));
+      toast2("🎉 已送出！");
+    } else msg("送出失敗：暫時連不到雲端，請再按一次「送出」（這台電腦仍有存）");
   }
   let noteSel = SECS.map((s) => s[0]), notePage = false;
   const tok = (s) => {
@@ -1051,17 +1051,17 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     const cls = $("#cls").value.trim(), seatRaw = $("#seat").value.trim(), name = $("#nm").value.trim();
     const seat = /^\d{1,2}$/.test(seatRaw) ? String(+seatRaw) : "";
     if (!cls) {
-      toast2("\u8ACB\u586B\u73ED\u7D1A\uFF08\u4F8B\u5982 801\uFF09");
+      toast2("請填班級（例如 801）");
       $("#cls").focus();
       return false;
     }
     if (!seat || +seat < 1 || +seat > 60) {
-      toast2("\u5EA7\u865F\u8ACB\u586B 1\uFF5E60 \u7684\u6578\u5B57");
+      toast2("座號請填 1～60 的數字");
       $("#seat").focus();
       return false;
     }
     if (!name) {
-      toast2("\u8ACB\u586B\u59D3\u540D");
+      toast2("請填姓名");
       $("#nm").focus();
       return false;
     }
@@ -1077,7 +1077,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       if (!await ensureName()) return;
       const l = data.last;
       if (!l) {
-        toast2("\u9084\u6C92\u6709\u4E0A\u6B21\u7684\u7D00\u9304\uFF0C\u5F9E\u7B2C\u4E00\u7AD9\u958B\u59CB");
+        toast2("還沒有上次的紀錄，從第一站開始");
         go("s1");
         return;
       }
@@ -1094,12 +1094,12 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     async export() {
       if (!await ensureName()) return;
       save2(true);
-      download2("\u95B1\u8B80\u7B46\u8A18\u5099\u4EFD_".concat(data.cls, "\u73ED").concat(data.seat, "\u865F_").concat(data.name, "_").concat(ymd(), ".json"), JSON.stringify(data));
+      download2("閱讀筆記備份_".concat(data.cls, "班").concat(data.seat, "號_").concat(data.name, "_").concat(ymd(), ".json"), JSON.stringify(data));
     },
     import() {
       pickFiles2(false, (d) => {
         if (!d.cls) {
-          toast2("\u9019\u500B\u5099\u4EFD\u6A94\u6C92\u6709\u73ED\u7D1A\u5EA7\u865F\uFF0C\u7121\u6CD5\u532F\u5165");
+          toast2("這個備份檔沒有班級座號，無法匯入");
           return;
         }
         d = norm2(d);
@@ -1109,9 +1109,9 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
           LS.set("data:" + k, d);
           loadStudent2(d.cls, d.seat, d.name);
           render2();
-          toast2("\u5DF2\u532F\u5165 " + who(d) + " \u7684\u5099\u4EFD");
+          toast2("已匯入 " + who(d) + " 的備份");
         };
-        if (cur && (cur.upd || 0) > (d.upd || 0)) ask2("\u8981\u8986\u84CB\u55CE\uFF1F", "\u9019\u53F0\u96FB\u8166\u4E0A\u300C".concat(esc(who(cur)), "\u300D\u7684\u8CC7\u6599\u6BD4\u5099\u4EFD\u6A94\u65B0\uFF08").concat(dt(cur.upd), "\uFF09\u3002\u78BA\u5B9A\u7528\u5099\u4EFD\uFF08").concat(dt(d.upd), "\uFF09\u8986\u84CB\uFF1F"), "\u8986\u84CB", doIt, true);
+        if (cur && (cur.upd || 0) > (d.upd || 0)) ask2("要覆蓋嗎？", "這台電腦上「".concat(esc(who(cur)), "」的資料比備份檔新（").concat(dt(cur.upd), "）。確定用備份（").concat(dt(d.upd), "）覆蓋？"), "覆蓋", doIt, true);
         else doIt();
       });
     },
@@ -1165,7 +1165,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     evDel(e) {
       const i = +e.dataset.i;
       const ev = data.s1.events[i];
-      ask2("\u522A\u9664\u9019\u500B\u4E8B\u4EF6\uFF1F", "\u300C".concat(esc(ev.title || "\u672A\u547D\u540D"), "\u300D\u6703\u88AB\u522A\u9664\u3002"), "\u522A\u9664", () => {
+      ask2("刪除這個事件？", "「".concat(esc(ev.title || "未命名"), "」會被刪除。"), "刪除", () => {
         data.s1.events.splice(i, 1);
         if (data.s1.turn === ev.id) data.s1.turn = "";
         save2();
@@ -1185,7 +1185,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     },
     lvDel(e) {
       const i = +e.dataset.i;
-      ask2("\u522A\u9664\u9019\u500B\u95DC\u5361\uFF1F", "\u7B2C ".concat(i + 1, " \u95DC\u300C").concat(esc(data.s5.levels[i].title || ""), "\u300D\u6703\u88AB\u522A\u9664\u3002"), "\u522A\u9664", () => {
+      ask2("刪除這個關卡？", "第 ".concat(i + 1, " 關「").concat(esc(data.s5.levels[i].title || ""), "」會被刪除。"), "刪除", () => {
         data.s5.levels.splice(i, 1);
         save2();
         render2();
@@ -1211,11 +1211,11 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       const d = getP(data, b);
       const k = SCQ[(d.rev || 1) - 1][0];
       if (e.dataset.id === "x" && !len(d.title)) {
-        toast2("\u8ACB\u5148\u5BEB\u4E0B\u81EA\u8A02\u60C5\u5883\u7684\u6A19\u984C");
+        toast2("請先寫下自訂情境的標題");
         return;
       }
       if (!len(d[k])) {
-        toast2("\u8ACB\u5148\u5BEB\u4E0B\u9019\u4E00\u984C\u7684\u60F3\u6CD5\uFF0C\u518D\u770B\u4E0B\u4E00\u984C");
+        toast2("請先寫下這一題的想法，再看下一題");
         const el = document.querySelector('[data-k="'.concat(b, ".").concat(k, '"]'));
         el && el.focus();
         return;
@@ -1234,14 +1234,14 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       const d = getP(data, b);
       const miss = SCQ.find((q) => !len(d[q[0]]));
       if (miss && !PV) {
-        toast2("\u9084\u6709\u984C\u76EE\u6C92\u5BEB\u5B8C\uFF1A" + miss[1].slice(0, 14) + "\u2026");
+        toast2("還有題目沒寫完：" + miss[1].slice(0, 14) + "…");
         return;
       }
       d.done = PV ? d.done : Date.now();
       save2(true);
       ui.sc = null;
       render2();
-      toast2(PV ? "\u9810\u89BD\u6A21\u5F0F\u4E0D\u6703\u6A19\u8A18\u5B8C\u6210" : "\u2705 \u9019\u500B\u60C5\u5883\u5B8C\u6210\u4E86");
+      toast2(PV ? "預覽模式不會標記完成" : "✅ 這個情境完成了");
     },
     nsel(e) {
       const id = e.dataset.id;
@@ -1258,7 +1258,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     },
     print() {
       if (!noteSel.length) {
-        toast2("\u8ACB\u81F3\u5C11\u9078\u4E00\u500B\u7AE0\u7BC0");
+        toast2("請至少選一個章節");
         return;
       }
       try {
@@ -1266,12 +1266,12 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       } catch (e) {
       }
       const p = $("#printnote");
-      if (p) p.textContent = "\u82E5\u6C92\u6709\u8DF3\u51FA\u5217\u5370\u8996\u7A97\uFF0C\u8ACB\u6309 Ctrl+P\uFF08Mac\uFF1A\u2318+P\uFF09\u3002";
+      if (p) p.textContent = "若沒有跳出列印視窗，請按 Ctrl+P（Mac：⌘+P）。";
     },
     async tlogin() {
-      const v = $("#tpw").value;
+      const v = $("#tpw").value.trim();
       if (!v) {
-        toast2("\u8ACB\u8F38\u5165\u5BC6\u78BC");
+        toast2("請輸入密碼");
         return;
       }
       if (API) {
@@ -1286,12 +1286,12 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       const h = LS.get("tpw");
       if (!h) {
         if (v.length < 4) {
-          toast2("\u5BC6\u78BC\u81F3\u5C11 4 \u500B\u5B57");
+          toast2("密碼至少 4 個字");
           return;
         }
         LS.set("tpw", tok(v));
       } else if (h !== tok(v)) {
-        toast2("\u5BC6\u78BC\u4E0D\u6B63\u78BA");
+        toast2("密碼不正確");
         return;
       }
       try {
@@ -1316,7 +1316,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     },
     async logout() {
       if (dirty || pushing) {
-        loading2(true, "\u6B63\u5728\u5B58\u5230\u96F2\u7AEF\u2026");
+        loading2(true, "正在存到雲端…");
         await push2();
         loading2(false);
       }
@@ -1325,7 +1325,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       cloudAt = 0;
       location.hash = "";
       render2();
-      toast2("\u5DF2\u767B\u51FA");
+      toast2("已登出");
     },
     tcls(e) {
       ui.tcls = e.dataset.id;
@@ -1335,16 +1335,16 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
     tdel(e) {
       const k = e.dataset.id;
       const d = tData2(k);
-      ask2("\u522A\u9664\u9019\u4F4D\u5B78\u751F\u7684\u7D00\u9304\uFF1F", "".concat(esc(who(d)), " \u7684\u6240\u6709\u4F5C\u7B54\u6703\u88AB\u522A\u9664\uFF0C\u7121\u6CD5\u5FA9\u539F\u3002\uFF08\u7528\u5728\u6253\u932F\u5EA7\u865F\u3001\u5192\u540D\u6216\u6E2C\u8A66\u7684\u7D00\u9304\uFF09"), "\u522A\u9664", async () => {
+      ask2("刪除這位學生的紀錄？", "".concat(esc(who(d)), " 的所有作答會被刪除，無法復原。（用在打錯座號、冒名或測試的紀錄）"), "刪除", async () => {
         if (API) {
           try {
             const r = await call("tdelete", { password: tpw(), key: k });
             if (!r.ok) {
-              toast2("\u522A\u9664\u5931\u6557\uFF1A" + r.error);
+              toast2("刪除失敗：" + r.error);
               return;
             }
           } catch (x) {
-            toast2("\u9023\u4E0D\u5230\u96F2\u7AEF");
+            toast2("連不到雲端");
             return;
           }
           TD = null;
@@ -1354,18 +1354,18 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
         }
         ui.tsel = null;
         render2();
-        toast2("\u5DF2\u522A\u9664");
+        toast2("已刪除");
       }, true);
     },
     timport() {
       pickFiles2(true, (d) => {
         if (!d.cls) {
-          toast2("\u300C" + d.name + "\u300D\u7684\u5099\u4EFD\u6C92\u6709\u73ED\u7D1A\u5EA7\u865F");
+          toast2("「" + d.name + "」的備份沒有班級座號");
           return;
         }
         d = norm2(d);
         LS.set("tcopy:" + keyOf(d.cls, d.seat), d);
-        toast2("\u5DF2\u532F\u5165 " + who(d));
+        toast2("已匯入 " + who(d));
         render2();
       });
     },
@@ -1381,10 +1381,10 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       location.hash = "tnotes-" + encodeURIComponent(e.dataset.id);
     },
     pvClear() {
-      data = blank2("\u9810\u89BD", "0", "\u9810\u89BD\u5B78\u751F");
+      data = blank2("預覽", "0", "預覽學生");
       ui = { step: {}, open: {}, sc: null };
       render2();
-      toast2("\u5DF2\u6E05\u7A7A\u9810\u89BD\u5167\u5BB9");
+      toast2("已清空預覽內容");
     },
     pvExit() {
       location.hash = tIn() ? "teacher" : "";

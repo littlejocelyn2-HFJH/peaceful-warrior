@@ -312,7 +312,7 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
     clearTimeout(t._h);
     t._h = setTimeout(() => t.classList.remove("show"), ms);
   }, ask2 = function(title, body, okText, cb) {
-    $("#modal").innerHTML = '<div class="mbg"><div class="mbox" role="dialog" aria-modal="true"><h4>'.concat(title, "</h4><div>").concat(body, '</div><div class="acts"><button class="btn" data-m="no">\u53D6\u6D88</button><button class="btn pri" data-m="ok">').concat(okText, "</button></div></div></div>");
+    $("#modal").innerHTML = '<div class="mbg"><div class="mbox" role="dialog" aria-modal="true"><h4>'.concat(title, "</h4><div>").concat(body, '</div><div class="acts"><button class="btn" data-m="no">取消</button><button class="btn pri" data-m="ok">').concat(okText, "</button></div></div></div>");
     $("#modal").onclick = (e) => {
       const m = e.target.dataset.m;
       if (!m && !e.target.classList.contains("mbg")) return;
@@ -322,12 +322,12 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
   }, loading2 = function(on) {
     const m = $("#modal");
     m.onclick = null;
-    m.innerHTML = on ? '<div class="mbg"><div class="mbox" style="text-align:center"><h4>\u2601\uFE0F \u6B63\u5728\u5F9E\u96F2\u7AEF\u8F09\u5165\u9032\u5EA6\u2026</h4><p class="note">\u8ACB\u7A0D\u7B49\u5E7E\u79D2</p></div></div>' : "";
+    m.innerHTML = on ? '<div class="mbg"><div class="mbox" style="text-align:center"><h4>☁️ 正在從雲端載入進度…</h4><p class="note">請稍等幾秒</p></div></div>' : "";
     $("#app").inert = !!on;
   }, statusText2 = function() {
-    const a = savedAt ? "\u5DF2\u66AB\u5B58 ".concat(hm(savedAt)) : "\u5167\u5BB9\u6703\u81EA\u52D5\u66AB\u5B58";
-    if (!useCloud()) return a + (savedAt ? "\uFF0C\u5BEB\u5B8C\u8A18\u5F97\u6309\u300C\u9001\u51FA\u300D" : "");
-    return a + (cloudErr ? "\u30FB\u26A0 \u66AB\u6642\u5B58\u4E0D\u5230\u96F2\u7AEF\uFF0C\u9019\u53F0\u96FB\u8166\u4ECD\u6709\u5B58" : cloudAt ? "\u30FB\u2601\uFE0F \u5DF2\u5B58\u5230\u96F2\u7AEF ".concat(hm(cloudAt)) : "") + "\uFF0C\u5BEB\u5B8C\u8A18\u5F97\u6309\u300C\u9001\u51FA\u300D";
+    const a = savedAt ? "已暫存 ".concat(hm(savedAt)) : "內容會自動暫存";
+    if (!useCloud()) return a + (savedAt ? "，寫完記得按「送出」" : "");
+    return a + (cloudErr ? "・⚠ 暫時存不到雲端，這台電腦仍有存" : cloudAt ? "・☁️ 已存到雲端 ".concat(hm(cloudAt)) : "") + "，寫完記得按「送出」";
   }, paintStatus2 = function() {
     const s = $(".savestat");
     if (s) s.textContent = statusText2();
@@ -346,7 +346,7 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
           LS.set(dkey(), data);
           cloudErr = false;
           cloudAt = Date.now();
-          toast2("\u53E6\u4E00\u53F0\u88DD\u7F6E\u6709\u6BD4\u8F03\u65B0\u7684\u9032\u5EA6\uFF0C\u5DF2\u8F09\u5165", 4e3);
+          toast2("另一台裝置有比較新的進度，已載入", 4e3);
           render2();
         } else {
           cloudErr = true;
@@ -392,7 +392,7 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
       }
     })));
   }, guest2 = function() {
-    data = norm2(blank2("\u8A2A\u5BA2", "0", "\u8A2A\u5BA2\u9810\u89BD"));
+    data = norm2(blank2("訪客", "0", "訪客預覽"));
     data.pv = 1;
     ui = { step: {}, open: {} };
   }, loadLocal2 = function(cls, seat, name) {
@@ -436,7 +436,7 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
     }
   }, fmtVal2 = function(b, f, it) {
     const v = it[f.f];
-    if (f.type === "chips") return Array.isArray(v) ? v.join("\u3001") : "";
+    if (f.type === "chips") return Array.isArray(v) ? v.join("、") : "";
     if (f.type === "pickfrom") return itemName(f.src, v);
     if (f.type === "scale") return v === void 0 || v === "" ? "" : String(v);
     return v || "";
@@ -444,16 +444,16 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
     if (ui.open[it.id] === void 0) ui.open[it.id] = !filled(b, it);
     const open = ui.open[it.id];
     const titleF = b.fields[0];
-    const head = '<div class="ch"><b>'.concat(b.item, " ").concat(i + 1).concat(it.preset && !b.editTitle ? "\uFF1A" + esc(it.title) : fmtVal2(b, titleF, it) ? "\uFF1A" + esc(fmtVal2(b, titleF, it)).slice(0, 40) : "", "</b>").concat(filled(b, it) ? '<span class="note">\u2714 \u5B8C\u6210</span>' : "", '<span class="tools"><button class="mini" data-a="cUp" data-k="').concat(b.k, '" data-i="').concat(i, '" aria-label="\u4E0A\u79FB">\u2191</button><button class="mini" data-a="cDn" data-k="').concat(b.k, '" data-i="').concat(i, '" aria-label="\u4E0B\u79FB">\u2193</button><button class="mini" data-a="cTog" data-id="').concat(it.id, '">').concat(open ? "\u6536\u5408" : "\u7DE8\u8F2F", "</button>").concat(it.preset ? "" : '<button class="mini" data-a="cDel" data-k="'.concat(b.k, '" data-i="').concat(i, '">\u522A\u9664</button>'), "</span></div>");
+    const head = '<div class="ch"><b>'.concat(b.item, " ").concat(i + 1).concat(it.preset && !b.editTitle ? "：" + esc(it.title) : fmtVal2(b, titleF, it) ? "：" + esc(fmtVal2(b, titleF, it)).slice(0, 40) : "", "</b>").concat(filled(b, it) ? '<span class="note">✔ 完成</span>' : "", '<span class="tools"><button class="mini" data-a="cUp" data-k="').concat(b.k, '" data-i="').concat(i, '" aria-label="上移">↑</button><button class="mini" data-a="cDn" data-k="').concat(b.k, '" data-i="').concat(i, '" aria-label="下移">↓</button><button class="mini" data-a="cTog" data-id="').concat(it.id, '">').concat(open ? "收合" : "編輯", "</button>").concat(it.preset ? "" : '<button class="mini" data-a="cDel" data-k="'.concat(b.k, '" data-i="').concat(i, '">刪除</button>'), "</span></div>");
     if (!open) return '<div class="card '.concat(b.view === "ice" ? "ice" : "", " ").concat(filled(b, it) ? "ok" : "", '">').concat(head, '<div class="sum">').concat(b.fields.slice(1).filter((f) => f.b).map((f) => {
       const v = fmtVal2(b, f, it);
-      return v ? "".concat(f.label.split("\uFF1A")[0].split("\uFF1F")[0], "\uFF1A").concat(esc(v)) : "";
+      return v ? "".concat(f.label.split("：")[0].split("？")[0], "：").concat(esc(v)) : "";
     }).filter(Boolean).join("\n"), "</div></div>");
     const fs = b.fields.filter((f) => !(f.f === "title" && it.preset && !b.editTitle));
     let body = fs.map((f) => fieldH2(b, f, i, it)).join("");
     if (b.view === "ice") {
       const sIdx = fs.findIndex((f) => f.f === "inner");
-      body = fs.slice(0, sIdx).map((f) => fieldH2(b, f, i, it)).join("") + '<div class="waterline">\u3030 \u6C34\u9762\u4E0B\uFF1A\u771F\u6B63\u7684\u60F3\u6CD5 \u3030</div>' + fs.slice(sIdx).map((f) => fieldH2(b, f, i, it)).join("");
+      body = fs.slice(0, sIdx).map((f) => fieldH2(b, f, i, it)).join("") + '<div class="waterline">〰 水面下：真正的想法 〰</div>' + fs.slice(sIdx).map((f) => fieldH2(b, f, i, it)).join("");
     }
     return '<div class="card '.concat(b.view === "ice" ? "ice" : "", '">').concat(head).concat(body, "</div>");
   }, figH2 = function(b) {
@@ -476,49 +476,49 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
         return '<div class="blk"><div class="qt">'.concat(b.label, "</div>").concat(chipsH2(p, b.opts, b.multi), "</div>");
       case "pick": {
         const o = pickOpts(b.src);
-        return '<div class="blk">'.concat(selH(p, b.label, o, 1)).concat(o.length ? "" : '<p class="note">\uFF08\u524D\u9762\u7684\u4EFB\u52D9\u9084\u6C92\u6709\u53EF\u4EE5\u9078\u7684\u9805\u76EE\uFF09</p>', "</div>");
+        return '<div class="blk">'.concat(selH(p, b.label, o, 1)).concat(o.length ? "" : '<p class="note">（前面的任務還沒有可以選的項目）</p>', "</div>");
       }
       case "cards": {
         BLKS[b.k] = b;
         const L = items(b.k);
-        return '<div class="blk plain"><div class="qt">'.concat(b.label, '<span class="note">\uFF08\u81F3\u5C11 ').concat(b.req, " \u500B\uFF0C\u5DF2\u5B8C\u6210 ").concat(doneCount(b), ' \u500B\uFF09</span></div><div class="').concat(b.view === "tl" ? "tl" : "cards", '">').concat(L.map((it, i) => cardH2(b, it, i)).join("") || '<p class="note">\u9084\u6C92\u6709'.concat(b.item, "\uFF0C\u6309\u4E0B\u9762\u7684\u6309\u9215\u65B0\u589E\u3002</p>"), "</div>").concat(b.preset && !b.add ? "" : '<button class="btn amb" data-a="cAdd" data-k="'.concat(b.k, '">').concat(b.add || "\uFF0B \u65B0\u589E" + b.item, "</button>"), "</div>");
+        return '<div class="blk plain"><div class="qt">'.concat(b.label, '<span class="note">（至少 ').concat(b.req, " 個，已完成 ").concat(doneCount(b), ' 個）</span></div><div class="').concat(b.view === "tl" ? "tl" : "cards", '">').concat(L.map((it, i) => cardH2(b, it, i)).join("") || '<p class="note">還沒有'.concat(b.item, "，按下面的按鈕新增。</p>"), "</div>").concat(b.preset && !b.add ? "" : '<button class="btn amb" data-a="cAdd" data-k="'.concat(b.k, '">').concat(b.add || "＋ 新增" + b.item, "</button>"), "</div>");
       }
       case "matrix":
-        return '<div class="blk plain"><div class="qt">'.concat(b.label, '</div><table class="mx"><thead><tr><th></th>').concat(b.cols.map((c) => "<th>".concat(c, "</th>")).join(""), "</tr></thead><tbody>").concat(b.rows.map((r, ri) => "<tr><th>".concat(r, "</th>").concat(b.cols.map((c, ci) => '<td data-l="'.concat(esc(r), "\uFF5C").concat(esc(c), '"><textarea data-k="').concat(p, ".").concat(ri, "_").concat(ci, '" rows="2">').concat(esc(V("".concat(p, ".").concat(ri, "_").concat(ci))), "</textarea></td>")).join(""), "</tr>")).join(""), "</tbody></table></div>");
+        return '<div class="blk plain"><div class="qt">'.concat(b.label, '</div><table class="mx"><thead><tr><th></th>').concat(b.cols.map((c) => "<th>".concat(c, "</th>")).join(""), "</tr></thead><tbody>").concat(b.rows.map((r, ri) => "<tr><th>".concat(r, "</th>").concat(b.cols.map((c, ci) => '<td data-l="'.concat(esc(r), "｜").concat(esc(c), '"><textarea data-k="').concat(p, ".").concat(ri, "_").concat(ci, '" rows="2">').concat(esc(V("".concat(p, ".").concat(ri, "_").concat(ci))), "</textarea></td>")).join(""), "</tr>")).join(""), "</tbody></table></div>");
       case "map2d": {
         const L = items(b.src);
         BLKS[b.k] = b;
-        return '<div class="sliders">'.concat(L.map((it, i) => '<div class="sr"><b>'.concat(esc(it.title || "\uFF08\u672A\u547D\u540D\uFF09"), "</b>").concat(scaleH2("a.".concat(b.src, ".").concat(i, ".").concat(b.x[0]), { label: b.x[1], min: 0, max: 10, lo: "\u4F4E", hi: "\u9AD8", d: 5 }, b.k)).concat(scaleH2("a.".concat(b.src, ".").concat(i, ".").concat(b.y[0]), { label: b.y[1], min: 0, max: 10, lo: "\u4F4E", hi: "\u9AD8", d: 5 }, b.k), "</div>")).join(""), '</div><div class="figbox" id="fig-').concat(b.k, '">').concat(DRAW.map2d(b), "</div>");
+        return '<div class="sliders">'.concat(L.map((it, i) => '<div class="sr"><b>'.concat(esc(it.title || "（未命名）"), "</b>").concat(scaleH2("a.".concat(b.src, ".").concat(i, ".").concat(b.x[0]), { label: b.x[1], min: 0, max: 10, lo: "低", hi: "高", d: 5 }, b.k)).concat(scaleH2("a.".concat(b.src, ".").concat(i, ".").concat(b.y[0]), { label: b.y[1], min: 0, max: 10, lo: "低", hi: "高", d: 5 }, b.k), "</div>")).join(""), '</div><div class="figbox" id="fig-').concat(b.k, '">').concat(DRAW.map2d(b), "</div>");
       }
       case "relmap":
       case "bars":
         return figH2(b);
       case "flow":
-        return '<div class="blk plain"><div class="flow">'.concat(b.boxes.map((x, i) => (i ? '<div class="ar">\u2192</div>' : "") + "<div>".concat(ta("".concat(p, ".").concat(i), x, "", 4), "</div>")).join(""), "</div></div>");
+        return '<div class="blk plain"><div class="flow">'.concat(b.boxes.map((x, i) => (i ? '<div class="ar">→</div>' : "") + "<div>".concat(ta("".concat(p, ".").concat(i), x, "", 4), "</div>")).join(""), "</div></div>");
       case "zones": {
         const L = items(b.src);
-        return '<div class="zones"><span class="door">\u5165\u53E3 \u2192</span>'.concat(L.map((z, i) => '<div class="z"><b>'.concat(i + 1, ". ").concat(esc(z.title || "\u5C55\u5340"), "</b>").concat(esc(z.stage || ""), "</div>")).join('<span class="door">\u2192</span>'), '<span class="door">\u2192 \u51FA\u53E3</span></div>');
+        return '<div class="zones"><span class="door">入口 →</span>'.concat(L.map((z, i) => '<div class="z"><b>'.concat(i + 1, ". ").concat(esc(z.title || "展區"), "</b>").concat(esc(z.stage || ""), "</div>")).join('<span class="door">→</span>'), '<span class="door">→ 出口</span></div>');
       }
       case "emoline": {
         const L = items(b.src);
-        return '<div class="blk plain"><div class="qt">\u60C5\u7DD2\u8B8A\u5316\u4E00\u89BD</div>'.concat(L.map((e, i) => '<div class="emo"><b>'.concat(i + 1, ". ").concat(esc(e.title || ""), "</b>").concat((e.emo1 || []).map((x) => "<span>".concat(esc(x), "</span>")).join(""), '<span class="ar">\u2192</span>').concat((e.emo2 || []).map((x) => "<span>".concat(esc(x), "</span>")).join(""), "</div>")).join("") || '<p class="note">\u5148\u5728\u4E0A\u4E00\u6B65\u65B0\u589E\u4E8B\u4EF6\u3002</p>', "</div>");
+        return '<div class="blk plain"><div class="qt">情緒變化一覽</div>'.concat(L.map((e, i) => '<div class="emo"><b>'.concat(i + 1, ". ").concat(esc(e.title || ""), "</b>").concat((e.emo1 || []).map((x) => "<span>".concat(esc(x), "</span>")).join(""), '<span class="ar">→</span>').concat((e.emo2 || []).map((x) => "<span>".concat(esc(x), "</span>")).join(""), "</div>")).join("") || '<p class="note">先在上一步新增事件。</p>', "</div>");
       }
       case "tally": {
         const c = {};
         items(b.src).forEach((it) => (it[b.f] || []).forEach((x) => c[x] = (c[x] || 0) + 1));
         const mx = Math.max(1, ...Object.values(c));
         const ks = Object.keys(c).sort((a, b2) => c[b2] - c[a]);
-        return '<div class="blk plain tally"><div class="qt">\u885D\u7A81\u985E\u578B\u7D71\u8A08</div>'.concat(ks.map((k) => "<div><span>".concat(esc(k), '</span><i style="width:').concat(c[k] / mx * 100, '%"></i><b>').concat(c[k], "</b></div>")).join("") || '<p class="note">\u5148\u5728\u4E0A\u4E00\u6B65\u66FF\u4E8B\u4EF6\u9078\u64C7\u885D\u7A81\u985E\u578B\u3002</p>', "</div>");
+        return '<div class="blk plain tally"><div class="qt">衝突類型統計</div>'.concat(ks.map((k) => "<div><span>".concat(esc(k), '</span><i style="width:').concat(c[k] / mx * 100, '%"></i><b>').concat(c[k], "</b></div>")).join("") || '<p class="note">先在上一步替事件選擇衝突類型。</p>', "</div>");
       }
       case "classify": {
         const L = items(b.src).filter((it) => len(it.title));
-        return '<div class="blk plain"><div class="qt">'.concat(b.label, "</div>").concat(L.map((it) => selH("".concat(p, ".").concat(it.id), it.title, b.groups)).join("") || '<p class="note">\u5148\u5EFA\u7ACB\u52D5\u7269\u8CC7\u6599\u5361\u3002</p>', '<div class="bins">').concat(b.groups.map((g) => "<div><b>".concat(g, "</b>").concat(L.filter((it) => V("".concat(p, ".").concat(it.id)) === g).map((it) => esc(it.title)).join("\u3001"), "</div>")).join(""), "</div></div>");
+        return '<div class="blk plain"><div class="qt">'.concat(b.label, "</div>").concat(L.map((it) => selH("".concat(p, ".").concat(it.id), it.title, b.groups)).join("") || '<p class="note">先建立動物資料卡。</p>', '<div class="bins">').concat(b.groups.map((g) => "<div><b>".concat(g, "</b>").concat(L.filter((it) => V("".concat(p, ".").concat(it.id)) === g).map((it) => esc(it.title)).join("、"), "</div>")).join(""), "</div></div>");
       }
       case "factsort": {
         const L = items(b.src);
-        return '<div class="two"><div><h4>\u{1F4D8} \u66F8\u4E2D\u4E8B\u5BE6</h4>'.concat(L.map((it) => "<p>".concat(esc(itemName("av_db", it.who)), "\uFF1A").concat(esc(it.fact || ""), ' <span class="note">').concat(esc(it.page || ""), "</span></p>")).join(""), "</div><div><h4>\u{1F4AD} \u6211\u7684\u63A8\u8AD6</h4>").concat(L.map((it) => {
+        return '<div class="two"><div><h4>📘 書中事實</h4>'.concat(L.map((it) => "<p>".concat(esc(itemName("av_db", it.who)), "：").concat(esc(it.fact || ""), ' <span class="note">').concat(esc(it.page || ""), "</span></p>")).join(""), "</div><div><h4>💭 我的推論</h4>").concat(L.map((it) => {
           var _a;
-          return "<p>".concat(esc(itemName("av_db", it.who)), "\uFF1A").concat(esc(it.guess || ""), ' <span class="note">\u78BA\u5B9A\u5EA6 ').concat(esc((_a = it.sure) != null ? _a : ""), "/5</span></p>");
+          return "<p>".concat(esc(itemName("av_db", it.who)), "：").concat(esc(it.guess || ""), ' <span class="note">確定度 ').concat(esc((_a = it.sure) != null ? _a : ""), "/5</span></p>");
         }).join(""), "</div></div>");
       }
       case "reveal":
@@ -533,28 +533,28 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
     }
     const answered = b.qs.some((q) => len(d[q[0]]));
     const rev = Math.max(1, d.rev || 1);
-    return '<div class="story">'.concat(esc(b.stories[d.si || 0]), '</div>\n  <div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">').concat(b.stories.length > 1 && !answered ? '<button class="btn" data-a="rvDraw" data-k="'.concat(b.k, '">\u{1F500} \u63DB\u4E00\u500B\u60C5\u5883</button>') : "").concat(b.timer ? '<span class="timer">\u23F1 <b id="tm">'.concat(timer ? "" : b.timer + ":00", '</b><button class="btn" data-a="tmGo" data-n="').concat(b.timer, '">').concat(timer ? "\u505C\u6B62\u8A08\u6642" : "\u958B\u59CB\u8A08\u6642 ".concat(b.timer, " \u5206\u9418"), "</button></span>") : "", "</div>\n  ").concat(b.qs.slice(0, rev).map((q, i) => '<div class="blk"><div class="qt">'.concat(i + 1, ". ").concat(q[1], "</div>").concat(q[2] ? '<div class="note">'.concat(q[2], "</div>") : "").concat(ta("".concat(p, ".").concat(q[0]), "", "", 3), "</div>")).join(""), '\n  <p style="text-align:center">').concat(rev < b.qs.length ? '<button class="btn amb" data-a="rvNext" data-k="'.concat(b.k, '">\u4E0B\u4E00\u984C \u2192</button>') : "", "</p>");
+    return '<div class="story">'.concat(esc(b.stories[d.si || 0]), '</div>\n  <div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">').concat(b.stories.length > 1 && !answered ? '<button class="btn" data-a="rvDraw" data-k="'.concat(b.k, '">🔀 換一個情境</button>') : "").concat(b.timer ? '<span class="timer">⏱ <b id="tm">'.concat(timer ? "" : b.timer + ":00", '</b><button class="btn" data-a="tmGo" data-n="').concat(b.timer, '">').concat(timer ? "停止計時" : "開始計時 ".concat(b.timer, " 分鐘"), "</button></span>") : "", "</div>\n  ").concat(b.qs.slice(0, rev).map((q, i) => '<div class="blk"><div class="qt">'.concat(i + 1, ". ").concat(q[1], "</div>").concat(q[2] ? '<div class="note">'.concat(q[2], "</div>") : "").concat(ta("".concat(p, ".").concat(q[0]), "", "", 3), "</div>")).join(""), '\n  <p style="text-align:center">').concat(rev < b.qs.length ? '<button class="btn amb" data-a="rvNext" data-k="'.concat(b.k, '">下一題 →</button>') : "", "</p>");
   }, missing2 = function(b) {
     const v = data.a[b.k];
     switch (b.t) {
       case "text":
       case "short":
-        return len(v) ? null : "\u8ACB\u5148\u5BEB\u4E0B\u300C".concat(b.label.slice(0, 18), "\u300D\u518D\u9001\u51FA");
+        return len(v) ? null : "請先寫下「".concat(b.label.slice(0, 18), "」再送出");
       case "chips":
-        return len(v) ? null : "\u8ACB\u5148\u9078\u64C7\u300C".concat(b.label.slice(0, 18), "\u300D");
+        return len(v) ? null : "請先選擇「".concat(b.label.slice(0, 18), "」");
       case "pick":
-        return v && items(b.src).some((it) => it.id === v) ? null : "\u8ACB\u5148\u9078\u64C7\u300C".concat(b.label.slice(0, 18), "\u300D");
+        return v && items(b.src).some((it) => it.id === v) ? null : "請先選擇「".concat(b.label.slice(0, 18), "」");
       case "cards": {
         const n = doneCount(b);
         if (n < b.req) {
-          const ls = (b.need || []).map((f) => b.fields.find((x) => x.f === f).label.split("\uFF1A")[0].split("\uFF1F")[0].split("\uFF08")[0]);
-          return "\u300C".concat(b.label, "\u300D\u81F3\u5C11\u8981\u5B8C\u6210 ").concat(b.req, " \u500B\uFF08\u6BCF\u500B\u90FD\u8981\u586B\uFF1A").concat(ls.join("\u3001"), "\uFF09\uFF0C\u76EE\u524D ").concat(n, " \u500B");
+          const ls = (b.need || []).map((f) => b.fields.find((x) => x.f === f).label.split("：")[0].split("？")[0].split("（")[0]);
+          return "「".concat(b.label, "」至少要完成 ").concat(b.req, " 個（每個都要填：").concat(ls.join("、"), "），目前 ").concat(n, " 個");
         }
         if (b.check === "dims") {
           const all = /* @__PURE__ */ new Set();
           items(b.k).forEach((it) => (it.dim || []).forEach((x) => all.add(x)));
-          const lack = ["\u60C5\u7DD2", "\u5BB6\u5EAD\u95DC\u4FC2", "\u6210\u9577", "\u9078\u64C7"].filter((x) => !all.has(x));
-          if (lack.length) return "\u4E94\u500B\u554F\u984C\u5408\u8D77\u4F86\u9084\u7F3A\u5C11\u9019\u4E9B\u9762\u5411\uFF1A".concat(lack.join("\u3001"));
+          const lack = ["情緒", "家庭關係", "成長", "選擇"].filter((x) => !all.has(x));
+          if (lack.length) return "五個問題合起來還缺少這些面向：".concat(lack.join("、"));
         }
         return null;
       }
@@ -563,30 +563,30 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
         b.rows.forEach((r, ri) => b.cols.forEach((c, ci) => {
           if (len(V("a.".concat(b.k, ".").concat(ri, "_").concat(ci)))) n++;
         }));
-        return n >= b.req ? null : "\u300C".concat(b.label, "\u300D\u81F3\u5C11\u8981\u586B ").concat(b.req, " \u683C\uFF08\u76EE\u524D ").concat(n, " \u683C\uFF09");
+        return n >= b.req ? null : "「".concat(b.label, "」至少要填 ").concat(b.req, " 格（目前 ").concat(n, " 格）");
       }
       case "flow":
-        return b.boxes.every((x, i) => len(V("a.".concat(b.k, ".").concat(i)))) ? null : "\u4E09\u500B\u65B9\u6846\u90FD\u8981\u5BEB";
+        return b.boxes.every((x, i) => len(V("a.".concat(b.k, ".").concat(i)))) ? null : "三個方框都要寫";
       case "classify": {
         const L = items(b.src).filter((it) => len(it.title));
-        return L.length && L.every((it) => V("a.".concat(b.k, ".").concat(it.id))) ? null : "\u6BCF\u4E00\u7A2E\u52D5\u7269\u90FD\u8981\u5206\u7D44";
+        return L.length && L.every((it) => V("a.".concat(b.k, ".").concat(it.id))) ? null : "每一種動物都要分組";
       }
       case "reveal": {
         const d = v || {};
         const n = b.qs.filter((q) => len(d[q[0]])).length;
-        return n === b.qs.length ? null : "\u6311\u6230\u984C\u9084\u6709 ".concat(b.qs.length - n, " \u984C\u6C92\u5BEB\u5B8C");
+        return n === b.qs.length ? null : "挑戰題還有 ".concat(b.qs.length - n, " 題沒寫完");
       }
     }
     return null;
   }, header2 = function() {
-    $("#top").innerHTML = '<div class="top sans"><a class="brand" href="index.html#shelf"><span class="dot">\u77E5</span>\u77E5\u8B58\u738B\u95B1\u8B80\u601D\u7DAD\u8A13\u7DF4\u5BA4</a><div class="who">'.concat(data && data.pv ? '<span><b>\u{1F440} \u9810\u89BD\u6A21\u5F0F\uFF08\u4E0D\u6703\u4FDD\u5B58\uFF09</b></span><button class="tbtn" data-a="logout">\u7D50\u675F\u9810\u89BD</button>' : data ? "<span>\u95B1\u8B80\u8005\uFF1A<b>".concat(esc(who(data)), '</b></span><a class="tbtn" href="#').concat(B.id, '-notes">\u6211\u7684\u95B1\u8B80\u7B46\u8A18</a><button class="tbtn" data-a="logout">\u767B\u51FA</button>') : "", '<a class="tbtn" href="#').concat(B.id, '">\u672C\u66F8\u9996\u9801</a><a class="tbtn" href="index.html#shelf">\u{1F4DA} \u66F8\u6AC3</a></div></div>');
+    $("#top").innerHTML = '<div class="top sans"><a class="brand" href="index.html#shelf"><span class="dot">知</span>知識王閱讀思維訓練室</a><div class="who">'.concat(data && data.pv ? '<span><b>👀 預覽模式（不會保存）</b></span><button class="tbtn" data-a="logout">結束預覽</button>' : data ? "<span>閱讀者：<b>".concat(esc(who(data)), '</b></span><a class="tbtn" href="#').concat(B.id, '-notes">我的閱讀筆記</a><button class="tbtn" data-a="logout">登出</button>') : "", '<a class="tbtn" href="#').concat(B.id, '">本書首頁</a><a class="tbtn" href="index.html#shelf">📚 書櫃</a></div></div>');
   }, bookHome2 = function() {
     if (data && data.pv) data = null;
     const id = data || LS.get("lastid") || {};
     const last = data && data.last;
-    return '<section class="hero"><div>'.concat(B.eng ? '<div class="eng"><span>'.concat(B.eng[0], '</span><span class="l2"><p class="aside">').concat(B.aside, "</p>").concat(B.eng[1], "</span></div>") : "", '<span class="vol">').concat(B.no, "</span><h1>").concat(esc(B.title), "</h1>").concat(B.sub ? '<div class="esub">'.concat(B.sub, "</div>") : "", '<p class="mission">\u4EFB\u52D9\uFF1A').concat(B.mission, '</p><p class="core">\u6838\u5FC3\u8A13\u7DF4\uFF1A').concat(B.core, '</p>\n  <div class="namebox"><div class="idrow"><label>\u73ED\u7D1A<input id="cls" type="text" maxlength="10" placeholder="\u4F8B\uFF1A801" value="').concat(esc(id.cls || ""), '"></label><label>\u5EA7\u865F<input id="seat" type="text" inputmode="numeric" maxlength="2" placeholder="1\uFF5E60" value="').concat(esc(id.seat || ""), '"></label><label>\u59D3\u540D<input id="nm" type="text" maxlength="20" placeholder="\u4F60\u7684\u59D3\u540D" value="').concat(esc(id.name || ""), '"></label></div>\n   <div class="welcome">').concat(data ? "\u6B61\u8FCE\uFF0C".concat(esc(who(data)), "\u3002\u672C\u66F8\u5DF2\u5B8C\u6210 ").concat(Object.keys(data.done).length, " / 5 \u7AD9\u3002") : "\u5148\u8B80\u5BE6\u9AD4\u66F8\uFF0C\u518D\u586B\u597D\u73ED\u7D1A\u3001\u5EA7\u865F\u3001\u59D3\u540D\u958B\u59CB\u4EFB\u52D9\u3002", "</div>\n   ").concat(last ? '<div class="lastpin">\u{1F4CC} \u4E0A\u6B21\uFF08'.concat(dt(last.t), "\uFF09\u505A\u5230\uFF1A").concat(last.s ? "\u7B2C".concat(last.s, "\u7AD9 ").concat(B.st[last.s - 1].t) : "\u95B1\u8B80\u7B46\u8A18", "</div>") : "", '\n   <div class="bigbtns"><button class="btn pri big" data-a="start">\u958B\u59CB\u4EFB\u52D9</button><div class="row2"><button class="btn" data-a="resume">\u7E7C\u7E8C\u4E0A\u6B21\u9032\u5EA6</button><button class="btn" data-a="notes">\u6211\u7684\u95B1\u8B80\u7B46\u8A18</button></div></div>\n   <div class="minilinks sans"><button data-a="guest">\u{1F440} \u5148\u770B\u770B\u4EFB\u52D9\u5167\u5BB9\uFF08\u4E0D\u7528\u767B\u5165\u3001\u4E0D\u6703\u4FDD\u5B58\uFF09</button><a href="index.html#shelf">\u2190 \u56DE\u66F8\u6AC3</a>').concat(data ? '<button data-a="logout">\u767B\u51FA\uFF0F\u63DB\u4EBA</button>' : "", "</div></div>\n </div>").concat(B.hero ? '<div class="poster big">'.concat(B.hero.l.map(([a, c]) => '<svg viewBox="0 0 240 250" aria-hidden="true" class="'.concat(c, '">').concat(ART[a], "</svg>")).join("")).concat(B.hero.w.map(([t, c]) => '<b class="'.concat(c, '">').concat(t, "</b>")).join("")).concat(B.hero.keys ? '<div class="keys"></div>' : "", "</div>") : poster(B.art, tagT([["\u66F8\u540D", B.short || B.title], ["\u4EFB\u52D9", B.mission.slice(0, 10)], ["\u8EAB\u5206", B.role]], "right:5%;bottom:7%"), 46, 46), "</section>\n").concat(B.hero && B.hero.keys ? '<div class="keystrip" aria-hidden="true"></div>' : "", '\n <section class="map"><h2>\u4E94\u7AD9\u4EFB\u52D9</h2><p class="sub">\u5EFA\u8B70\u4F9D\u5E8F\u5B8C\u6210\uFF1B\u6BCF\u4E00\u7AD9\u90FD\u53EF\u4EE5\u96A8\u6642\u56DE\u4F86\u4FEE\u6539\u3002</p><div class="stations">').concat(B.st.map((s, i) => {
+    return '<section class="hero"><div>'.concat(B.eng ? '<div class="eng"><span>'.concat(B.eng[0], '</span><span class="l2"><p class="aside">').concat(B.aside, "</p>").concat(B.eng[1], "</span></div>") : "", '<span class="vol">').concat(B.no, "</span><h1>").concat(esc(B.title), "</h1>").concat(B.sub ? '<div class="esub">'.concat(B.sub, "</div>") : "", '<p class="mission">任務：').concat(B.mission, '</p><p class="core">核心訓練：').concat(B.core, '</p>\n  <div class="namebox"><div class="idrow"><label>班級<input id="cls" type="text" maxlength="10" placeholder="例：801" value="').concat(esc(id.cls || ""), '"></label><label>座號<input id="seat" type="text" inputmode="numeric" maxlength="2" placeholder="1～60" value="').concat(esc(id.seat || ""), '"></label><label>姓名<input id="nm" type="text" maxlength="20" placeholder="你的姓名" value="').concat(esc(id.name || ""), '"></label></div>\n   <div class="welcome">').concat(data ? "歡迎，".concat(esc(who(data)), "。本書已完成 ").concat(Object.keys(data.done).length, " / 5 站。") : "先讀實體書，再填好班級、座號、姓名開始任務。", "</div>\n   ").concat(last ? '<div class="lastpin">📌 上次（'.concat(dt(last.t), "）做到：").concat(last.s ? "第".concat(last.s, "站 ").concat(B.st[last.s - 1].t) : "閱讀筆記", "</div>") : "", '\n   <div class="bigbtns"><button class="btn pri big" data-a="start">開始任務</button><div class="row2"><button class="btn" data-a="resume">繼續上次進度</button><button class="btn" data-a="notes">我的閱讀筆記</button></div></div>\n   <div class="minilinks sans"><button data-a="guest">👀 先看看任務內容（不用登入、不會保存）</button><a href="index.html#shelf">← 回書櫃</a>').concat(data ? '<button data-a="logout">登出／換人</button>' : "", "</div></div>\n </div>").concat(B.hero ? '<div class="poster big">'.concat(B.hero.l.map(([a, c]) => '<svg viewBox="0 0 240 250" aria-hidden="true" class="'.concat(c, '">').concat(ART[a], "</svg>")).join("")).concat(B.hero.w.map(([t, c]) => '<b class="'.concat(c, '">').concat(t, "</b>")).join("")).concat(B.hero.keys ? '<div class="keys"></div>' : "", "</div>") : poster(B.art, tagT([["書名", B.short || B.title], ["任務", B.mission.slice(0, 10)], ["身分", B.role]], "right:5%;bottom:7%"), 46, 46), "</section>\n").concat(B.hero && B.hero.keys ? '<div class="keystrip" aria-hidden="true"></div>' : "", '\n <section class="map"><h2>五站任務</h2><p class="sub">建議依序完成；每一站都可以隨時回來修改。</p><div class="stations">').concat(B.st.map((s, i) => {
       const dn = data && data.done[i + 1];
-      return '<button class="st" data-go="'.concat(B.id, "-s").concat(i + 1, '">').concat(poster(B.arts ? B.arts[i] : B.art, B.theme ? "" : tagT([["\u7AD9\u5225", "\u7B2C" + CN[i] + "\u7AD9"]], "right:4%;bottom:6%"), 40, 40), '<span class="cap"><span class="no">\u7B2C ').concat(i + 1, ' \u7AD9</span><span class="nm">').concat(s.t, '</span><span class="stat ').concat(dn ? "done" : "", '">').concat(dn ? "\u2705 \u5DF2\u9001\u51FA " + dt(dn) : s.goal, "</span></span></button>");
+      return '<button class="st" data-go="'.concat(B.id, "-s").concat(i + 1, '">').concat(poster(B.arts ? B.arts[i] : B.art, B.theme ? "" : tagT([["站別", "第" + CN[i] + "站"]], "right:4%;bottom:6%"), 40, 40), '<span class="cap"><span class="no">第 ').concat(i + 1, ' 站</span><span class="nm">').concat(s.t, '</span><span class="stat ').concat(dn ? "done" : "", '">').concat(dn ? "✅ 已送出 " + dt(dn) : s.goal, "</span></span></button>");
     }).join(""), "</div></section>");
   }, stationH2 = function(n) {
     var _a;
@@ -595,7 +595,7 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
     ui.step[n] = s;
     const last = s === st.steps.length - 1;
     const dn = data.done[n];
-    return '<div class="sheet"><div class="shead">'.concat(poster(B.arts ? B.arts[n - 1] : B.art, "", 40, 40), '<div><div class="no">').concat(B.short || B.title, "\uFF5C\u7B2C ").concat(n, " \u7AD9</div><h2>").concat(st.t, '</h2><p class="goal">').concat(st.goal, '</p><div class="steps">').concat(st.steps.map((x, i) => '<button data-a="step" data-i="'.concat(i, '" class="').concat(i === s ? "cur" : "", '">').concat(i + 1, " ").concat(x.t, "</button>")).join(""), '</div></div></div>\n  <div class="paper" id="paper">').concat(data.pv ? '<div class="donebar" style="background:#fff4dc;border-color:#c9831a;color:#5a3d00">\u{1F440} \u9810\u89BD\u756B\u9762\uFF1A\u53EF\u4EE5\u700F\u89BD\u548C\u8A66\u586B\uFF0C\u4F46<b>\u4E0D\u6703\u4FDD\u5B58\u3001\u4E0D\u6703\u9001\u51FA</b>\u3002\u5B78\u751F\u8ACB\u56DE\u672C\u66F8\u9996\u9801\u586B\u73ED\u7D1A\u3001\u5EA7\u865F\u3001\u59D3\u540D\u518D\u4F5C\u7B54\u3002</div>' : "").concat(dn ? '<div class="donebar">\u2705 \u9019\u4E00\u7AD9\u5DF2\u5728 '.concat(dt(dn), " \u9001\u51FA\u3002\u4ECD\u7136\u53EF\u4EE5\u4FEE\u6539\uFF0C\u6539\u5B8C\u518D\u6309\u4E00\u6B21\u9001\u51FA\u3002</div>") : "", "<h3>").concat(CN[s], "\u3001 ").concat(st.steps[s].t, "</h3>").concat(st.steps[s].b.map(blockH2).join(""), "\n   ").concat(last ? '<div class="submitzone"><div class="how">\u2460 \u6BCF\u4E00\u984C\u5BEB\u597D \u2461 \u6309\u300C\u9001\u51FA\u9019\u4E00\u7AD9\u300D \u2462 \u770B\u5230\u300C\u5DF2\u9001\u51FA\u300D\u624D\u7B97\u5B8C\u6210</div><button class="btn pri big" data-a="submit" data-n="'.concat(n, '">\u2705 \u9001\u51FA\u9019\u4E00\u7AD9</button><div class="msg" id="smsg"></div></div>') : "", '</div>\n  <div class="nav sans"><button class="btn" data-a="prev" ').concat(s === 0 ? "disabled" : "", '>\u2190 \u4E0A\u4E00\u6B65</button><span class="savestat">').concat(statusText2(), "</span>").concat(last ? n < B.st.length ? '<button class="btn amb" data-go="'.concat(B.id, "-s").concat(n + 1, '">\u524D\u5F80\u7B2C ').concat(n + 1, " \u7AD9 \u2192</button>") : '<button class="btn amb" data-go="'.concat(B.id, '-notes">\u7522\u751F\u6211\u7684\u95B1\u8B80\u7B46\u8A18 \u2192</button>') : '<button class="btn amb" data-a="next">\u4E0B\u4E00\u6B65 \u2192</button>', "</div></div>");
+    return '<div class="sheet"><div class="shead">'.concat(poster(B.arts ? B.arts[n - 1] : B.art, "", 40, 40), '<div><div class="no">').concat(B.short || B.title, "｜第 ").concat(n, " 站</div><h2>").concat(st.t, '</h2><p class="goal">').concat(st.goal, '</p><div class="steps">').concat(st.steps.map((x, i) => '<button data-a="step" data-i="'.concat(i, '" class="').concat(i === s ? "cur" : "", '">').concat(i + 1, " ").concat(x.t, "</button>")).join(""), '</div></div></div>\n  <div class="paper" id="paper">').concat(data.pv ? '<div class="donebar" style="background:#fff4dc;border-color:#c9831a;color:#5a3d00">👀 預覽畫面：可以瀏覽和試填，但<b>不會保存、不會送出</b>。學生請回本書首頁填班級、座號、姓名再作答。</div>' : "").concat(dn ? '<div class="donebar">✅ 這一站已在 '.concat(dt(dn), " 送出。仍然可以修改，改完再按一次送出。</div>") : "", "<h3>").concat(CN[s], "、 ").concat(st.steps[s].t, "</h3>").concat(st.steps[s].b.map(blockH2).join(""), "\n   ").concat(last ? '<div class="submitzone"><div class="how">① 每一題寫好 ② 按「送出這一站」 ③ 看到「已送出」才算完成</div><button class="btn pri big" data-a="submit" data-n="'.concat(n, '">✅ 送出這一站</button><div class="msg" id="smsg"></div></div>') : "", '</div>\n  <div class="nav sans"><button class="btn" data-a="prev" ').concat(s === 0 ? "disabled" : "", '>← 上一步</button><span class="savestat">').concat(statusText2(), "</span>").concat(last ? n < B.st.length ? '<button class="btn amb" data-go="'.concat(B.id, "-s").concat(n + 1, '">前往第 ').concat(n + 1, " 站 →</button>") : '<button class="btn amb" data-go="'.concat(B.id, '-notes">產生我的閱讀筆記 →</button>') : '<button class="btn amb" data-a="next">下一步 →</button>', "</div></div>");
   }, noteB2 = function(b) {
     const v = data.a[b.k];
     if (!full && !b.key) return "";
@@ -604,19 +604,19 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
       case "short":
         return '<div class="blk2"><h3>'.concat(b.label, "</h3>").concat(ans(v), "</div>");
       case "page":
-        return len(v) ? '<div class="pgref">\u9801\u78BC\uFF1A'.concat(esc(v), "</div>") : "";
+        return len(v) ? '<div class="pgref">頁碼：'.concat(esc(v), "</div>") : "";
       case "chips":
-        return '<div class="blk2"><h3>'.concat(b.label, "</h3><div>").concat(esc(Array.isArray(v) ? v.join("\u3001") : v || "\uFF08\u672A\u9078\uFF09"), "</div></div>");
+        return '<div class="blk2"><h3>'.concat(b.label, "</h3><div>").concat(esc(Array.isArray(v) ? v.join("、") : v || "（未選）"), "</div></div>");
       case "pick":
-        return '<div class="blk2"><b>'.concat(b.label, "\uFF1A</b>").concat(esc(itemName(b.src, v) || "\uFF08\u672A\u9078\uFF09"), "</div>");
+        return '<div class="blk2"><b>'.concat(b.label, "：</b>").concat(esc(itemName(b.src, v) || "（未選）"), "</div>");
       case "cards": {
         const L = items(b.k);
         if (!L.length) return "<h3>".concat(b.label, "</h3>").concat(ans(""));
         if (!full) {
           const fs = b.fields.filter((f) => f.b);
-          return "<h3>".concat(b.label, '</h3><table class="t"><thead><tr><th style="width:4%">#</th>').concat(fs.map((f) => "<th>".concat(f.label.split("\uFF1A")[0].split("\uFF1F")[0].split("\uFF08")[0], "</th>")).join(""), "</tr></thead><tbody>").concat(L.map((it, i) => "<tr><td>".concat(i + 1, "</td>").concat(fs.map((f) => "<td>".concat(esc(fmtVal2(b, f, it)), "</td>")).join(""), "</tr>")).join(""), "</tbody></table>");
+          return "<h3>".concat(b.label, '</h3><table class="t"><thead><tr><th style="width:4%">#</th>').concat(fs.map((f) => "<th>".concat(f.label.split("：")[0].split("？")[0].split("（")[0], "</th>")).join(""), "</tr></thead><tbody>").concat(L.map((it, i) => "<tr><td>".concat(i + 1, "</td>").concat(fs.map((f) => "<td>".concat(esc(fmtVal2(b, f, it)), "</td>")).join(""), "</tr>")).join(""), "</tbody></table>");
         }
-        return "<h3>".concat(b.label, "</h3>").concat(L.map((it, i) => '<div class="blk2"><table class="t"><tr><th colspan="2">'.concat(b.item, " ").concat(i + 1, "</th></tr>").concat(b.fields.map((f) => '<tr><th style="width:28%">'.concat(f.label.split("\uFF1A")[0].split("\uFF1F")[0], "</th><td>").concat(esc(fmtVal2(b, f, it)), "</td></tr>")).join(""), "</table></div>")).join(""));
+        return "<h3>".concat(b.label, "</h3>").concat(L.map((it, i) => '<div class="blk2"><table class="t"><tr><th colspan="2">'.concat(b.item, " ").concat(i + 1, "</th></tr>").concat(b.fields.map((f) => '<tr><th style="width:28%">'.concat(f.label.split("：")[0].split("？")[0], "</th><td>").concat(esc(fmtVal2(b, f, it)), "</td></tr>")).join(""), "</table></div>")).join(""));
       }
       case "matrix":
         return '<div class="blk2"><h3>'.concat(b.label, '</h3><table class="t"><thead><tr><th></th>').concat(b.cols.map((c) => "<th>".concat(c, "</th>")).join(""), "</tr></thead><tbody>").concat(b.rows.map((r, ri) => "<tr><th>".concat(r, "</th>").concat(b.cols.map((c, ci) => "<td>".concat(esc(V("a.".concat(b.k, ".").concat(ri, "_").concat(ci))), "</td>")).join(""), "</tr>")).join(""), "</tbody></table></div>");
@@ -625,25 +625,25 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
       case "bars":
         return '<div class="blk2">'.concat(DRAW[b.t](b), "</div>");
       case "flow":
-        return '<div class="blk2"><h3>\u751F\u547D \u2192 \u601D\u60F3 \u2192 \u97F3\u6A02</h3><table class="t"><tr>'.concat(b.boxes.map((x, i) => "<td><b>".concat(x.split("\uFF1A")[0], "</b><br>").concat(esc(V("a.".concat(b.k, ".").concat(i))), "</td>")).join(""), "</tr></table></div>");
+        return '<div class="blk2"><h3>生命 → 思想 → 音樂</h3><table class="t"><tr>'.concat(b.boxes.map((x, i) => "<td><b>".concat(x.split("：")[0], "</b><br>").concat(esc(V("a.".concat(b.k, ".").concat(i))), "</td>")).join(""), "</tr></table></div>");
       case "zones":
-        return '<div class="blk2"><b>\u53C3\u89C0\u52D5\u7DDA\uFF1A</b>\u5165\u53E3 \u2192 '.concat(items(b.src).map((z, i) => "".concat(i + 1, ". ").concat(esc(z.title || ""))).join(" \u2192 "), " \u2192 \u51FA\u53E3</div>");
+        return '<div class="blk2"><b>參觀動線：</b>入口 → '.concat(items(b.src).map((z, i) => "".concat(i + 1, ". ").concat(esc(z.title || ""))).join(" → "), " → 出口</div>");
       case "emoline":
-        return '<div class="blk2"><h3>\u60C5\u7DD2\u8B8A\u5316</h3>'.concat(items(b.src).map((e, i) => "<div>".concat(i + 1, ". ").concat(esc(e.title || ""), "\uFF1A").concat(esc((e.emo1 || []).join("\u3001")), " \u2192 ").concat(esc((e.emo2 || []).join("\u3001")), "</div>")).join(""), "</div>");
+        return '<div class="blk2"><h3>情緒變化</h3>'.concat(items(b.src).map((e, i) => "<div>".concat(i + 1, ". ").concat(esc(e.title || ""), "：").concat(esc((e.emo1 || []).join("、")), " → ").concat(esc((e.emo2 || []).join("、")), "</div>")).join(""), "</div>");
       case "tally": {
         const c = {};
         items(b.src).forEach((it) => (it[b.f] || []).forEach((x) => c[x] = (c[x] || 0) + 1));
-        return '<div class="blk2"><b>\u885D\u7A81\u985E\u578B\u7D71\u8A08\uFF1A</b>'.concat(Object.keys(c).sort((a, b2) => c[b2] - c[a]).map((k) => "".concat(esc(k), " ").concat(c[k])).join("\u3001") || "\u2014", "</div>");
+        return '<div class="blk2"><b>衝突類型統計：</b>'.concat(Object.keys(c).sort((a, b2) => c[b2] - c[a]).map((k) => "".concat(esc(k), " ").concat(c[k])).join("、") || "—", "</div>");
       }
       case "classify": {
         const L = items(b.src).filter((it) => len(it.title));
-        return '<div class="blk2"><h3>'.concat(b.label, '</h3><table class="t">').concat(b.groups.map((g) => '<tr><th style="width:28%">'.concat(g, "</th><td>").concat(L.filter((it) => V("a.".concat(b.k, ".").concat(it.id)) === g).map((it) => esc(it.title)).join("\u3001"), "</td></tr>")).join(""), "</table></div>");
+        return '<div class="blk2"><h3>'.concat(b.label, '</h3><table class="t">').concat(b.groups.map((g) => '<tr><th style="width:28%">'.concat(g, "</th><td>").concat(L.filter((it) => V("a.".concat(b.k, ".").concat(it.id)) === g).map((it) => esc(it.title)).join("、"), "</td></tr>")).join(""), "</table></div>");
       }
       case "factsort":
         return "";
       case "reveal": {
         const d = v || {};
-        return '<div class="blk2"><h3>\u6311\u6230\u60C5\u5883</h3><div class="pgref">'.concat(esc(b.stories[d.si || 0]), '</div><table class="t">').concat(b.qs.map((q) => '<tr><th style="width:30%">'.concat(q[1], "</th><td>").concat(esc(d[q[0]] || ""), "</td></tr>")).join(""), "</table></div>");
+        return '<div class="blk2"><h3>挑戰情境</h3><div class="pgref">'.concat(esc(b.stories[d.si || 0]), '</div><table class="t">').concat(b.qs.map((q) => '<tr><th style="width:30%">'.concat(q[1], "</th><td>").concat(esc(d[q[0]] || ""), "</td></tr>")).join(""), "</table></div>");
       }
       case "h":
         return full ? "<h3>".concat(b.h, "</h3>") : "";
@@ -666,9 +666,9 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
   }, notesDoc2 = function() {
     const done = Object.keys(data.done).length;
     const P2 = pageIndex2();
-    return '<div class="doc '.concat(newpage ? "newpage" : "", '"><div class="cover"><svg viewBox="0 0 240 250" width="120" aria-hidden="true">').concat(ART[B.art], '</svg><div class="k">\u77E5\u8B58\u738B\u95B1\u8B80\u601D\u7DAD\u8A13\u7DF4\u5BA4\u3000').concat(B.no, "</div><h1>\u300A").concat(esc(B.note), '\u300B</h1><div class="m">').concat(esc(B.title), "\uFF5C").concat(esc(B.mission), "</div>\n  <table><tr><td>\u73ED\u7D1A\u5EA7\u865F</td><td>").concat(esc(CL(data.cls)), " ").concat(esc(data.seat), " \u865F</td></tr><tr><td>\u59D3\u540D</td><td>").concat(esc(data.name), "</td></tr><tr><td>\u95B1\u8B80\u65E5\u671F</td><td>").concat(esc(data.readDate || ""), "</td></tr><tr><td>\u5B8C\u6210\u4EFB\u52D9</td><td>").concat(done, " / 5 \u7AD9</td></tr><tr><td>\u7248\u672C</td><td>").concat(full ? "\u5B8C\u6574\u7248" : "\u7CBE\u7C21\u7248\uFF08\u6BD4\u8CFD\u651C\u5E36\uFF09", "</td></tr></table></div>\n  ").concat(B.st.map((s, i) => '<section class="ch"><h2>'.concat(CN[i], "\u3001").concat(s.t, "</h2>").concat(s.steps.map((p) => p.b.map(noteB2).join("")).join(""), "</section>")).join(""), '\n  <section class="ch"><h2>\u9801\u78BC\u7D22\u5F15</h2>').concat(P2.length ? '<table class="t"><thead><tr><th style="width:14%">\u9801\u78BC</th><th>\u5167\u5BB9</th><th style="width:24%">\u51FA\u81EA</th></tr></thead><tbody>'.concat(P2.map((p) => "<tr><td>".concat(esc(p[0]), "</td><td>").concat(esc(p[2]), "</td><td>").concat(esc(p[1]), "</td></tr>")).join(""), "</tbody></table>") : ans(""), "</section></div>");
+    return '<div class="doc '.concat(newpage ? "newpage" : "", '"><div class="cover"><svg viewBox="0 0 240 250" width="120" aria-hidden="true">').concat(ART[B.art], '</svg><div class="k">知識王閱讀思維訓練室　').concat(B.no, "</div><h1>《").concat(esc(B.note), '》</h1><div class="m">').concat(esc(B.title), "｜").concat(esc(B.mission), "</div>\n  <table><tr><td>班級座號</td><td>").concat(esc(CL(data.cls)), " ").concat(esc(data.seat), " 號</td></tr><tr><td>姓名</td><td>").concat(esc(data.name), "</td></tr><tr><td>閱讀日期</td><td>").concat(esc(data.readDate || ""), "</td></tr><tr><td>完成任務</td><td>").concat(done, " / 5 站</td></tr><tr><td>版本</td><td>").concat(full ? "完整版" : "精簡版（比賽攜帶）", "</td></tr></table></div>\n  ").concat(B.st.map((s, i) => '<section class="ch"><h2>'.concat(CN[i], "、").concat(s.t, "</h2>").concat(s.steps.map((p) => p.b.map(noteB2).join("")).join(""), "</section>")).join(""), '\n  <section class="ch"><h2>頁碼索引</h2>').concat(P2.length ? '<table class="t"><thead><tr><th style="width:14%">頁碼</th><th>內容</th><th style="width:24%">出自</th></tr></thead><tbody>'.concat(P2.map((p) => "<tr><td>".concat(esc(p[0]), "</td><td>").concat(esc(p[2]), "</td><td>").concat(esc(p[1]), "</td></tr>")).join(""), "</tbody></table>") : ans(""), "</section></div>");
   }, notesView2 = function() {
-    return '<div class="notesctl sans noprint"><h2 style="margin:0 0 6px;font-size:30px">\u7522\u751F\u6211\u7684\u95B1\u8B80\u7B46\u8A18</h2>\n  <div class="note">\u300C\u7CBE\u7C21\u7248\u300D\u53EA\u653E\u91CD\u9EDE\uFF0C\u9069\u5408\u5E36\u9032\u77E5\u8B58\u738B\u7AF6\u8CFD\uFF1B\u300C\u5B8C\u6574\u7248\u300D\u5305\u542B\u6240\u6709\u4F5C\u7B54\u3002\u5217\u5370\u6642\u9078 A4\u3001\u76F4\u5411\uFF0C\u6216\u53E6\u5B58\u70BA PDF\u3002</div>\n  <label class="pg" style="margin:10px 0">\u95B1\u8B80\u65E5\u671F <input type="date" data-k="readDate" value="'.concat(esc(data.readDate || ""), '" style="width:220px"></label>\n  <div class="chips"><button class="chip ').concat(!full ? "on" : "", '" data-a="nfull" data-v="0">\u7CBE\u7C21\u7248\uFF08\u6BD4\u8CFD\u651C\u5E36\uFF09</button><button class="chip ').concat(full ? "on" : "", '" data-a="nfull" data-v="1">\u5B8C\u6574\u7248</button><button class="chip ').concat(newpage ? "on" : "", '" data-a="npage">\u6BCF\u7AD9\u5F9E\u65B0\u7684\u4E00\u9801\u958B\u59CB</button></div>\n  <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri big" data-a="print">\u{1F5A8} \u5217\u5370\uFF0F\u53E6\u5B58 PDF</button><a class="btn" href="#').concat(B.id, '">\u2190 \u672C\u66F8\u9996\u9801</a></p><div class="note" id="printnote"></div></div><div class="printarea">').concat(notesDoc2(), "</div>");
+    return '<div class="notesctl sans noprint"><h2 style="margin:0 0 6px;font-size:30px">產生我的閱讀筆記</h2>\n  <div class="note">「精簡版」只放重點，適合帶進知識王競賽；「完整版」包含所有作答。列印時選 A4、直向，或另存為 PDF。</div>\n  <label class="pg" style="margin:10px 0">閱讀日期 <input type="date" data-k="readDate" value="'.concat(esc(data.readDate || ""), '" style="width:220px"></label>\n  <div class="chips"><button class="chip ').concat(!full ? "on" : "", '" data-a="nfull" data-v="0">精簡版（比賽攜帶）</button><button class="chip ').concat(full ? "on" : "", '" data-a="nfull" data-v="1">完整版</button><button class="chip ').concat(newpage ? "on" : "", '" data-a="npage">每站從新的一頁開始</button></div>\n  <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri big" data-a="print">🖨 列印／另存 PDF</button><a class="btn" href="#').concat(B.id, '">← 本書首頁</a></p><div class="note" id="printnote"></div></div><div class="printarea">').concat(notesDoc2(), "</div>");
   }, render2 = function() {
     const h = decodeURIComponent(location.hash.slice(1));
     const m = h.match(/^([a-z]{2})(?:-(s[1-5]|notes))?$/);
@@ -693,7 +693,7 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
         });
       }
     }
-    document.title = "".concat(B.title, "\uFF5C\u77E5\u8B58\u738B\u95B1\u8B80\u601D\u7DAD\u8A13\u7DF4\u5BA4");
+    document.title = "".concat(B.title, "｜知識王閱讀思維訓練室");
     document.body.className = B.theme ? "theme-" + B.theme : "";
     header2();
     const app = $("#app");
@@ -755,15 +755,15 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
     const d = t ? new Date(t) : /* @__PURE__ */ new Date();
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   };
-  const dt = (t) => t ? ymd(t).slice(5).replace("-", "/") + " " + hm(t) : "\u2014";
+  const dt = (t) => t ? ymd(t).slice(5).replace("-", "/") + " " + hm(t) : "—";
   const getP = (o, p) => p.split(".").reduce((a, k) => a == null ? a : a[k], o);
   const uid = () => "x" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const len = (s) => String(Array.isArray(s) ? s.join("") : s || "").replace(/\s/g, "").length;
-  const CL = (c) => /^\d+$/.test(String(c)) ? c + " \u73ED" : String(c);
-  const who = (d) => d ? "".concat(CL(d.cls), " ").concat(d.seat, " \u865F ").concat(d.name) : "";
-  const CN = "\u4E00\u4E8C\u4E09\u56DB\u4E94\u516D\u4E03\u516B\u4E5D\u5341";
+  const CL = (c) => /^\d+$/.test(String(c)) ? c + " 班" : String(c);
+  const who = (d) => d ? "".concat(CL(d.cls), " ").concat(d.seat, " 號 ").concat(d.name) : "";
+  const CN = "一二三四五六七八九十";
   const C = "#c8432b", PA = "#f3ead8", INK = "#1d3a40";
-  const seal = (x, y) => '<g transform="translate('.concat(x, " ").concat(y, ') rotate(-14)"><circle r="25" fill="').concat(PA, '" stroke="').concat(INK, '" stroke-width="3"/><circle r="20.5" fill="none" stroke="').concat(INK, '" stroke-width="1.2"/><text y="-2" text-anchor="middle" font-size="13" font-weight="900" fill="').concat(INK, '" font-family="Noto Serif TC,serif">\u77E5\u8B58</text><text y="14" text-anchor="middle" font-size="14" font-weight="900" fill="').concat(INK, '" font-family="Noto Serif TC,serif">\u738B</text></g>');
+  const seal = (x, y) => '<g transform="translate('.concat(x, " ").concat(y, ') rotate(-14)"><circle r="25" fill="').concat(PA, '" stroke="').concat(INK, '" stroke-width="3"/><circle r="20.5" fill="none" stroke="').concat(INK, '" stroke-width="1.2"/><text y="-2" text-anchor="middle" font-size="13" font-weight="900" fill="').concat(INK, '" font-family="Noto Serif TC,serif">知識</text><text y="14" text-anchor="middle" font-size="14" font-weight="900" fill="').concat(INK, '" font-family="Noto Serif TC,serif">王</text></g>');
   const cuts = (d) => '<path d="'.concat(d, '" stroke="').concat(PA, '" stroke-width="1.6" fill="none" opacity=".85"/>');
   const ART = {
     mill: '<path d="M100 110 L140 110 L156 222 L84 222Z" fill="'.concat(C, '"/><path d="M112 190 h16 v32 h-16z" fill="').concat(PA, '"/><g transform="translate(120 104)">').concat([0, 90, 180, 270].map((r) => '<g transform="rotate('.concat(r + 20, ')"><path d="M-6 0 L-10 -88 L12 -88 L6 0Z" fill="').concat(C, '"/><path d="M-8 -30h18M-9 -50h20M-10 -70h22" stroke="').concat(PA, '" stroke-width="2"/></g>')).join(""), '<circle r="9" fill="').concat(INK, '"/></g><path d="M30 226 Q120 214 214 226" stroke="').concat(C, '" stroke-width="6" fill="none"/>').concat(cuts("M110 130 L104 200 M130 130 L136 200")),
@@ -819,69 +819,69 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
   const CARDS = (k, label, item, fields, o = {}) => Object.assign({ t: "cards", k, label, item, fields }, o);
   const F = (f, label, type, o = {}) => Object.assign({ f, label, type }, o);
   const NOTE = (h) => ({ t: "note", h });
-  const EMO = ["\u5BB3\u6015", "\u7DCA\u5F35", "\u751F\u6C23", "\u59D4\u5C48", "\u81EA\u5351", "\u5B64\u55AE", "\u8208\u596E", "\u52C7\u6562", "\u7F6A\u60E1\u611F", "\u671F\u5F85", "\u5E73\u975C", "\u5176\u4ED6"];
-  const CONF = ["\u5C08\u696D\u8207\u4EBA\u60C5", "\u5236\u5EA6\u8207\u500B\u4EBA", "\u75C5\u4EBA\u610F\u9858\u8207\u5BB6\u5C6C\u610F\u9858", "\u5B78\u7FD2\u6210\u9577\u8207\u75C5\u4EBA\u5B89\u5168", "\u6642\u9593\u8207\u8CC7\u6E90\u6709\u9650", "\u8AAA\u5BE6\u8A71\u8207\u4FDD\u8B77", "\u5176\u4ED6"];
+  const EMO = ["害怕", "緊張", "生氣", "委屈", "自卑", "孤單", "興奮", "勇敢", "罪惡感", "期待", "平靜", "其他"];
+  const CONF = ["專業與人情", "制度與個人", "病人意願與家屬意願", "學習成長與病人安全", "時間與資源有限", "說實話與保護", "其他"];
   const BOOKS = {
     af: {
-      no: "\u7B2C\u4E8C\u518A",
-      title: "\u52D5\u7269\u8FB2\u838A",
-      mission: "\u52D5\u7269\u8FB2\u838A\u5236\u5EA6\u6539\u9769\u59D4\u54E1\u6703",
-      core: "\u5F9E\u6545\u4E8B\u7406\u89E3\u8D70\u5411\u6B0A\u529B\u5206\u6790\u3001\u5236\u5EA6\u8A2D\u8A08\u8207\u6279\u5224\u601D\u8003",
-      note: "\u52D5\u7269\u8FB2\u838A\u5236\u5EA6\u6539\u9769\u8207\u95B1\u8B80\u601D\u8003\u7B46\u8A18",
+      no: "第二冊",
+      title: "動物農莊",
+      mission: "動物農莊制度改革委員會",
+      core: "從故事理解走向權力分析、制度設計與批判思考",
+      note: "動物農莊制度改革與閱讀思考筆記",
       art: "pig",
       arts: ["pig", "horse", "sheep", "hen", "mill2"],
       theme: "af",
       hero: { l: [["horse", "p1"], ["pig", "p2"], ["hen", "p3"]], w: [["all", "w1"], ["equal?", "w2"]] },
       eng: ["animal", "farm"],
-      aside: "\u4E00\u5EA7\u8FB2\u5834\u3001<br>\u4E00\u5834\u9769\u547D\u3001<br>\u4E00\u5957\u6703\u8B8A\u7684\u898F\u5247",
-      role: "\u6539\u9769\u59D4\u54E1",
+      aside: "一座農場、<br>一場革命、<br>一套會變的規則",
+      role: "改革委員",
       st: [
-        { t: "\u8FB2\u5834\u4E8B\u4EF6\u8ABF\u67E5", goal: "\u5F9E\u9769\u547D\u524D\u5230\u9769\u547D\u5F8C\uFF0C\u5EFA\u7ACB\u4E8B\u4EF6\u6642\u9593\u7DDA", steps: [
-          { t: "\u4E8B\u4EF6\u6642\u9593\u7DDA", b: [
-            NOTE("\u4F9D\u6545\u4E8B\u9806\u5E8F\u65B0\u589E\u4E8B\u4EF6\uFF0C\u81F3\u5C11 6 \u500B\u3002\u6BCF\u500B\u4E8B\u4EF6\u90FD\u8981\u5BEB\u51FA\u5B83<b>\u9020\u6210\u7684\u5F71\u97FF</b>\uFF0C\u4E26\u8A18\u4E0B\u76F8\u95DC\u4EBA\u7269\u548C\u9801\u78BC\u3002"),
-            CARDS("af_ev", "\u8FB2\u5834\u4E8B\u4EF6", "\u4E8B\u4EF6", [F("title", "\u4E8B\u4EF6\uFF08\u81EA\u5DF1\u6982\u62EC\uFF09", "short", { b: 1 }), F("phase", "\u6642\u671F", "sel", { opts: ["\u9769\u547D\u524D", "\u9769\u547D", "\u5EFA\u8A2D\u8207\u5206\u88C2", "\u6B0A\u529B\u96C6\u4E2D", "\u7D50\u5C40"], b: 1 }), F("who", "\u76F8\u95DC\u4EBA\u7269", "short", { b: 1 }), F("what", "\u767C\u751F\u4E86\u4EC0\u9EBC", "text"), F("impact", "\u9020\u6210\u7684\u5F71\u97FF\uFF1A\u8AB0\u5F97\u5230\u4EC0\u9EBC\uFF1F\u8AB0\u5931\u53BB\u4EC0\u9EBC\uFF1F", "text", { b: 1 }), F("page", "\u9801\u78BC", "page", { b: 1 })], { need: ["title", "impact", "page"], req: 6, key: 1, view: "tl" })
+        { t: "農場事件調查", goal: "從革命前到革命後，建立事件時間線", steps: [
+          { t: "事件時間線", b: [
+            NOTE("依故事順序新增事件，至少 6 個。每個事件都要寫出它<b>造成的影響</b>，並記下相關人物和頁碼。"),
+            CARDS("af_ev", "農場事件", "事件", [F("title", "事件（自己概括）", "short", { b: 1 }), F("phase", "時期", "sel", { opts: ["革命前", "革命", "建設與分裂", "權力集中", "結局"], b: 1 }), F("who", "相關人物", "short", { b: 1 }), F("what", "發生了什麼", "text"), F("impact", "造成的影響：誰得到什麼？誰失去什麼？", "text", { b: 1 }), F("page", "頁碼", "page", { b: 1 })], { need: ["title", "impact", "page"], req: 6, key: 1, view: "tl" })
           ] },
-          { t: "\u56E0\u679C\u93C8", b: [
-            PICK("af_c1", "\u524D\u4E00\u500B\u4E8B\u4EF6", "af_ev", { req: 1 }),
-            PICK("af_c2", "\u5F8C\u4E00\u500B\u4E8B\u4EF6", "af_ev", { req: 1 }),
-            T("af_cause", "\u524D\u4E00\u500B\u4E8B\u4EF6\u600E\u9EBC\u4E00\u6B65\u6B65\u5C0E\u81F4\u5F8C\u4E00\u500B\u4E8B\u4EF6\uFF1F", { min: 25, req: 1, hint: "\u8A66\u8457\u7528\u300C\u56E0\u70BA\u2026\u2026\uFF0C\u6240\u4EE5\u2026\u2026\uFF0C\u7D50\u679C\u2026\u2026\u300D\u5BEB\u51FA\u4E2D\u9593\u7684\u9023\u7D50\uFF0C\u81F3\u5C11\u5169\u500B\u74B0\u7BC0\u3002" }),
-            T("af_noreturn", "\u54EA\u4E00\u500B\u4E8B\u4EF6\u662F\u300C\u56DE\u4E0D\u53BB\u7684\u9EDE\u300D\uFF1F\u5F9E\u90A3\u4E4B\u5F8C\uFF0C\u52D5\u7269\u5011\u9084\u6709\u6A5F\u6703\u963B\u6B62\u55CE\uFF1F", { min: 25, req: 1, key: 1, hint: "\u60F3\u4E00\u60F3\uFF1A\u5728\u90A3\u4E4B\u524D\uFF0C\u52D5\u7269\u5011\u624B\u4E0A\u9084\u6709\u4EC0\u9EBC\u529B\u91CF\uFF1F\u4E4B\u5F8C\u5931\u53BB\u4E86\u4EC0\u9EBC\uFF1F" })
+          { t: "因果鏈", b: [
+            PICK("af_c1", "前一個事件", "af_ev", { req: 1 }),
+            PICK("af_c2", "後一個事件", "af_ev", { req: 1 }),
+            T("af_cause", "前一個事件怎麼一步步導致後一個事件？", { min: 25, req: 1, hint: "試著用「因為……，所以……，結果……」寫出中間的連結，至少兩個環節。" }),
+            T("af_noreturn", "哪一個事件是「回不去的點」？從那之後，動物們還有機會阻止嗎？", { min: 25, req: 1, key: 1, hint: "想一想：在那之前，動物們手上還有什麼力量？之後失去了什麼？" })
           ] }
         ] },
-        { t: "\u4EBA\u7269\u8207\u6B0A\u529B\u5206\u6790", goal: "\u4EBA\u7269\u7684\u76EE\u6A19\u3001\u884C\u52D5\u3001\u5F71\u97FF\u8207\u7ACB\u5834", steps: [
-          { t: "\u4EBA\u7269\u6A94\u6848", b: [CARDS("af_ch", "\u4EBA\u7269\u6A94\u6848", "\u4EBA\u7269", [F("title", "\u4EBA\u7269", "short", { b: 1 }), F("goal", "\u4ED6\u60F3\u8981\u4EC0\u9EBC\uFF1F\uFF08\u76EE\u6A19\uFF09", "text", { b: 1 }), F("act", "\u4ED6\u505A\u4E86\u4EC0\u9EBC\uFF1F\uFF08\u95DC\u9375\u884C\u52D5\uFF09", "text"), F("impact", "\u4ED6\u5C0D\u8FB2\u838A\u9020\u6210\u7684\u5F71\u97FF", "text", { b: 1 }), F("stand", "\u7ACB\u5834", "chips", { opts: ["\u638C\u6B0A\u8005", "\u6311\u6230\u8005", "\u57F7\u884C\u8005", "\u652F\u6301\u8005", "\u65C1\u89C0\u8005", "\u53CD\u5C0D\u8005"], b: 1 }), F("page", "\u9801\u78BC", "page", { b: 1 })], { preset: ["\u8001\u5C11\u6821", "\u62FF\u7834\u5D19", "\u96EA\u7403", "\u65AF\u594E\u62C9", "\u62F3\u64CA\u624B", "\u73ED\u5091\u660E"], add: "\uFF0B \u65B0\u589E\u5176\u4ED6\u4EBA\u7269", need: ["goal", "impact"], req: 6, key: 1 })] },
-          { t: "\u6B0A\u529B\u5730\u5716", b: [
-            NOTE("\u4F9D\u4F60\u7684\u5224\u65B7\uFF0C\u66FF\u6BCF\u500B\u4EBA\u7269\u5728\u5169\u500B\u8EF8\u4E0A\u6253\u5206\u6578\uFF0C\u5716\u6703\u5373\u6642\u756B\u51FA\u3002"),
-            { t: "map2d", k: "af_map", src: "af_ch", x: ["ideal", "\u5805\u6301\u7406\u60F3"], y: ["power", "\u5BE6\u969B\u6B0A\u529B"], key: 1 },
-            T("af_far", "\u5716\u4E0A\u8DDD\u96E2\u6700\u9060\u7684\u5169\u500B\u4EBA\u7269\u662F\u8AB0\uFF1F\u4ED6\u5011\u7684\u50F9\u503C\u89C0\u5DEE\u5728\u54EA\u88E1\uFF1F", { min: 20, req: 1 }),
-            T("af_bb", "\u62F3\u64CA\u624B\u548C\u73ED\u5091\u660E\u90FD\u6C92\u6709\u638C\u6B0A\u3002\u4ED6\u5011\u300C\u6C92\u6709\u638C\u6B0A\u300D\u7684\u539F\u56E0\u548C\u614B\u5EA6\u6709\u4EC0\u9EBC\u4E0D\u540C\uFF1F", { min: 25, req: 1, key: 1, hint: "\u4E00\u500B\u4EBA\u76F8\u4FE1\u4EC0\u9EBC\uFF1F\u53E6\u4E00\u500B\u4EBA\u770B\u898B\u4EC0\u9EBC\uFF1F\u4ED6\u5011\u5404\u81EA\u505A\u4E86\u4EC0\u9EBC\u9078\u64C7\uFF1F" })
+        { t: "人物與權力分析", goal: "人物的目標、行動、影響與立場", steps: [
+          { t: "人物檔案", b: [CARDS("af_ch", "人物檔案", "人物", [F("title", "人物", "short", { b: 1 }), F("goal", "他想要什麼？（目標）", "text", { b: 1 }), F("act", "他做了什麼？（關鍵行動）", "text"), F("impact", "他對農莊造成的影響", "text", { b: 1 }), F("stand", "立場", "chips", { opts: ["掌權者", "挑戰者", "執行者", "支持者", "旁觀者", "反對者"], b: 1 }), F("page", "頁碼", "page", { b: 1 })], { preset: ["老少校", "拿破崙", "雪球", "斯奎拉", "拳擊手", "班傑明"], add: "＋ 新增其他人物", need: ["goal", "impact"], req: 6, key: 1 })] },
+          { t: "權力地圖", b: [
+            NOTE("依你的判斷，替每個人物在兩個軸上打分數，圖會即時畫出。"),
+            { t: "map2d", k: "af_map", src: "af_ch", x: ["ideal", "堅持理想"], y: ["power", "實際權力"], key: 1 },
+            T("af_far", "圖上距離最遠的兩個人物是誰？他們的價值觀差在哪裡？", { min: 20, req: 1 }),
+            T("af_bb", "拳擊手和班傑明都沒有掌權。他們「沒有掌權」的原因和態度有什麼不同？", { min: 25, req: 1, key: 1, hint: "一個人相信什麼？另一個人看見什麼？他們各自做了什麼選擇？" })
           ] },
-          { t: "\u96EA\u7403\u8207\u62FF\u7834\u5D19", b: [
-            { t: "matrix", k: "af_vs", label: "\u96EA\u7403\u8207\u62FF\u7834\u5D19\u6BD4\u8F03", rows: ["\u53D6\u5F97\u652F\u6301\u7684\u65B9\u5F0F", "\u5C0D\u5176\u4ED6\u52D5\u7269\u7684\u614B\u5EA6", "\u4F7F\u7528\u7684\u5DE5\u5177\uFF08\u8A9E\u8A00\u3001\u6B66\u529B\u3001\u8CC7\u8A0A\u2026\uFF09", "\u95DC\u9375\u4E8B\u4EF6\u8207\u9801\u78BC"], cols: ["\u96EA\u7403", "\u62FF\u7834\u5D19"], req: 6, key: 1 },
-            T("af_vsq", "\u5982\u679C\u6700\u5F8C\u638C\u6B0A\u7684\u662F\u96EA\u7403\uFF0C\u8FB2\u838A\u4E00\u5B9A\u6703\u6BD4\u8F03\u597D\u55CE\uFF1F\u8AAA\u51FA\u4F60\u7684\u7406\u7531\u3002", { min: 30, req: 1, key: 1, hint: "\u5F9E\u66F8\u4E2D\u96EA\u7403\u7684\u5BE6\u969B\u4F5C\u70BA\u627E\u6839\u64DA\uFF0C\u4E5F\u60F3\u60F3\u300C\u6B0A\u529B\u300D\u672C\u8EAB\u6703\u4E0D\u6703\u6539\u8B8A\u4E00\u500B\u4EBA\u3002" })
+          { t: "雪球與拿破崙", b: [
+            { t: "matrix", k: "af_vs", label: "雪球與拿破崙比較", rows: ["取得支持的方式", "對其他動物的態度", "使用的工具（語言、武力、資訊…）", "關鍵事件與頁碼"], cols: ["雪球", "拿破崙"], req: 6, key: 1 },
+            T("af_vsq", "如果最後掌權的是雪球，農莊一定會比較好嗎？說出你的理由。", { min: 30, req: 1, key: 1, hint: "從書中雪球的實際作為找根據，也想想「權力」本身會不會改變一個人。" })
           ] }
         ] },
-        { t: "\u7406\u60F3\u70BA\u4EC0\u9EBC\u6539\u8B8A\uFF1F", goal: "\u6BD4\u8F03\u539F\u672C\u7684\u7406\u60F3\u8207\u5F8C\u4F86\u7684\u73FE\u5BE6", steps: [
-          { t: "\u539F\u672C\u7684\u7406\u60F3", b: [T("af_dream", "\u8001\u5C11\u6821\u63CF\u8FF0\u7684\u7406\u60F3\u751F\u6D3B\u662F\u4EC0\u9EBC\u6A23\u5B50\uFF1F\u7528\u81EA\u5DF1\u7684\u8A71\u5217\u51FA 2\uFF5E3 \u9EDE\u3002", { req: 1, key: 1 }), PG("af_dreampg"), T("af_dreamwhy", "\u9019\u500B\u7406\u60F3\u70BA\u4EC0\u9EBC\u80FD\u8B93\u52D5\u7269\u5011\u9858\u610F\u8D77\u4F86\u6539\u8B8A\uFF1F", { min: 15, req: 1 })] },
-          { t: "\u8B8A\u5316\u5C0D\u7167\u8868", b: [{ t: "matrix", k: "af_mx", label: "\u7406\u60F3\u5230\u73FE\u5BE6\u7684\u8B8A\u5316", rows: ["\u898F\u5247", "\u53E3\u865F", "\u8CC7\u8A0A", "\u6B0A\u529B"], cols: ["\u4E00\u958B\u59CB", "\u5F8C\u4F86\u8B8A\u6210", "\u95DC\u9375\u4E8B\u4EF6\uFF0F\u9801\u78BC", "\u8AB0\u63A8\u52D5\u7684\uFF1F\u600E\u9EBC\u505A\u5230\u7684\uFF1F"], req: 12, key: 1 }] },
-          { t: "\u7406\u60F3\u8207\u73FE\u5BE6\u7684\u5DEE\u8DDD", b: [
-            PICK("af_gapev", "\u9078\u4E00\u500B\u4F60\u8A8D\u70BA\u6700\u95DC\u9375\u7684\u4E8B\u4EF6", "af_ev", { req: 1, key: 1 }),
-            T("af_gap1", "\u9019\u500B\u4E8B\u4EF6\u4E2D\uFF0C\u539F\u672C\u7684\u7406\u60F3\u662F\u4EC0\u9EBC\uFF1F\u5BE6\u969B\u767C\u751F\u4E86\u4EC0\u9EBC\uFF1F", { min: 25, req: 1 }),
-            CH("af_gapwhy", "\u5DEE\u8DDD\u662F\u600E\u9EBC\u7522\u751F\u7684\uFF1F\uFF08\u53EF\u8907\u9078\uFF09", ["\u8CC7\u8A0A\u88AB\u63A7\u5236", "\u898F\u5247\u88AB\u6539\u5BEB", "\u88FD\u9020\u6050\u61FC", "\u5927\u5BB6\u8A18\u4E0D\u6E05\u695A", "\u500B\u4EBA\u5229\u76CA", "\u6C92\u6709\u4EBA\u76E3\u7763", "\u592A\u76F8\u4FE1\u9818\u5C0E\u8005", "\u5176\u4ED6"], 1, { req: 1, key: 1 }),
-            T("af_gap2", "\u52D5\u7269\u5011\u70BA\u4EC0\u9EBC\u6C92\u6709\u53CA\u6642\u767C\u73FE\u6216\u963B\u6B62\uFF1F", { min: 25, req: 1, key: 1, hint: "\u5F9E\u300C\u8A18\u61B6\u3001\u8B58\u5B57\u3001\u8CC7\u8A0A\u3001\u6050\u61FC\u3001\u4FE1\u4EFB\u300D\u5176\u4E2D\u5169\u500B\u89D2\u5EA6\u60F3\u3002" })
+        { t: "理想為什麼改變？", goal: "比較原本的理想與後來的現實", steps: [
+          { t: "原本的理想", b: [T("af_dream", "老少校描述的理想生活是什麼樣子？用自己的話列出 2～3 點。", { req: 1, key: 1 }), PG("af_dreampg"), T("af_dreamwhy", "這個理想為什麼能讓動物們願意起來改變？", { min: 15, req: 1 })] },
+          { t: "變化對照表", b: [{ t: "matrix", k: "af_mx", label: "理想到現實的變化", rows: ["規則", "口號", "資訊", "權力"], cols: ["一開始", "後來變成", "關鍵事件／頁碼", "誰推動的？怎麼做到的？"], req: 12, key: 1 }] },
+          { t: "理想與現實的差距", b: [
+            PICK("af_gapev", "選一個你認為最關鍵的事件", "af_ev", { req: 1, key: 1 }),
+            T("af_gap1", "這個事件中，原本的理想是什麼？實際發生了什麼？", { min: 25, req: 1 }),
+            CH("af_gapwhy", "差距是怎麼產生的？（可複選）", ["資訊被控制", "規則被改寫", "製造恐懼", "大家記不清楚", "個人利益", "沒有人監督", "太相信領導者", "其他"], 1, { req: 1, key: 1 }),
+            T("af_gap2", "動物們為什麼沒有及時發現或阻止？", { min: 25, req: 1, key: 1, hint: "從「記憶、識字、資訊、恐懼、信任」其中兩個角度想。" })
           ] }
         ] },
-        { t: "\u5236\u5EA6\u6539\u9769\u6311\u6230", goal: "\u8A2D\u8A08\u65B0\u7684\u8FB2\u5834\u5236\u5EA6\uFF0C\u6BCF\u9805\u90FD\u8981\u6709\u66F8\u4E2D\u4F9D\u64DA", steps: [
-          { t: "\u516D\u9805\u6539\u9769", b: [
-            NOTE("\u4F60\u662F\u65B0\u4EFB\u8FB2\u5834\u6539\u9769\u59D4\u54E1\u3002\u6BCF\u4E00\u9805\u6539\u9769\u90FD\u8981\u5BEB\u51FA\uFF1A<b>\u66F8\u4E2D\u54EA\u500B\u60C5\u7BC0\u8B49\u660E\u9700\u8981\u5B83</b>\u3002"),
-            CARDS("af_rf", "\u65B0\u5236\u5EA6", "\u6539\u9769\u9805\u76EE", [F("title", "\u9805\u76EE", "short", { b: 1 }), F("plan", "\u6211\u7684\u5236\u5EA6\u8A2D\u8A08\uFF08\u5177\u9AD4\u600E\u9EBC\u505A\uFF09", "text", { b: 1 }), F("why", "\u66F8\u4E2D\u4F9D\u64DA\uFF1A\u54EA\u500B\u60C5\u7BC0\u8B49\u660E\u9700\u8981\u9019\u9805\u8A2D\u8A08\uFF1F", "text", { b: 1 }), F("page", "\u9801\u78BC", "page", { b: 1 }), F("hole", "\u9019\u9805\u8A2D\u8A08\u53EF\u80FD\u7684\u6F0F\u6D1E", "text")], { preset: ["\u6B0A\u5229\u8207\u7FA9\u52D9", "\u5DE5\u4F5C\u5206\u914D", "\u8CC7\u8A0A\u516C\u958B", "\u898F\u5247\u4FEE\u8A02", "\u6B0A\u529B\u76E3\u7763", "\u9632\u6B62\u5236\u5EA6\u518D\u6B21\u5931\u6557"], need: ["plan", "why", "page"], req: 6, key: 1 })
+        { t: "制度改革挑戰", goal: "設計新的農場制度，每項都要有書中依據", steps: [
+          { t: "六項改革", b: [
+            NOTE("你是新任農場改革委員。每一項改革都要寫出：<b>書中哪個情節證明需要它</b>。"),
+            CARDS("af_rf", "新制度", "改革項目", [F("title", "項目", "short", { b: 1 }), F("plan", "我的制度設計（具體怎麼做）", "text", { b: 1 }), F("why", "書中依據：哪個情節證明需要這項設計？", "text", { b: 1 }), F("page", "頁碼", "page", { b: 1 }), F("hole", "這項設計可能的漏洞", "text")], { preset: ["權利與義務", "工作分配", "資訊公開", "規則修訂", "權力監督", "防止制度再次失敗"], need: ["plan", "why", "page"], req: 6, key: 1 })
           ] },
-          { t: "\u58D3\u529B\u6E2C\u8A66", b: [
-            T("af_test", "\u5047\u8A2D\u4E00\u96BB\u50CF\u62FF\u7834\u5D19\u7684\u52D5\u7269\u51FA\u73FE\u4E86\uFF0C\u4ED6\u6700\u53EF\u80FD\u5F9E\u4F60\u5236\u5EA6\u7684\u54EA\u500B\u5730\u65B9\u4E0B\u624B\uFF1F\u64CB\u5F97\u4F4F\u55CE\uFF1F", { min: 30, req: 1, key: 1, hint: "\u56DE\u982D\u770B\u62FF\u7834\u5D19\u5728\u66F8\u4E2D\u7528\u904E\u7684\u624B\u6BB5\uFF0C\u4E00\u500B\u4E00\u500B\u62FF\u4F86\u6E2C\u8A66\u4F60\u7684\u5236\u5EA6\u3002" }),
-            T("af_oppose", "\u8AB0\u53EF\u80FD\u6703\u53CD\u5C0D\u4F60\u7684\u5236\u5EA6\uFF1F\u4F60\u6703\u600E\u9EBC\u8AAA\u670D\u4ED6\u5011\uFF1F", { min: 20, req: 1 })
+          { t: "壓力測試", b: [
+            T("af_test", "假設一隻像拿破崙的動物出現了，他最可能從你制度的哪個地方下手？擋得住嗎？", { min: 30, req: 1, key: 1, hint: "回頭看拿破崙在書中用過的手段，一個一個拿來測試你的制度。" }),
+            T("af_oppose", "誰可能會反對你的制度？你會怎麼說服他們？", { min: 20, req: 1 })
           ] }
         ] },
-        { t: "\u77E5\u8B58\u738B\u6311\u6230", goal: "\u7528\u66F8\u4E2D\u601D\u60F3\u5224\u65B7\u65B0\u7684\u8FB2\u5834\u60C5\u5883", steps: [{ t: "\u65B0\u8FB2\u5834\u60C5\u5883", b: [{
+        { t: "知識王挑戰", goal: "用書中思想判斷新的農場情境", steps: [{ t: "新農場情境", b: [{
           t: "reveal",
           k: "af_ch5",
           timer: 8,
@@ -889,223 +889,223 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
           req: 1,
           key: 1,
           stories: [
-            "\u3010\u65B0\u60C5\u5883\uFF0C\u975E\u66F8\u4E2D\u60C5\u7BC0\u3011\u9130\u8FD1\u7684\u300C\u6668\u5149\u7267\u5834\u300D\u8D95\u8D70\u4E86\u4EBA\u985E\uFF0C\u52D5\u7269\u5011\u9078\u51FA\u4E09\u96BB\u80FD\u8A00\u5584\u9053\u7684\u9D5D\u7BA1\u7406\u98FC\u6599\u5009\u5EAB\u3002\u534A\u5E74\u5F8C\uFF0C\u5009\u5EAB\u5E33\u672C\u53EA\u6709\u9D5D\u770B\u5F97\u61C2\uFF1B\u898F\u5247\u724C\u4E0A\u7684\u5B57\uFF0C\u4E5F\u6084\u6084\u591A\u4E86\u5E7E\u500B\u9644\u52A0\u689D\u4EF6\u3002",
-            "\u3010\u65B0\u60C5\u5883\uFF0C\u975E\u66F8\u4E2D\u60C5\u7BC0\u3011\u300C\u9752\u8349\u7267\u5834\u300D\u539F\u672C\u6BCF\u9031\u958B\u5168\u9AD4\u5927\u6703\u3002\u6700\u8FD1\u4E3B\u6301\u7684\u5C71\u7F8A\u8AAA\u300C\u5927\u5BB6\u592A\u5FD9\uFF0C\u6539\u6210\u6BCF\u6708\u4E00\u6B21\u300D\uFF0C\u8B70\u984C\u4E5F\u53EA\u7531\u7260\u6C7A\u5B9A\uFF1B\u63D0\u51FA\u53CD\u5C0D\u610F\u898B\u7684\u52D5\u7269\uFF0C\u4E0B\u9031\u5C31\u88AB\u5206\u914D\u5230\u6700\u7D2F\u7684\u5DE5\u4F5C\u3002"
+            "【新情境，非書中情節】鄰近的「晨光牧場」趕走了人類，動物們選出三隻能言善道的鵝管理飼料倉庫。半年後，倉庫帳本只有鵝看得懂；規則牌上的字，也悄悄多了幾個附加條件。",
+            "【新情境，非書中情節】「青草牧場」原本每週開全體大會。最近主持的山羊說「大家太忙，改成每月一次」，議題也只由牠決定；提出反對意見的動物，下週就被分配到最累的工作。"
           ],
-          qs: [["warn", "\u4F60\u6CE8\u610F\u5230\u54EA\u4E9B\u8B66\u8A0A\uFF1F\u81F3\u5C11\u5169\u500B\u3002", ""], ["link", "\u5C0D\u7167\u300A\u52D5\u7269\u8FB2\u838A\u300B\u54EA\u500B\u60C5\u7BC0\uFF1F", "\u5BEB\u51FA\u9801\u78BC"], ["risk", "\u5982\u679C\u4E0D\u8655\u7406\uFF0C\u53EF\u80FD\u6703\u600E\u9EBC\u767C\u5C55\uFF1F", ""], ["act", "\u4F60\u6703\u5148\u63A1\u53D6\u54EA\u4E09\u500B\u884C\u52D5\uFF1F", "\u4F9D\u512A\u5148\u9806\u5E8F\u5BEB"], ["block", "\u4F60\u7684\u884C\u52D5\u53EF\u80FD\u9047\u5230\u4EC0\u9EBC\u963B\u529B\uFF1F\u600E\u9EBC\u61C9\u5C0D\uFF1F", ""]]
+          qs: [["warn", "你注意到哪些警訊？至少兩個。", ""], ["link", "對照《動物農莊》哪個情節？", "寫出頁碼"], ["risk", "如果不處理，可能會怎麼發展？", ""], ["act", "你會先採取哪三個行動？", "依優先順序寫"], ["block", "你的行動可能遇到什麼阻力？怎麼應對？", ""]]
         }] }] }
       ]
     },
     bw: {
-      no: "\u7B2C\u4E09\u518A",
-      title: "\u6CE1\u6CE1\u7D19\u7537\u5B69",
+      no: "第三冊",
+      title: "泡泡紙男孩",
       sub: "The Bubble Wrap Boy",
-      mission: "\u4EBA\u7269\u5C08\u8A2A\u8207\u6210\u9577\u89E3\u5BC6",
-      core: "\u4EBA\u7269\u5FC3\u7406\u5206\u6790\u3001\u540C\u7406\u7406\u89E3\u3001\u60C5\u7BC0\u63A8\u8AD6\u53CA\u89C0\u9EDE\u8868\u9054",
-      note: "\u6CE1\u6CE1\u7D19\u7537\u5B69\u4EBA\u7269\u6210\u9577\u5206\u6790\u8207\u5C08\u8A2A\u7B46\u8A18",
+      mission: "人物專訪與成長解密",
+      core: "人物心理分析、同理理解、情節推論及觀點表達",
+      note: "泡泡紙男孩人物成長分析與專訪筆記",
       art: "board",
       arts: ["bubbles", "sneaker", "think", "mic", "board"],
       theme: "bw",
       eng: ["POP THE", "BUBBLE."],
-      aside: "\u4E00\u4EFD\u4EBA\u7269\u5C08\u8A2A<br>\u8207\u6210\u9577\u89E3\u5BC6\u4EFB\u52D9",
+      aside: "一份人物專訪<br>與成長解密任務",
       hero: { l: [["board", "p1"], ["sneaker", "p2"], ["bubbles", "p3"]], w: [["POP!", "w1"]] },
-      role: "\u5C08\u8A2A\u8A18\u8005",
+      role: "專訪記者",
       st: [
-        { t: "\u4EBA\u7269\u95DC\u4FC2\u5716", goal: "Charlie \u8EAB\u908A\u7684\u4EBA\u5982\u4F55\u5F71\u97FF\u4ED6", steps: [
-          { t: "\u4EBA\u7269\u5361", b: [
-            NOTE("\u5148\u5B8C\u6210 Sinus \u548C Charlie \u7684\u6BCD\u89AA\uFF0C\u518D\u65B0\u589E\u81F3\u5C11 2 \u4F4D\u4F60\u8A8D\u70BA\u91CD\u8981\u7684\u4EBA\u7269\u3002"),
-            CARDS("bw_rel", "\u4EBA\u7269\u95DC\u4FC2", "\u4EBA\u7269", [F("title", "\u4EBA\u7269", "short", { b: 1 }), F("rel", "\u548C Charlie \u7684\u95DC\u4FC2", "short", { b: 1 }), F("tone", "\u5C0D Charlie \u7684\u5F71\u97FF", "sel", { opts: ["\u6B63\u9762", "\u8CA0\u9762", "\u8907\u96DC"], b: 1 }), F("lv", "\u5F71\u97FF\u6709\u591A\u5927", "scale", { min: 1, max: 5, lo: "\u5C0F", hi: "\u5927" }), F("ex", "\u5177\u9AD4\u4F8B\u5B50\uFF1A\u4ED6\u505A\u4E86\u4EC0\u9EBC\uFF1FCharlie \u6709\u4EC0\u9EBC\u53CD\u61C9\uFF1F", "text", { b: 1 }), F("page", "\u9801\u78BC", "page", { b: 1 })], { preset: ["Sinus", "Charlie \u7684\u6BCD\u89AA"], add: "\uFF0B \u65B0\u589E\u5176\u4ED6\u91CD\u8981\u4EBA\u7269", need: ["rel", "tone", "ex"], req: 4, key: 1 })
+        { t: "人物關係圖", goal: "Charlie 身邊的人如何影響他", steps: [
+          { t: "人物卡", b: [
+            NOTE("先完成 Sinus 和 Charlie 的母親，再新增至少 2 位你認為重要的人物。"),
+            CARDS("bw_rel", "人物關係", "人物", [F("title", "人物", "short", { b: 1 }), F("rel", "和 Charlie 的關係", "short", { b: 1 }), F("tone", "對 Charlie 的影響", "sel", { opts: ["正面", "負面", "複雜"], b: 1 }), F("lv", "影響有多大", "scale", { min: 1, max: 5, lo: "小", hi: "大" }), F("ex", "具體例子：他做了什麼？Charlie 有什麼反應？", "text", { b: 1 }), F("page", "頁碼", "page", { b: 1 })], { preset: ["Sinus", "Charlie 的母親"], add: "＋ 新增其他重要人物", need: ["rel", "tone", "ex"], req: 4, key: 1 })
           ] },
-          { t: "\u95DC\u4FC2\u5716", b: [
+          { t: "關係圖", b: [
             { t: "relmap", k: "bw_map", src: "bw_rel", center: "Charlie", key: 1 },
-            T("bw_complex", "\u8AB0\u5C0D Charlie \u7684\u5F71\u97FF\u6700\u300C\u8907\u96DC\u300D\uFF1F\u70BA\u4EC0\u9EBC\u4E0D\u80FD\u7C21\u55AE\u8AAA\u4ED6\u662F\u597D\u6216\u58DE\uFF1F", { min: 25, req: 1, key: 1, hint: "\u60F3\u60F3\u9019\u500B\u4EBA\u505A\u67D0\u4EF6\u4E8B\u6642\uFF0C\u300C\u51FA\u767C\u9EDE\u300D\u548C\u300C\u9020\u6210\u7684\u7D50\u679C\u300D\u662F\u4E0D\u662F\u4E00\u6A23\u3002" }),
-            T("bw_miss", "\u5982\u679C\u5C11\u4E86\u5176\u4E2D\u4E00\u500B\u4EBA\uFF0CCharlie \u7684\u6545\u4E8B\u6703\u6709\u4EC0\u9EBC\u4E0D\u540C\uFF1F", { min: 20, req: 1 })
+            T("bw_complex", "誰對 Charlie 的影響最「複雜」？為什麼不能簡單說他是好或壞？", { min: 25, req: 1, key: 1, hint: "想想這個人做某件事時，「出發點」和「造成的結果」是不是一樣。" }),
+            T("bw_miss", "如果少了其中一個人，Charlie 的故事會有什麼不同？", { min: 20, req: 1 })
           ] }
         ] },
-        { t: "\u6210\u9577\u4E8B\u4EF6\u5206\u6790", goal: "\u4E8B\u4EF6\u524D\u5F8C\u7684\u60C5\u7DD2\u3001\u60F3\u6CD5\u8207\u884C\u52D5", steps: [
-          { t: "\u6210\u9577\u4E8B\u4EF6", b: [CARDS("bw_ev", "\u6210\u9577\u4E8B\u4EF6", "\u4E8B\u4EF6", [F("title", "\u4E8B\u4EF6", "short", { b: 1 }), F("page", "\u9801\u78BC", "page", { b: 1 }), F("emo1", "\u4E8B\u4EF6\u524D\u7684\u60C5\u7DD2", "chips", { opts: EMO, b: 1 }), F("th1", "\u4E8B\u4EF6\u524D\uFF1A\u4ED6\u600E\u9EBC\u60F3\uFF1F\u600E\u9EBC\u505A\uFF1F", "text"), F("emo2", "\u4E8B\u4EF6\u5F8C\u7684\u60C5\u7DD2", "chips", { opts: EMO, b: 1 }), F("th2", "\u4E8B\u4EF6\u5F8C\uFF1A\u4ED6\u600E\u9EBC\u60F3\uFF1F\u600E\u9EBC\u505A\uFF1F", "text", { b: 1 })], { need: ["title", "emo1", "emo2", "th2"], req: 4, key: 1, view: "tl" })] },
-          { t: "\u771F\u6B63\u7684\u6539\u8B8A", b: [{ t: "emoline", src: "bw_ev", key: 1 }, T("bw_real", "Charlie\u300C\u771F\u6B63\u300D\u6539\u8B8A\u7684\u662F\u4EC0\u9EBC\uFF1F\uFF08\u4E0D\u662F\u5B78\u6703\u4E86\u4EC0\u9EBC\u6280\u80FD\uFF0C\u800C\u662F\u5167\u5728\u7684\u4EC0\u9EBC\uFF1F\uFF09", { min: 25, req: 1, key: 1, hint: "\u6BD4\u8F03\u7B2C\u4E00\u500B\u548C\u6700\u5F8C\u4E00\u500B\u4E8B\u4EF6\uFF1A\u4ED6\u9762\u5C0D\u5BB3\u6015\u7684\u65B9\u5F0F\u3001\u4ED6\u770B\u81EA\u5DF1\u7684\u65B9\u5F0F\u6709\u4EC0\u9EBC\u4E0D\u540C\uFF1F" }), PG("bw_realpg"), T("bw_same", "\u6709\u6C92\u6709\u4EC0\u9EBC\u662F\u4ED6\u4E00\u76F4\u6C92\u8B8A\u7684\uFF1F\u9019\u91CD\u8981\u55CE\uFF1F", { min: 15, req: 1 })] }
+        { t: "成長事件分析", goal: "事件前後的情緒、想法與行動", steps: [
+          { t: "成長事件", b: [CARDS("bw_ev", "成長事件", "事件", [F("title", "事件", "short", { b: 1 }), F("page", "頁碼", "page", { b: 1 }), F("emo1", "事件前的情緒", "chips", { opts: EMO, b: 1 }), F("th1", "事件前：他怎麼想？怎麼做？", "text"), F("emo2", "事件後的情緒", "chips", { opts: EMO, b: 1 }), F("th2", "事件後：他怎麼想？怎麼做？", "text", { b: 1 })], { need: ["title", "emo1", "emo2", "th2"], req: 4, key: 1, view: "tl" })] },
+          { t: "真正的改變", b: [{ t: "emoline", src: "bw_ev", key: 1 }, T("bw_real", "Charlie「真正」改變的是什麼？（不是學會了什麼技能，而是內在的什麼？）", { min: 25, req: 1, key: 1, hint: "比較第一個和最後一個事件：他面對害怕的方式、他看自己的方式有什麼不同？" }), PG("bw_realpg"), T("bw_same", "有沒有什麼是他一直沒變的？這重要嗎？", { min: 15, req: 1 })] }
         ] },
-        { t: "\u4EBA\u7269\u5167\u5FC3\u89E3\u5BC6", goal: "\u5F9E\u8868\u9762\u884C\u70BA\u63A8\u8AD6\u771F\u6B63\u7684\u60F3\u6CD5", steps: [
-          { t: "\u51B0\u5C71\u5206\u6790", b: [
-            NOTE("\u6BCF\u5F35\u5361\u7247\u662F\u4E00\u5EA7\u51B0\u5C71\uFF1A\u6C34\u9762\u4E0A\u662F\u770B\u5F97\u5230\u7684\u884C\u70BA\uFF0C\u6C34\u9762\u4E0B\u662F\u4F60\u63A8\u8AD6\u7684\u60F3\u6CD5\u3002\u81F3\u5C11 3 \u5EA7\uFF0C\u5176\u4E2D\u81F3\u5C11 1 \u5EA7<b>\u4E0D\u662F</b> Charlie\u3002"),
-            CARDS("bw_ice", "\u4EBA\u7269\u51B0\u5C71", "\u51B0\u5C71", [F("title", "\u4EBA\u7269", "short", { b: 1 }), F("surface", "\u8868\u9762\u884C\u70BA\uFF1A\u66F8\u4E2D\u4ED6\u505A\u4E86\u4EC0\u9EBC\uFF1F", "text", { b: 1 }), F("inner", "\u771F\u6B63\u7684\u60F3\u6CD5\u53EF\u80FD\u662F\u2026\u2026", "text", { b: 1 }), F("proof", "\u54EA\u4E9B\u4E8B\u4EF6\u652F\u6301\u4F60\u7684\u5224\u65B7\uFF1F", "text"), F("page", "\u9801\u78BC", "page", { b: 1 }), F("mis", "\u5176\u4ED6\u4EBA\u7269\u70BA\u4EC0\u9EBC\u7121\u6CD5\u7406\u89E3\u4ED6\uFF1F", "text", { b: 1 })], { need: ["title", "surface", "inner", "proof"], req: 3, key: 1, view: "ice" })
+        { t: "人物內心解密", goal: "從表面行為推論真正的想法", steps: [
+          { t: "冰山分析", b: [
+            NOTE("每張卡片是一座冰山：水面上是看得到的行為，水面下是你推論的想法。至少 3 座，其中至少 1 座<b>不是</b> Charlie。"),
+            CARDS("bw_ice", "人物冰山", "冰山", [F("title", "人物", "short", { b: 1 }), F("surface", "表面行為：書中他做了什麼？", "text", { b: 1 }), F("inner", "真正的想法可能是……", "text", { b: 1 }), F("proof", "哪些事件支持你的判斷？", "text"), F("page", "頁碼", "page", { b: 1 }), F("mis", "其他人物為什麼無法理解他？", "text", { b: 1 })], { need: ["title", "surface", "inner", "proof"], req: 3, key: 1, view: "ice" })
           ] },
-          { t: "\u6AA2\u9A57\u63A8\u8AD6", b: [T("bw_unsure", "\u54EA\u4E00\u500B\u63A8\u8AD6\u4F60\u6700\u6C92\u628A\u63E1\uFF1F\u9084\u9700\u8981\u66F8\u4E2D\u4EC0\u9EBC\u8B49\u64DA\u624D\u80FD\u78BA\u5B9A\uFF1F", { min: 20, req: 1 }), T("bw_empathy", "\u5982\u679C\u4F60\u662F Charlie \u7684\u6BCD\u89AA\uFF0C\u8B80\u5B8C\u4F60\u7684\u51B0\u5C71\u5206\u6790\uFF0C\u4F60\u6700\u60F3\u5C0D Charlie \u8AAA\u4EC0\u9EBC\uFF1F", { min: 20, req: 1, key: 1 })] }
+          { t: "檢驗推論", b: [T("bw_unsure", "哪一個推論你最沒把握？還需要書中什麼證據才能確定？", { min: 20, req: 1 }), T("bw_empathy", "如果你是 Charlie 的母親，讀完你的冰山分析，你最想對 Charlie 說什麼？", { min: 20, req: 1, key: 1 })] }
         ] },
-        { t: "\u4EBA\u7269\u5C08\u8A2A\u4EFB\u52D9", goal: "\u626E\u6F14\u8A18\u8005\uFF0C\u70BA Charlie \u8A2D\u8A08\u6210\u9577\u5C08\u8A2A", steps: [
-          { t: "\u8A2A\u8AC7\u554F\u984C", b: [
-            NOTE("\u8A2D\u8A08 5 \u500B\u6709\u6DF1\u5EA6\u7684\u554F\u984C\u3002\u6BCF\u984C\u90FD\u8981\u9023\u5230\u66F8\u4E2D\u4E8B\u4EF6\u3001\u52FE\u9078\u63A2\u8A0E\u7684\u9762\u5411\uFF1B\u4E94\u984C\u5408\u8D77\u4F86\u8981\u6DB5\u84CB<b>\u60C5\u7DD2\u3001\u5BB6\u5EAD\u95DC\u4FC2\u3001\u6210\u9577\u3001\u9078\u64C7</b>\u56DB\u500B\u9762\u5411\u3002\u4E0D\u80FD\u53EA\u554F\u300C\u767C\u751F\u4E86\u4EC0\u9EBC\u4E8B\u300D\u3002"),
-            CARDS("bw_iv", "\u8A2A\u8AC7\u554F\u984C", "\u554F\u984C", [F("title", "\u554F\u984C", "text", { b: 1 }), F("ev", "\u9023\u7D50\u7684\u66F8\u4E2D\u4E8B\u4EF6", "short", { b: 1 }), F("page", "\u9801\u78BC", "page"), F("dim", "\u63A2\u8A0E\u9762\u5411", "chips", { opts: ["\u60C5\u7DD2", "\u5BB6\u5EAD\u95DC\u4FC2", "\u6210\u9577", "\u9078\u64C7"], b: 1 }), F("ans", "\u4F60\u731C Charlie \u6703\u600E\u9EBC\u56DE\u7B54\uFF1F", "text")], { need: ["title", "ev", "dim"], req: 5, key: 1, check: "dims" })
+        { t: "人物專訪任務", goal: "扮演記者，為 Charlie 設計成長專訪", steps: [
+          { t: "訪談問題", b: [
+            NOTE("設計 5 個有深度的問題。每題都要連到書中事件、勾選探討的面向；五題合起來要涵蓋<b>情緒、家庭關係、成長、選擇</b>四個面向。不能只問「發生了什麼事」。"),
+            CARDS("bw_iv", "訪談問題", "問題", [F("title", "問題", "text", { b: 1 }), F("ev", "連結的書中事件", "short", { b: 1 }), F("page", "頁碼", "page"), F("dim", "探討面向", "chips", { opts: ["情緒", "家庭關係", "成長", "選擇"], b: 1 }), F("ans", "你猜 Charlie 會怎麼回答？", "text")], { need: ["title", "ev", "dim"], req: 5, key: 1, check: "dims" })
           ] },
-          { t: "\u6A19\u984C\u8207\u5C0E\u8A00", b: [S("bw_head", "\u5C08\u8A2A\u6A19\u984C", { req: 1, key: 1 }), T("bw_lead", "\u5C0E\u8A00\uFF1A\u7528\u5169\u4E09\u53E5\u8A71\u544A\u8A34\u8B80\u8005\uFF0C\u70BA\u4EC0\u9EBC\u503C\u5F97\u8A8D\u8B58 Charlie\uFF1F", { min: 30, req: 1, key: 1 }), T("bw_self", "\u54EA\u4E00\u984C\u6700\u53EF\u80FD\u8B93 Charlie \u8AAA\u51FA\u771F\u5FC3\u8A71\uFF1F\u70BA\u4EC0\u9EBC\uFF1F", { min: 15, req: 1 })] }
+          { t: "標題與導言", b: [S("bw_head", "專訪標題", { req: 1, key: 1 }), T("bw_lead", "導言：用兩三句話告訴讀者，為什麼值得認識 Charlie？", { min: 30, req: 1, key: 1 }), T("bw_self", "哪一題最可能讓 Charlie 說出真心話？為什麼？", { min: 15, req: 1 })] }
         ] },
-        { t: "\u6210\u9577\u89E3\u5BC6\u6311\u6230", goal: "\u5E6B\u52A9\u4E00\u4F4D\u8655\u5883\u76F8\u4F3C\u7684\u570B\u4E2D\u751F", steps: [{ t: "\u5C0F\u5B87\u7684\u56F0\u5883", b: [{
+        { t: "成長解密挑戰", goal: "幫助一位處境相似的國中生", steps: [{ t: "小宇的困境", b: [{
           t: "reveal",
           k: "bw_ch5",
           timer: 8,
           req: 1,
           key: 1,
-          stories: ["\u3010\u65B0\u60C5\u5883\uFF0C\u975E\u66F8\u4E2D\u60C5\u7BC0\u3011\u5C0F\u5B87\u570B\u4E8C\uFF0C\u5F9E\u5C0F\u88AB\u5BB6\u4EBA\u4FDD\u8B77\u5F97\u5F88\u597D\uFF1A\u4E0D\u80FD\u9A0E\u8173\u8E0F\u8ECA\u3001\u4E0D\u80FD\u53C3\u52A0\u6821\u5916\u6559\u5B78\uFF0C\u9023\u9AD4\u80B2\u8AB2\u90FD\u5E38\u88AB\u8981\u6C42\u8ACB\u5047\u3002\u4ED6\u5176\u5BE6\u5F88\u60F3\u52A0\u5165\u5B78\u6821\u793E\u5718\uFF0C\u537B\u4E0D\u77E5\u9053\u600E\u9EBC\u958B\u53E3\uFF0C\u8D8A\u4F86\u8D8A\u4E0D\u60F3\u548C\u540C\u5B78\u8AAA\u8A71\u3002"],
-          qs: [["need", "\u5C0F\u5B87\u771F\u6B63\u7684\u56F0\u5883\u662F\u4EC0\u9EBC\uFF1F\uFF08\u4E0D\u53EA\u662F\u8868\u9762\u4E0A\u300C\u4E0D\u80FD\u505A\u4EC0\u9EBC\u300D\uFF09", ""], ["cause", "\u53EF\u80FD\u7684\u539F\u56E0", "\u5F9E\u5C0F\u5B87\u81EA\u5DF1\u3001\u5BB6\u4EBA\u3001\u540C\u5B78\u4E09\u65B9\u9762\u5206\u6790"], ["plan", "\u63D0\u51FA\u4E09\u500B\u5177\u9AD4\u505A\u6CD5", "\u5148\u505A\u4EC0\u9EBC\u3001\u518D\u505A\u4EC0\u9EBC"], ["book", "\u66F8\u4E2D\u54EA\u500B\u4EBA\u7269\u7684\u7D93\u6B77\u652F\u6301\u4F60\u7684\u5EFA\u8B70\uFF1F", "\u5BEB\u51FA\u4EBA\u7269\u3001\u60C5\u7BC0\u8207\u9801\u78BC"], ["back", "\u5982\u679C\u5BB6\u4EBA\u9084\u662F\u53CD\u5C0D\uFF0C\u4F60\u7684\u5099\u6848\u662F\u4EC0\u9EBC\uFF1F", ""]]
+          stories: ["【新情境，非書中情節】小宇國二，從小被家人保護得很好：不能騎腳踏車、不能參加校外教學，連體育課都常被要求請假。他其實很想加入學校社團，卻不知道怎麼開口，越來越不想和同學說話。"],
+          qs: [["need", "小宇真正的困境是什麼？（不只是表面上「不能做什麼」）", ""], ["cause", "可能的原因", "從小宇自己、家人、同學三方面分析"], ["plan", "提出三個具體做法", "先做什麼、再做什麼"], ["book", "書中哪個人物的經歷支持你的建議？", "寫出人物、情節與頁碼"], ["back", "如果家人還是反對，你的備案是什麼？", ""]]
         }] }] }
       ]
     },
     bt: {
-      no: "\u7B2C\u56DB\u518A",
-      short: "\u8C9D\u591A\u82AC",
-      title: "\u8C9D\u591A\u82AC\u8207\u4ED6\u7684\u97F3\u6A02\uFF0B21\u500B\u5275\u610F\u5BE6\u9A57",
-      mission: "\u8C9D\u591A\u82AC\u5275\u610F\u63A2\u7D22\u5C55",
-      core: "\u4EBA\u7269\u50B3\u8A18\u7406\u89E3\u3001\u8CC7\u6599\u7D71\u6574\u3001\u8DE8\u9818\u57DF\u8F49\u5316\u53CA\u5275\u610F\u4F01\u756B",
-      note: "\u8C9D\u591A\u82AC\u5275\u610F\u63A2\u7D22\u5C55\u4F01\u756B\u8207\u95B1\u8B80\u7B46\u8A18",
+      no: "第四冊",
+      short: "貝多芬",
+      title: "貝多芬與他的音樂＋21個創意實驗",
+      mission: "貝多芬創意探索展",
+      core: "人物傳記理解、資料統整、跨領域轉化及創意企畫",
+      note: "貝多芬創意探索展企畫與閱讀筆記",
       art: "grand",
       arts: ["metroP", "notes", "flask", "easel", "grand"],
       theme: "bt",
       eng: ["MUSIC", "& LIFE."],
-      aside: "\u8B80\u4E00\u500B\u4EBA\u7684\u4E00\u751F\uFF0C<br>\u7B56\u4E00\u5834\u81EA\u5DF1\u7684\u5C55",
-      hero: { keys: 1, l: [["grand", "p1"], ["notes", "p2"], ["metroP", "p3"]], w: [["\u266A", "w1"], ["\u266B", "w2"]] },
-      role: "\u7B56\u5C55\u4EBA",
+      aside: "讀一個人的一生，<br>策一場自己的展",
+      hero: { keys: 1, l: [["grand", "p1"], ["notes", "p2"], ["metroP", "p3"]], w: [["♪", "w1"], ["♫", "w2"]] },
+      role: "策展人",
       st: [
-        { t: "\u8C9D\u591A\u82AC\u4EBA\u751F\u63A2\u7D22", goal: "\u4EBA\u751F\u4E8B\u4EF6\u3001\u6642\u9593\u7DDA\u8207\u5275\u4F5C\u7684\u95DC\u4FC2", steps: [
-          { t: "\u4EBA\u751F\u6642\u9593\u7DDA", b: [CARDS("bt_life", "\u4EBA\u751F\u6642\u9593\u7DDA", "\u4EBA\u751F\u4E8B\u4EF6", [F("when", "\u5E74\u4EE3\u6216\u5E74\u7D00", "short", { b: 1 }), F("title", "\u4E8B\u4EF6", "short", { b: 1 }), F("cat", "\u985E\u5225", "chips", { opts: ["\u5BB6\u5EAD", "\u5B78\u7FD2", "\u5065\u5EB7", "\u4EBA\u969B", "\u6642\u4EE3\u80CC\u666F", "\u5275\u4F5C"], b: 1 }), F("eff", "\u9019\u4EF6\u4E8B\u5C0D\u4ED6\u7684\u97F3\u6A02\u6216\u60F3\u6CD5\u6709\u4EC0\u9EBC\u5F71\u97FF\uFF1F", "text", { b: 1 }), F("page", "\u9801\u78BC", "page", { b: 1 })], { need: ["title", "eff", "page"], req: 6, key: 1, view: "tl" })] },
-          { t: "\u751F\u547D\u2192\u601D\u60F3\u2192\u97F3\u6A02", b: [PICK("bt_fev", "\u9078\u4E00\u500B\u4EBA\u751F\u4E8B\u4EF6", "bt_life", { req: 1, key: 1 }), { t: "flow", k: "bt_flow", boxes: ["\u751F\u6D3B\u7D93\u6B77\uFF1A\u767C\u751F\u4E86\u4EC0\u9EBC", "\u601D\u60F3\uFF1A\u4ED6\u56E0\u6B64\u76F8\u4FE1\u6216\u5805\u6301\u4EC0\u9EBC", "\u97F3\u6A02\uFF1A\u53CD\u6620\u5728\u54EA\u90E8\u4F5C\u54C1\u6216\u5275\u4F5C\u65B9\u5F0F"], req: 1, key: 1 }, T("bt_flowq", "\u9019\u500B\u9023\u7D50\u662F\u66F8\u4E2D\u76F4\u63A5\u5BEB\u7684\uFF0C\u9084\u662F\u4F60\u7684\u63A8\u8AD6\uFF1F\u6839\u64DA\u662F\u4EC0\u9EBC\uFF1F", { min: 20, req: 1, hint: "\u628A\u300C\u66F8\u4E0A\u5BEB\u7684\u300D\u548C\u300C\u6211\u63A8\u8AD6\u7684\u300D\u5206\u958B\u5BEB\uFF0C\u4E26\u6A19\u51FA\u9801\u78BC\u3002" })] }
+        { t: "貝多芬人生探索", goal: "人生事件、時間線與創作的關係", steps: [
+          { t: "人生時間線", b: [CARDS("bt_life", "人生時間線", "人生事件", [F("when", "年代或年紀", "short", { b: 1 }), F("title", "事件", "short", { b: 1 }), F("cat", "類別", "chips", { opts: ["家庭", "學習", "健康", "人際", "時代背景", "創作"], b: 1 }), F("eff", "這件事對他的音樂或想法有什麼影響？", "text", { b: 1 }), F("page", "頁碼", "page", { b: 1 })], { need: ["title", "eff", "page"], req: 6, key: 1, view: "tl" })] },
+          { t: "生命→思想→音樂", b: [PICK("bt_fev", "選一個人生事件", "bt_life", { req: 1, key: 1 }), { t: "flow", k: "bt_flow", boxes: ["生活經歷：發生了什麼", "思想：他因此相信或堅持什麼", "音樂：反映在哪部作品或創作方式"], req: 1, key: 1 }, T("bt_flowq", "這個連結是書中直接寫的，還是你的推論？根據是什麼？", { min: 20, req: 1, hint: "把「書上寫的」和「我推論的」分開寫，並標出頁碼。" })] }
         ] },
-        { t: "\u97F3\u6A02\u8207\u751F\u547D", goal: "\u4F5C\u54C1\u5982\u4F55\u8868\u9054\u60C5\u7DD2\u3001\u601D\u60F3\u8207\u751F\u547D\u7D93\u9A57", steps: [
-          { t: "\u91CD\u8981\u4F5C\u54C1", b: [CARDS("bt_work", "\u91CD\u8981\u4F5C\u54C1", "\u4F5C\u54C1", [F("title", "\u4F5C\u54C1\u540D\u7A31\uFF08\u4F9D\u66F8\u4E2D\u5BEB\u6CD5\uFF09", "short", { b: 1 }), F("ev", "\u5C0D\u61C9\u7684\u4EBA\u751F\u6642\u671F\u6216\u4E8B\u4EF6", "short", { b: 1 }), F("emo", "\u4F5C\u54C1\u8868\u9054\u7684\u60C5\u7DD2\u6216\u601D\u60F3", "chips", { opts: ["\u75DB\u82E6", "\u6399\u624E", "\u61A4\u6012", "\u53CD\u6297", "\u5E0C\u671B", "\u559C\u6085", "\u5BE7\u975C", "\u52DD\u5229", "\u611B", "\u81EA\u7531"], b: 1 }), F("how", "\u66F8\u4E2D\u600E\u9EBC\u8AAA\u660E\u9019\u90E8\u4F5C\u54C1\u548C\u4ED6\u7D93\u6B77\u7684\u95DC\u4FC2\uFF1F", "text", { b: 1 }), F("page", "\u9801\u78BC", "page", { b: 1 }), F("me", "\uFF08\u53EF\u9078\uFF09\u6211\u807D\u4E86\u4E4B\u5F8C\u7684\u611F\u53D7", "text")], { need: ["title", "ev", "how", "page"], req: 3, key: 1 })] },
-          { t: "\u97F3\u6A02\u600E\u9EBC\u8AAA\u8A71", b: [T("bt_say", "\u7528\u4E00\u90E8\u4F5C\u54C1\u7576\u4F8B\u5B50\uFF1A\u97F3\u6A02\u6C92\u6709\u6587\u5B57\uFF0C\u5B83\u600E\u9EBC\u8868\u9054\u751F\u547D\u7D93\u9A57\uFF1F", { min: 30, req: 1, key: 1, hint: "\u53EF\u4EE5\u5F9E\u901F\u5EA6\u3001\u5F37\u5F31\u3001\u91CD\u8907\u3001\u8F49\u6298\uFF0C\u6216\u66F8\u4E2D\u63D0\u5230\u7684\u5275\u4F5C\u624B\u6CD5\u60F3\u3002" }), T("bt_diff", "\u6587\u5B57\u548C\u97F3\u6A02\uFF0C\u54EA\u4E00\u7A2E\u66F4\u9069\u5408\u8868\u9054\u300C\u75DB\u82E6\u4E4B\u5F8C\u7684\u5E0C\u671B\u300D\uFF1F\u70BA\u4EC0\u9EBC\uFF1F", { min: 20, req: 1 })] }
+        { t: "音樂與生命", goal: "作品如何表達情緒、思想與生命經驗", steps: [
+          { t: "重要作品", b: [CARDS("bt_work", "重要作品", "作品", [F("title", "作品名稱（依書中寫法）", "short", { b: 1 }), F("ev", "對應的人生時期或事件", "short", { b: 1 }), F("emo", "作品表達的情緒或思想", "chips", { opts: ["痛苦", "掙扎", "憤怒", "反抗", "希望", "喜悅", "寧靜", "勝利", "愛", "自由"], b: 1 }), F("how", "書中怎麼說明這部作品和他經歷的關係？", "text", { b: 1 }), F("page", "頁碼", "page", { b: 1 }), F("me", "（可選）我聽了之後的感受", "text")], { need: ["title", "ev", "how", "page"], req: 3, key: 1 })] },
+          { t: "音樂怎麼說話", b: [T("bt_say", "用一部作品當例子：音樂沒有文字，它怎麼表達生命經驗？", { min: 30, req: 1, key: 1, hint: "可以從速度、強弱、重複、轉折，或書中提到的創作手法想。" }), T("bt_diff", "文字和音樂，哪一種更適合表達「痛苦之後的希望」？為什麼？", { min: 20, req: 1 })] }
         ] },
-        { t: "\u5275\u610F\u5BE6\u9A57\u63A2\u7D22", goal: "\u5206\u6790\u66F8\u4E2D\u7684\u5275\u610F\u5BE6\u9A57", steps: [
-          { t: "\u5BE6\u9A57\u5361", b: [
-            NOTE("\u5F9E\u66F8\u4E2D\u7684\u5275\u610F\u5BE6\u9A57\u6311\u9078\u81F3\u5C11 2 \u500B\uFF0C\u4F9D\u66F8\u4E2D\u5167\u5BB9\u6574\u7406\u3002\u5982\u679C\u5BE6\u969B\u505A\u505A\u770B\uFF0C\u4E5F\u628A\u7D50\u679C\u5BEB\u4E0B\u4F86\u3002"),
-            CARDS("bt_exp", "\u5275\u610F\u5BE6\u9A57", "\u5BE6\u9A57", [F("title", "\u5BE6\u9A57\u540D\u7A31\uFF08\u4F9D\u66F8\u4E2D\u5BEB\u6CD5\uFF09", "short", { b: 1 }), F("page", "\u9801\u78BC", "page", { b: 1 }), F("aim", "\u5BE6\u9A57\u76EE\u7684", "text", { b: 1 }), F("mat", "\u6750\u6599", "short"), F("way", "\u65B9\u6CD5\uFF08\u7C21\u8FF0\u6B65\u9A5F\uFF09", "text"), F("res", "\u6210\u679C\uFF0C\u6216\u6211\u8A66\u505A\u7684\u7D50\u679C", "text"), F("mix", "\u7D50\u5408\u4E86\u54EA\u4E9B\u9818\u57DF", "chips", { opts: ["\u97F3\u6A02", "\u6587\u5B57", "\u5716\u50CF", "\u6B77\u53F2", "\u79D1\u5B78", "\u8EAB\u9AD4\u52D5\u4F5C"], b: 1 })], { need: ["title", "aim", "way", "page"], req: 2, key: 1 })
+        { t: "創意實驗探索", goal: "分析書中的創意實驗", steps: [
+          { t: "實驗卡", b: [
+            NOTE("從書中的創意實驗挑選至少 2 個，依書中內容整理。如果實際做做看，也把結果寫下來。"),
+            CARDS("bt_exp", "創意實驗", "實驗", [F("title", "實驗名稱（依書中寫法）", "short", { b: 1 }), F("page", "頁碼", "page", { b: 1 }), F("aim", "實驗目的", "text", { b: 1 }), F("mat", "材料", "short"), F("way", "方法（簡述步驟）", "text"), F("res", "成果，或我試做的結果", "text"), F("mix", "結合了哪些領域", "chips", { opts: ["音樂", "文字", "圖像", "歷史", "科學", "身體動作"], b: 1 })], { need: ["title", "aim", "way", "page"], req: 2, key: 1 })
           ] },
-          { t: "\u8DE8\u9818\u57DF\u8F49\u5316", b: [PICK("bt_best", "\u54EA\u4E00\u500B\u5BE6\u9A57\u6700\u80FD\u5E6B\u52A9\u4EBA\u7406\u89E3\u8C9D\u591A\u82AC\uFF1F", "bt_exp", { req: 1, key: 1 }), T("bt_bestwhy", "\u70BA\u4EC0\u9EBC\uFF1F\u5B83\u8B93\u4EBA\u7406\u89E3\u4E86\u8C9D\u591A\u82AC\u7684\u54EA\u4E00\u9762\uFF1F", { min: 20, req: 1 }), T("bt_mix", "\u5982\u679C\u8981\u628A\u97F3\u6A02\u3001\u6587\u5B57\u3001\u5716\u50CF\u8207\u6B77\u53F2\u7D50\u5408\u6210\u4E00\u4EF6\u4F5C\u54C1\uFF0C\u4F60\u6703\u600E\u9EBC\u505A\uFF1F", { min: 30, req: 1, key: 1 })] }
+          { t: "跨領域轉化", b: [PICK("bt_best", "哪一個實驗最能幫助人理解貝多芬？", "bt_exp", { req: 1, key: 1 }), T("bt_bestwhy", "為什麼？它讓人理解了貝多芬的哪一面？", { min: 20, req: 1 }), T("bt_mix", "如果要把音樂、文字、圖像與歷史結合成一件作品，你會怎麼做？", { min: 30, req: 1, key: 1 })] }
         ] },
-        { t: "\u5275\u610F\u63A2\u7D22\u5C55\u4F01\u756B", goal: "\u7B56\u756B\u4E00\u5834\u8C9D\u591A\u82AC\u4E3B\u984C\u5C55", steps: [
-          { t: "\u4E3B\u984C\u8207\u5C55\u5340", b: [
-            S("bt_theme", "\u5C55\u89BD\u4E3B\u984C\uFF08\u5C55\u540D\uFF09", { req: 1, key: 1 }),
-            T("bt_view", "\u5C55\u89BD\u5E0C\u671B\u50B3\u9054\u7684\u89C0\u9EDE", { min: 15, req: 1, key: 1 }),
-            CARDS("bt_zone", "\u5C55\u5340\u898F\u5283", "\u5C55\u5340", [F("title", "\u5C55\u5340\u540D\u7A31", "short", { b: 1 }), F("story", "\u9019\u500B\u5C55\u5340\u8981\u8AAA\u4EC0\u9EBC\u6545\u4E8B\uFF1F", "text", { b: 1 }), F("stage", "\u5C0D\u61C9\u7684\u4EBA\u751F\u968E\u6BB5\u6216\u4F5C\u54C1", "short", { b: 1 })], { need: ["title", "story"], req: 3, key: 1 }),
+        { t: "創意探索展企畫", goal: "策畫一場貝多芬主題展", steps: [
+          { t: "主題與展區", b: [
+            S("bt_theme", "展覽主題（展名）", { req: 1, key: 1 }),
+            T("bt_view", "展覽希望傳達的觀點", { min: 15, req: 1, key: 1 }),
+            CARDS("bt_zone", "展區規劃", "展區", [F("title", "展區名稱", "short", { b: 1 }), F("story", "這個展區要說什麼故事？", "text", { b: 1 }), F("stage", "對應的人生階段或作品", "short", { b: 1 })], { need: ["title", "story"], req: 3, key: 1 }),
             { t: "zones", src: "bt_zone", key: 1 }
           ] },
-          { t: "\u5C55\u54C1\u8207\u4E92\u52D5", b: [
-            CARDS("bt_item", "\u4E09\u9805\u91CD\u8981\u5C55\u89BD\u5167\u5BB9", "\u5C55\u54C1", [F("title", "\u5C55\u54C1\u540D\u7A31", "short", { b: 1 }), F("why", "\u70BA\u4EC0\u9EBC\u91CD\u8981\uFF1F\u89C0\u773E\u6703\u770B\u5230\u4EC0\u9EBC\uFF1F", "text", { b: 1 }), F("page", "\u66F8\u4E2D\u4F9D\u64DA\u9801\u78BC", "page", { b: 1 })], { preset: ["\u5C55\u54C1\u4E00", "\u5C55\u54C1\u4E8C", "\u5C55\u54C1\u4E09"], editTitle: 1, need: ["why", "page"], req: 3, key: 1 }),
-            S("bt_ia", "\u89C0\u773E\u4E92\u52D5\u9AD4\u9A57\u540D\u7A31", { req: 1, key: 1 }),
-            T("bt_iahow", "\u89C0\u773E\u8981\u600E\u9EBC\u505A\uFF1F\u60F3\u8B93\u89C0\u773E\u9AD4\u6703\u4EC0\u9EBC\uFF1F\u53C3\u8003\u4E86\u66F8\u4E2D\u54EA\u500B\u5275\u610F\u5BE6\u9A57\uFF1F", { min: 30, req: 1, key: 1 }),
-            CH("bt_cwform", "\u4E00\u9805\u5275\u610F\u4F5C\u54C1\uFF1A\u5F62\u5F0F", ["\u77ED\u7247", "\u8072\u97F3\u88DD\u7F6E", "\u6F2B\u756B", "\u4E92\u52D5\u904A\u6232", "\u7ACB\u9AD4\u6A21\u578B", "\u8A69\u6216\u6B4C\u8A5E", "\u5176\u4ED6"], 0, { req: 1, key: 1 }),
-            T("bt_cw", "\u5275\u610F\u4F5C\u54C1\u5167\u5BB9", { min: 25, req: 1, key: 1 })
+          { t: "展品與互動", b: [
+            CARDS("bt_item", "三項重要展覽內容", "展品", [F("title", "展品名稱", "short", { b: 1 }), F("why", "為什麼重要？觀眾會看到什麼？", "text", { b: 1 }), F("page", "書中依據頁碼", "page", { b: 1 })], { preset: ["展品一", "展品二", "展品三"], editTitle: 1, need: ["why", "page"], req: 3, key: 1 }),
+            S("bt_ia", "觀眾互動體驗名稱", { req: 1, key: 1 }),
+            T("bt_iahow", "觀眾要怎麼做？想讓觀眾體會什麼？參考了書中哪個創意實驗？", { min: 30, req: 1, key: 1 }),
+            CH("bt_cwform", "一項創意作品：形式", ["短片", "聲音裝置", "漫畫", "互動遊戲", "立體模型", "詩或歌詞", "其他"], 0, { req: 1, key: 1 }),
+            T("bt_cw", "創意作品內容", { min: 25, req: 1, key: 1 })
           ] }
         ] },
-        { t: "\u77E5\u8B58\u738B\u5275\u610F\u6311\u6230", goal: "\u628A\u672C\u66F8\u7684\u65B9\u6CD5\u7528\u5728\u964C\u751F\u4E3B\u984C", steps: [{ t: "\u62BD\u4E00\u500B\u4E3B\u984C", b: [{
+        { t: "知識王創意挑戰", goal: "把本書的方法用在陌生主題", steps: [{ t: "抽一個主題", b: [{
           t: "reveal",
           k: "bt_ch5",
           timer: 10,
           draw: 1,
           req: 1,
           key: 1,
-          stories: ["\u964C\u751F\u4E3B\u984C\uFF1A\u5E03\u888B\u6232", "\u964C\u751F\u4E3B\u984C\uFF1A\u5317\u7BA1\u97F3\u6A02", "\u964C\u751F\u4E3B\u984C\uFF1A\u6D6E\u4E16\u7E6A", "\u964C\u751F\u4E3B\u984C\uFF1A\u53F0\u7063\u5EDF\u5B87\u5F69\u7E6A", "\u964C\u751F\u4E3B\u984C\uFF1A\u5C45\u79AE\u592B\u4EBA", "\u964C\u751F\u4E3B\u984C\uFF1A\u4E00\u4F4D\u4F60\u4E0D\u719F\u6089\u7684\u4F5C\u66F2\u5BB6"],
-          qs: [["know", "\u4F60\u5C0D\u9019\u500B\u4E3B\u984C\u5DF2\u7D93\u77E5\u9053\u4EC0\u9EBC\uFF1F\u9084\u9700\u8981\u67E5\u4EC0\u9EBC\uFF1F", ""], ["method", "\u4F60\u8981\u501F\u7528\u672C\u66F8\u54EA\u4E00\u500B\u5275\u610F\u65B9\u6CD5\u6216\u5BE6\u9A57\uFF1F\u70BA\u4EC0\u9EBC\u9069\u5408\uFF1F", ""], ["work", "\u5C55\u793A\u4F5C\u54C1\u540D\u7A31\u8207\u5F62\u5F0F", ""], ["steps", "\u88FD\u4F5C\u6216\u5C55\u793A\u7684\u6B65\u9A5F\uFF08\u4E09\u6B65\uFF09", ""], ["gain", "\u89C0\u773E\u770B\u5B8C\u6703\u5F97\u5230\u4EC0\u9EBC\u65B0\u7684\u7406\u89E3\uFF1F", ""]]
+          stories: ["陌生主題：布袋戲", "陌生主題：北管音樂", "陌生主題：浮世繪", "陌生主題：台灣廟宇彩繪", "陌生主題：居禮夫人", "陌生主題：一位你不熟悉的作曲家"],
+          qs: [["know", "你對這個主題已經知道什麼？還需要查什麼？", ""], ["method", "你要借用本書哪一個創意方法或實驗？為什麼適合？", ""], ["work", "展示作品名稱與形式", ""], ["steps", "製作或展示的步驟（三步）", ""], ["gain", "觀眾看完會得到什麼新的理解？", ""]]
         }] }] }
       ]
     },
     av: {
-      no: "\u7B2C\u4E94\u518A",
-      short: "\u52D5\u7269\u773C\u4E2D\u7684\u4E16\u754C",
-      title: "\u7FFB\u9801\u5927\u9A5A\u5947\uFF1A\u52D5\u7269\u773C\u4E2D\u7684\u4E16\u754C",
-      mission: "\u52D5\u7269\u8996\u89D2\u89C0\u5BDF\u7814\u7A76\u5BA4",
-      core: "\u79D1\u5B78\u95B1\u8B80\u3001\u8CC7\u8A0A\u6BD4\u8F03\u3001\u89C0\u5BDF\u63A8\u8AD6\u53CA\u8996\u89D2\u8F49\u63DB",
-      note: "\u52D5\u7269\u8996\u89D2\u89C0\u5BDF\u8207\u79D1\u5B78\u63A8\u8AD6\u7B46\u8A18",
+      no: "第五冊",
+      short: "動物眼中的世界",
+      title: "翻頁大驚奇：動物眼中的世界",
+      mission: "動物視角觀察研究室",
+      core: "科學閱讀、資訊比較、觀察推論及視角轉換",
+      note: "動物視角觀察與科學推論筆記",
       art: "eye",
-      role: "\u7814\u7A76\u54E1",
+      role: "研究員",
       st: [
-        { t: "\u52D5\u7269\u8996\u89BA\u8CC7\u6599\u5EAB", goal: "\u6574\u7406\u66F8\u4E2D\u52D5\u7269\u7684\u8996\u89BA\u7279\u5FB5", steps: [
-          { t: "\u8CC7\u6599\u5361", b: [
-            NOTE("\u4F9D\u66F8\u4E2D\u8CC7\u6599\u5EFA\u7ACB\u81F3\u5C11 5 \u7A2E\u52D5\u7269\u7684\u8CC7\u6599\u5361\u3002\u5206\u6578\u662F\u4F60<b>\u4F9D\u66F8\u4E2D\u63CF\u8FF0</b>\u505A\u7684\u6BD4\u8F03\uFF0C\u4EE5\u4EBA\u985E\u70BA 3 \u5206\u7576\u57FA\u6E96\u3002"),
-            CARDS("av_db", "\u52D5\u7269\u8996\u89BA\u8CC7\u6599\u5EAB", "\u52D5\u7269", [F("title", "\u52D5\u7269", "short", { b: 1 }), F("page", "\u8CC7\u6599\u9801\u78BC", "page", { b: 1 }), F("fov", "\u8996\u91CE", "scale", { min: 1, max: 5, lo: "\u7A84", hi: "\u5BEC", d: 3 }), F("col", "\u984F\u8272", "scale", { min: 1, max: 5, lo: "\u5C11", hi: "\u591A", d: 3 }), F("sharp", "\u6E05\u6670\u5EA6", "scale", { min: 1, max: 5, lo: "\u6A21\u7CCA", hi: "\u6E05\u695A", d: 3 }), F("dark", "\u6697\u8655\u8996\u529B", "scale", { min: 1, max: 5, lo: "\u5F31", hi: "\u5F37", d: 3 }), F("feat", "\u66F8\u4E2D\u63D0\u5230\u7684\u8996\u89BA\u7279\u5FB5\uFF08\u91CD\u9EDE\u6458\u9304\uFF09", "text", { b: 1 }), F("special", "\u7279\u6B8A\u7684\u611F\u77E5\u65B9\u5F0F\uFF08\u5982\u679C\u6709\uFF09", "short", { b: 1 })], { need: ["title", "page", "feat"], req: 5, key: 1 })
+        { t: "動物視覺資料庫", goal: "整理書中動物的視覺特徵", steps: [
+          { t: "資料卡", b: [
+            NOTE("依書中資料建立至少 5 種動物的資料卡。分數是你<b>依書中描述</b>做的比較，以人類為 3 分當基準。"),
+            CARDS("av_db", "動物視覺資料庫", "動物", [F("title", "動物", "short", { b: 1 }), F("page", "資料頁碼", "page", { b: 1 }), F("fov", "視野", "scale", { min: 1, max: 5, lo: "窄", hi: "寬", d: 3 }), F("col", "顏色", "scale", { min: 1, max: 5, lo: "少", hi: "多", d: 3 }), F("sharp", "清晰度", "scale", { min: 1, max: 5, lo: "模糊", hi: "清楚", d: 3 }), F("dark", "暗處視力", "scale", { min: 1, max: 5, lo: "弱", hi: "強", d: 3 }), F("feat", "書中提到的視覺特徵（重點摘錄）", "text", { b: 1 }), F("special", "特殊的感知方式（如果有）", "short", { b: 1 })], { need: ["title", "page", "feat"], req: 5, key: 1 })
           ] },
-          { t: "\u6BD4\u8F03\u5716", b: [{ t: "bars", src: "av_db", dims: [["fov", "\u8996\u91CE"], ["col", "\u984F\u8272"], ["sharp", "\u6E05\u6670\u5EA6"], ["dark", "\u6697\u8655\u8996\u529B"]], key: 1 }, T("av_pattern", "\u770B\u6BD4\u8F03\u5716\uFF0C\u4F60\u767C\u73FE\u4EC0\u9EBC\u898F\u5F8B\uFF1F\u54EA\u4E9B\u52D5\u7269\u6709\u76F8\u4F3C\u7684\u7D44\u5408\uFF1F", { min: 25, req: 1, key: 1, hint: "\u628A\u52D5\u7269\u4F9D\u300C\u600E\u9EBC\u53D6\u5F97\u98DF\u7269\u300D\u300C\u6703\u4E0D\u6703\u88AB\u7375\u98DF\u300D\u300C\u767D\u5929\u6216\u591C\u665A\u6D3B\u52D5\u300D\u5206\u7D44\uFF0C\u518D\u770B\u770B\u5206\u6578\u3002" })] }
+          { t: "比較圖", b: [{ t: "bars", src: "av_db", dims: [["fov", "視野"], ["col", "顏色"], ["sharp", "清晰度"], ["dark", "暗處視力"]], key: 1 }, T("av_pattern", "看比較圖，你發現什麼規律？哪些動物有相似的組合？", { min: 25, req: 1, key: 1, hint: "把動物依「怎麼取得食物」「會不會被獵食」「白天或夜晚活動」分組，再看看分數。" })] }
         ] },
-        { t: "\u540C\u4E00\u4E16\u754C\uFF0C\u4E0D\u540C\u8996\u89D2", goal: "\u8996\u89BA\u7279\u5FB5\u8207\u751F\u6D3B\u65B9\u5F0F\u7684\u95DC\u4FC2", steps: [
-          { t: "\u540C\u4E00\u500B\u5834\u666F", b: [
-            CH("av_scene", "\u9078\u4E00\u500B\u5834\u666F", ["\u82B1\u7530", "\u591C\u665A\u7684\u68EE\u6797", "\u6C34\u9762\u4E0B", "\u8349\u539F", "\u57CE\u5E02\u8857\u9053"], 0, { req: 1, key: 1 }),
-            CARDS("av_cmp", "\u4E0D\u540C\u52D5\u7269\u770B\u898B\u7684\u4E16\u754C", "\u8996\u89D2", [F("who", "\u52D5\u7269", "pickfrom", { src: "av_db", b: 1 }), F("see", "\u5728\u9019\u500B\u5834\u666F\u4E2D\uFF0C\u7260\u53EF\u80FD\u770B\u898B\u4EC0\u9EBC\uFF1F", "text", { b: 1 }), F("life", "\u9019\u6A23\u7684\u8996\u89BA\u548C\u7260\u7684\u751F\u6D3B\u65B9\u5F0F\u6709\u4EC0\u9EBC\u95DC\u4FC2\uFF1F", "text", { b: 1 }), F("page", "\u4F9D\u64DA\u9801\u78BC", "page")], { need: ["who", "see", "life"], req: 3, key: 1 })
+        { t: "同一世界，不同視角", goal: "視覺特徵與生活方式的關係", steps: [
+          { t: "同一個場景", b: [
+            CH("av_scene", "選一個場景", ["花田", "夜晚的森林", "水面下", "草原", "城市街道"], 0, { req: 1, key: 1 }),
+            CARDS("av_cmp", "不同動物看見的世界", "視角", [F("who", "動物", "pickfrom", { src: "av_db", b: 1 }), F("see", "在這個場景中，牠可能看見什麼？", "text", { b: 1 }), F("life", "這樣的視覺和牠的生活方式有什麼關係？", "text", { b: 1 }), F("page", "依據頁碼", "page")], { need: ["who", "see", "life"], req: 3, key: 1 })
           ] },
-          { t: "\u5206\u985E", b: [{ t: "classify", k: "av_cls", src: "av_db", label: "\u628A\u6BCF\u7A2E\u52D5\u7269\u5206\u5230\u6700\u9069\u5408\u7684\u4E00\u7D44", groups: ["\u9069\u5408\u627E\u7375\u7269", "\u9069\u5408\u767C\u73FE\u5371\u96AA", "\u9069\u5408\u591C\u9593\u6D3B\u52D5", "\u9069\u5408\u8FA8\u8A8D\u984F\u8272", "\u5176\u4ED6"], req: 1, key: 1 }, T("av_clsq", "\u4F60\u7684\u5206\u985E\u6A19\u6E96\u662F\u4EC0\u9EBC\uFF1F\u6709\u6C92\u6709\u5F88\u96E3\u5206\u985E\u7684\u52D5\u7269\uFF1F\u70BA\u4EC0\u9EBC\uFF1F", { min: 20, req: 1 })] }
+          { t: "分類", b: [{ t: "classify", k: "av_cls", src: "av_db", label: "把每種動物分到最適合的一組", groups: ["適合找獵物", "適合發現危險", "適合夜間活動", "適合辨認顏色", "其他"], req: 1, key: 1 }, T("av_clsq", "你的分類標準是什麼？有沒有很難分類的動物？為什麼？", { min: 20, req: 1 })] }
         ] },
-        { t: "\u79D1\u5B78\u63A8\u8AD6", goal: "\u5340\u5206\u66F8\u4E2D\u4E8B\u5BE6\u8207\u81EA\u5DF1\u7684\u63A8\u6E2C", steps: [
-          { t: "\u63A8\u8AD6\u5361", b: [
-            NOTE("\u6BCF\u4E00\u5F35\u63A8\u8AD6\u5361\u90FD\u8981\u628A<b>\u66F8\u4E2D\u4E8B\u5BE6</b>\u548C<b>\u6211\u7684\u63A8\u8AD6</b>\u5206\u958B\u5BEB\u3002"),
-            CARDS("av_inf", "\u79D1\u5B78\u63A8\u8AD6", "\u63A8\u8AD6", [F("who", "\u52D5\u7269", "pickfrom", { src: "av_db", b: 1 }), F("sit", "\u60C5\u5883", "sel", { opts: ["\u5C0B\u627E\u98DF\u7269", "\u8EB2\u907F\u5371\u96AA", "\u79FB\u52D5"], b: 1 }), F("fact", "\u66F8\u4E2D\u4E8B\u5BE6\uFF1A\u66F8\u4E0A\u600E\u9EBC\u8AAA\uFF1F", "text", { b: 1 }), F("page", "\u9801\u78BC", "page", { b: 1 }), F("guess", "\u6211\u7684\u63A8\u8AD6\uFF1A\u53EF\u80FD\u7684\u512A\u52E2\u6216\u9650\u5236", "text", { b: 1 }), F("why", "\u63A8\u8AD6\u7684\u4F9D\u64DA\uFF1A\u70BA\u4EC0\u9EBC\u9019\u6A23\u63A8\uFF1F", "text"), F("sure", "\u6211\u6709\u591A\u78BA\u5B9A", "scale", { min: 1, max: 5, lo: "\u731C\u6E2C", hi: "\u5F88\u78BA\u5B9A", d: 3 })], { need: ["who", "fact", "page", "guess", "why"], req: 3, key: 1 })
+        { t: "科學推論", goal: "區分書中事實與自己的推測", steps: [
+          { t: "推論卡", b: [
+            NOTE("每一張推論卡都要把<b>書中事實</b>和<b>我的推論</b>分開寫。"),
+            CARDS("av_inf", "科學推論", "推論", [F("who", "動物", "pickfrom", { src: "av_db", b: 1 }), F("sit", "情境", "sel", { opts: ["尋找食物", "躲避危險", "移動"], b: 1 }), F("fact", "書中事實：書上怎麼說？", "text", { b: 1 }), F("page", "頁碼", "page", { b: 1 }), F("guess", "我的推論：可能的優勢或限制", "text", { b: 1 }), F("why", "推論的依據：為什麼這樣推？", "text"), F("sure", "我有多確定", "scale", { min: 1, max: 5, lo: "猜測", hi: "很確定", d: 3 })], { need: ["who", "fact", "page", "guess", "why"], req: 3, key: 1 })
           ] },
-          { t: "\u4E8B\u5BE6\u6216\u63A8\u6E2C\uFF1F", b: [{ t: "factsort", src: "av_inf", key: 1 }, T("av_verify", "\u54EA\u4E00\u500B\u63A8\u8AD6\u6700\u9700\u8981\u518D\u67E5\u8B49\uFF1F\u4F60\u6703\u7528\u4EC0\u9EBC\u65B9\u6CD5\u9A57\u8B49\uFF1F", { min: 20, req: 1, key: 1 })] }
+          { t: "事實或推測？", b: [{ t: "factsort", src: "av_inf", key: 1 }, T("av_verify", "哪一個推論最需要再查證？你會用什麼方法驗證？", { min: 20, req: 1, key: 1 })] }
         ] },
-        { t: "\u52D5\u7269\u8996\u89D2\u57CE\u5E02\u5C0E\u89BD", goal: "\u7528\u52D5\u7269\u7684\u773C\u775B\u770B\u57CE\u5E02", steps: [
-          { t: "\u5C0E\u89BD\u4F01\u756B", b: [
-            PICK("av_guide", "\u5C0E\u89BD\u4E3B\u89D2", "av_db", { req: 1, key: 1 }),
-            S("av_gname", "\u5C0E\u89BD\u540D\u7A31", { req: 1, key: 1 }),
-            T("av_gfeat", "\u9019\u7A2E\u52D5\u7269\u7684\u8996\u89D2\u7279\u5FB5\uFF08\u7528\u81EA\u5DF1\u7684\u8A71\u6574\u7406\uFF09", { min: 20, req: 1, key: 1 }),
-            CARDS("av_spot", "\u89C0\u5BDF\u5834\u666F", "\u5834\u666F", [F("title", "\u5834\u666F", "short", { b: 1 }), F("see", "\u7260\u53EF\u80FD\u770B\u5230\u7684\u5167\u5BB9", "text", { b: 1 }), F("eff", "\u8996\u89BA\u7279\u5FB5\u5C0D\u7260\u7684\u751F\u5B58\u6216\u79FB\u52D5\u6709\u4EC0\u9EBC\u5F71\u97FF\uFF1F", "text", { b: 1 })], { preset: ["\u5834\u666F\u4E00", "\u5834\u666F\u4E8C", "\u5834\u666F\u4E09"], editTitle: 1, need: ["see", "eff"], req: 3, key: 1 }),
-            T("av_human", "\u600E\u9EBC\u8B93\u4EBA\u985E\u7406\u89E3\u9019\u7A2E\u8996\u89D2\uFF1F\u8A2D\u8A08\u4E00\u500B\u9AD4\u9A57\u65B9\u5F0F", { min: 25, req: 1, key: 1, hint: "\u4F8B\u5982\uFF1A\u8B93\u4EBA\u6234\u4E0A\u4EC0\u9EBC\u3001\u770B\u4EC0\u9EBC\uFF0C\u6216\u9650\u5236\u54EA\u4E00\u7A2E\u611F\u5B98\uFF1F" })
+        { t: "動物視角城市導覽", goal: "用動物的眼睛看城市", steps: [
+          { t: "導覽企畫", b: [
+            PICK("av_guide", "導覽主角", "av_db", { req: 1, key: 1 }),
+            S("av_gname", "導覽名稱", { req: 1, key: 1 }),
+            T("av_gfeat", "這種動物的視角特徵（用自己的話整理）", { min: 20, req: 1, key: 1 }),
+            CARDS("av_spot", "觀察場景", "場景", [F("title", "場景", "short", { b: 1 }), F("see", "牠可能看到的內容", "text", { b: 1 }), F("eff", "視覺特徵對牠的生存或移動有什麼影響？", "text", { b: 1 })], { preset: ["場景一", "場景二", "場景三"], editTitle: 1, need: ["see", "eff"], req: 3, key: 1 }),
+            T("av_human", "怎麼讓人類理解這種視角？設計一個體驗方式", { min: 25, req: 1, key: 1, hint: "例如：讓人戴上什麼、看什麼，或限制哪一種感官？" })
           ] }
         ] },
-        { t: "\u77E5\u8B58\u738B\u89C0\u5BDF\u6311\u6230", goal: "\u7528\u6BD4\u8F03\u8207\u63A8\u8AD6\u89C0\u5BDF\u964C\u751F\u60C5\u5883", steps: [{ t: "\u964C\u751F\u60C5\u5883", b: [{
+        { t: "知識王觀察挑戰", goal: "用比較與推論觀察陌生情境", steps: [{ t: "陌生情境", b: [{
           t: "reveal",
           k: "av_ch5",
           timer: 8,
           draw: 1,
           req: 1,
           key: 1,
-          stories: ["\u3010\u5047\u60F3\u751F\u7269\u3011\u4E00\u7A2E\u4F4F\u5728\u6DF1\u6D77\u7684\u751F\u7269\uFF1A\u773C\u775B\u5F88\u5927\uFF0C\u53EA\u671D\u5411\u4E00\u500B\u65B9\u5411\uFF0C\u8EAB\u9AD4\u6703\u767C\u51FA\u5FAE\u5F31\u7684\u5149\u3002", "\u3010\u5047\u60F3\u751F\u7269\u3011\u4E00\u7A2E\u4F4F\u5728\u6C99\u6F20\u7684\u5C0F\u578B\u52D5\u7269\uFF1A\u5169\u773C\u9577\u5728\u982D\u7684\u5169\u5074\uFF0C\u767D\u5929\u8EB2\u5728\u6D1E\u88E1\uFF0C\u9EC3\u660F\u624D\u51FA\u4F86\u8993\u98DF\u3002", "\u3010\u5047\u60F3\u74B0\u5883\u3011\u56DB\u5468\u90FD\u662F\u73BB\u7483\u5E37\u5E55\u5927\u6A13\u7684\u57CE\u5E02\u5EE3\u5834\uFF0C\u4E2D\u5348\u967D\u5149\u53CD\u5C04\u975E\u5E38\u5F37\u70C8\u3002\u9078\u4E00\u7A2E\u66F8\u4E2D\u7684\u52D5\u7269\uFF0C\u63A8\u8AD6\u7260\u5728\u9019\u88E1\u6703\u9047\u5230\u4EC0\u9EBC\u3002"],
-          qs: [["obs", "\u89C0\u5BDF\u7D50\u679C\uFF1A\u9019\u500B\u60C5\u5883\u4E2D\uFF0C\u8996\u89BA\u4E0A\u6700\u5927\u7684\u6311\u6230\u6216\u512A\u52E2\u662F\u4EC0\u9EBC\uFF1F", ""], ["cmp", "\u62FF\u66F8\u4E2D\u54EA\u4E00\u7A2E\u52D5\u7269\u4F86\u6BD4\u8F03\uFF1F\u76F8\u540C\u8207\u4E0D\u540C\u4E4B\u8655\uFF1F", "\u5BEB\u51FA\u9801\u78BC"], ["inf", "\u4F60\u7684\u63A8\u8AD6\u662F\u4EC0\u9EBC\uFF1F", ""], ["split", "\u54EA\u4E9B\u662F\u66F8\u4E2D\u4E8B\u5BE6\uFF1F\u54EA\u4E9B\u662F\u4F60\u7684\u63A8\u6E2C\uFF1F", "\u5206\u5169\u884C\u5BEB"], ["test", "\u8A2D\u8A08\u4E00\u500B\u65B9\u6CD5\u9A57\u8B49\u4F60\u7684\u63A8\u8AD6", ""]]
+          stories: ["【假想生物】一種住在深海的生物：眼睛很大，只朝向一個方向，身體會發出微弱的光。", "【假想生物】一種住在沙漠的小型動物：兩眼長在頭的兩側，白天躲在洞裡，黃昏才出來覓食。", "【假想環境】四周都是玻璃帷幕大樓的城市廣場，中午陽光反射非常強烈。選一種書中的動物，推論牠在這裡會遇到什麼。"],
+          qs: [["obs", "觀察結果：這個情境中，視覺上最大的挑戰或優勢是什麼？", ""], ["cmp", "拿書中哪一種動物來比較？相同與不同之處？", "寫出頁碼"], ["inf", "你的推論是什麼？", ""], ["split", "哪些是書中事實？哪些是你的推測？", "分兩行寫"], ["test", "設計一個方法驗證你的推論", ""]]
         }] }] }
       ]
     },
     hd: {
-      no: "\u7B2C\u516D\u518A",
-      title: "\u5927\u91AB\u9662\u5C0F\u91AB\u5E2B",
-      mission: "\u91AB\u7642\u502B\u7406\u6848\u4F8B\u6703\u8B70",
-      core: "\u591A\u89D2\u5EA6\u95B1\u8B80\u3001\u4E8B\u4EF6\u5206\u6790\u3001\u50F9\u503C\u5224\u65B7\u3001\u502B\u7406\u601D\u8FA8\u53CA\u8AD6\u8B49\u8868\u9054",
-      note: "\u5927\u91AB\u9662\u5C0F\u91AB\u5E2B\u91AB\u7642\u502B\u7406\u8207\u95B1\u8B80\u601D\u8003\u7B46\u8A18",
+      no: "第六冊",
+      title: "大醫院小醫師",
+      mission: "醫療倫理案例會議",
+      core: "多角度閱讀、事件分析、價值判斷、倫理思辨及論證表達",
+      note: "大醫院小醫師醫療倫理與閱讀思考筆記",
       art: "steth2",
       arts: ["clip", "talk", "scale", "hosp", "steth2"],
       theme: "hd",
-      eng: ["\u6BCF\u4E00\u500B\u9078\u64C7\uFF0C", "\u90FD\u6709\u5B83\u7684\u7406\u7531"],
+      eng: ["每一個選擇，", "都有它的理由"],
       aside: "",
-      hero: { l: [["clip", "p1"], ["steth2", "p2"]], w: [["\u591A\u89D2\u5EA6\u601D\u8003\uFF01", "w1"], ["\u8AAA\u51FA\u7406\u7531\uFF01", "w2"]] },
-      role: "\u6703\u8B70\u6210\u54E1",
+      hero: { l: [["clip", "p1"], ["steth2", "p2"]], w: [["多角度思考！", "w1"], ["說出理由！", "w2"]] },
+      role: "會議成員",
       st: [
-        { t: "\u91AB\u7642\u4E8B\u4EF6\u6574\u7406", goal: "\u80CC\u666F\u3001\u4EBA\u7269\u3001\u554F\u984C\u3001\u7D50\u679C\u8207\u885D\u7A81", steps: [
-          { t: "\u4E8B\u4EF6\u5361", b: [CARDS("hd_ev", "\u91AB\u7642\u4E8B\u4EF6", "\u4E8B\u4EF6", [F("title", "\u4E8B\u4EF6\u6216\u7BC7\u540D", "short", { b: 1 }), F("page", "\u9801\u78BC", "page", { b: 1 }), F("bg", "\u80CC\u666F", "text"), F("who", "\u4EBA\u7269", "short", { b: 1 }), F("prob", "\u9047\u5230\u7684\u554F\u984C", "text", { b: 1 }), F("res", "\u7D50\u679C", "text"), F("conf", "\u6700\u91CD\u8981\u7684\u885D\u7A81", "chips", { opts: CONF, b: 1 }), F("proof", "\u8B49\u64DA\uFF1A\u66F8\u4E2D\u54EA\u4E00\u53E5\u6216\u54EA\u500B\u7D30\u7BC0\uFF1F", "text")], { need: ["title", "page", "prob", "conf", "proof"], req: 4, key: 1 })] },
-          { t: "\u770B\u898B\u6A21\u5F0F", b: [{ t: "tally", src: "hd_ev", f: "conf", key: 1 }, T("hd_pattern", "\u54EA\u4E00\u7A2E\u885D\u7A81\u6700\u5E38\u51FA\u73FE\uFF1F\u4F60\u89BA\u5F97\u4F5C\u8005\u60F3\u8B93\u8B80\u8005\u770B\u898B\u91AB\u7642\u73FE\u5834\u7684\u4EC0\u9EBC\uFF1F", { min: 30, req: 1, key: 1, hint: "\u4F5C\u8005\u5BEB\u7684\u6642\u5019\u5E38\u5E36\u8457\u5E7D\u9ED8\uFF0C\u5E7D\u9ED8\u80CC\u5F8C\u4ED6\u771F\u6B63\u5728\u610F\u7684\u662F\u4EC0\u9EBC\uFF1F" })] }
+        { t: "醫療事件整理", goal: "背景、人物、問題、結果與衝突", steps: [
+          { t: "事件卡", b: [CARDS("hd_ev", "醫療事件", "事件", [F("title", "事件或篇名", "short", { b: 1 }), F("page", "頁碼", "page", { b: 1 }), F("bg", "背景", "text"), F("who", "人物", "short", { b: 1 }), F("prob", "遇到的問題", "text", { b: 1 }), F("res", "結果", "text"), F("conf", "最重要的衝突", "chips", { opts: CONF, b: 1 }), F("proof", "證據：書中哪一句或哪個細節？", "text")], { need: ["title", "page", "prob", "conf", "proof"], req: 4, key: 1 })] },
+          { t: "看見模式", b: [{ t: "tally", src: "hd_ev", f: "conf", key: 1 }, T("hd_pattern", "哪一種衝突最常出現？你覺得作者想讓讀者看見醫療現場的什麼？", { min: 30, req: 1, key: 1, hint: "作者寫的時候常帶著幽默，幽默背後他真正在意的是什麼？" })] }
         ] },
-        { t: "\u4EBA\u7269\u7ACB\u5834\u5206\u6790", goal: "\u91AB\u5E2B\u3001\u75C5\u4EBA\u3001\u5BB6\u5C6C\u8207\u5236\u5EA6\u7684\u7ACB\u5834", steps: [
-          { t: "\u7ACB\u5834\u8868", b: [PICK("hd_base", "\u4EE5\u54EA\u4E00\u500B\u4E8B\u4EF6\u70BA\u4E3B\u8981\u4F9D\u64DA\uFF1F", "hd_ev", { req: 1, key: 1 }), { t: "matrix", k: "hd_mx", label: "\u5404\u65B9\u7ACB\u5834", rows: ["\u91AB\u5E2B\uFF08\u542B\u5BE6\u7FD2\u91AB\u5E2B\uFF09", "\u75C5\u4EBA", "\u5BB6\u5C6C", "\u91AB\u7642\u5236\u5EA6"], cols: ["\u9762\u81E8\u7684\u554F\u984C", "\u9700\u6C42\u8207\u7ACB\u5834", "\u53EF\u80FD\u548C\u8AB0\u885D\u7A81\uFF1F\u70BA\u4EC0\u9EBC\uFF1F", "\u9650\u5236\u9078\u64C7\u7684\u56E0\u7D20"], req: 12, key: 1 }] },
-          { t: "\u9078\u64C7\u7A7A\u9593", b: [CH("hd_least", "\u8AB0\u7684\u9078\u64C7\u7A7A\u9593\u6700\u5C0F\uFF1F", ["\u91AB\u5E2B", "\u75C5\u4EBA", "\u5BB6\u5C6C", "\u91AB\u7642\u5236\u5EA6\u4E2D\u7684\u4EBA\u54E1"], 0, { req: 1, key: 1 }), T("hd_leastwhy", "\u70BA\u4EC0\u9EBC\uFF1F\u9019\u5C0D\u4E8B\u4EF6\u7684\u7D50\u679C\u9020\u6210\u4EC0\u9EBC\u5F71\u97FF\uFF1F", { min: 25, req: 1, key: 1 }), T("hd_swap", "\u6311\u4E00\u500B\u4F60\u6700\u4E0D\u8A8D\u540C\u7684\u89D2\u8272\uFF0C\u7528\u4ED6\u7684\u7ACB\u5834\u91CD\u65B0\u770B\u9019\u4EF6\u4E8B", { min: 25, req: 1, hint: "\u7528\u4ED6\u7684\u8A9E\u6C23\u5BEB\u4E09\u53E5\u8A71\uFF1A\u4ED6\u64D4\u5FC3\u4EC0\u9EBC\uFF1F\u4ED6\u60F3\u4FDD\u8B77\u4EC0\u9EBC\uFF1F" })] }
+        { t: "人物立場分析", goal: "醫師、病人、家屬與制度的立場", steps: [
+          { t: "立場表", b: [PICK("hd_base", "以哪一個事件為主要依據？", "hd_ev", { req: 1, key: 1 }), { t: "matrix", k: "hd_mx", label: "各方立場", rows: ["醫師（含實習醫師）", "病人", "家屬", "醫療制度"], cols: ["面臨的問題", "需求與立場", "可能和誰衝突？為什麼？", "限制選擇的因素"], req: 12, key: 1 }] },
+          { t: "選擇空間", b: [CH("hd_least", "誰的選擇空間最小？", ["醫師", "病人", "家屬", "醫療制度中的人員"], 0, { req: 1, key: 1 }), T("hd_leastwhy", "為什麼？這對事件的結果造成什麼影響？", { min: 25, req: 1, key: 1 }), T("hd_swap", "挑一個你最不認同的角色，用他的立場重新看這件事", { min: 25, req: 1, hint: "用他的語氣寫三句話：他擔心什麼？他想保護什麼？" })] }
         ] },
-        { t: "\u91AB\u7642\u502B\u7406\u601D\u8003", goal: "\u7528\u66F8\u4E2D\u4E8B\u4EF6\u56DE\u7B54\u502B\u7406\u554F\u984C", steps: [{ t: "\u56DB\u500B\u554F\u984C", b: [NOTE("\u6BCF\u4E00\u984C\u90FD\u8981\u9078\u4E00\u500B\u66F8\u4E2D\u4E8B\u4EF6\u7576\u4F8B\u5B50\uFF0C\u4E0D\u53EF\u53EA\u5BEB\u62BD\u8C61\u611F\u60F3\u3002")].concat(...[["pro", "\u4EC0\u9EBC\u662F\u5C08\u696D\u8CAC\u4EFB\uFF1F"], ["need", "\u75C5\u4EBA\u771F\u6B63\u7684\u9700\u6C42\u662F\u4EC0\u9EBC\uFF1F"], ["rule", "\u5236\u5EA6\u8207\u4EBA\u60C5\u6703\u4E0D\u6703\u885D\u7A81\uFF1F"], ["choose", "\u6C92\u6709\u5B8C\u7F8E\u7B54\u6848\u6642\uFF0C\u600E\u9EBC\u505A\u51FA\u5408\u7406\u7684\u9078\u64C7\uFF1F"]].map(([k, q], i) => [{ t: "h", h: "".concat(i + 1, ". ").concat(q) }, PICK("hd_" + k + "ev", "\u5F15\u7528\u7684\u66F8\u4E2D\u4E8B\u4EF6", "hd_ev", { req: 1, key: 1 }), T("hd_" + k, "\u6211\u7684\u770B\u6CD5\uFF08\u7528\u4E8B\u4EF6\u8AAA\u660E\uFF09", { min: 30, req: 1, key: 1 }), S("hd_" + k + "p", "\u6211\u7684\u539F\u5247\uFF08\u4E00\u53E5\u8A71\uFF09", { key: 1 })])) }] },
-        { t: "\u91AB\u7642\u502B\u7406\u6848\u4F8B\u6703\u8B70", goal: "\u89D2\u8272\u5206\u6790\u3001\u65B9\u6848\u6BD4\u8F03\u8207\u6C7A\u5B9A", steps: [
-          { t: "\u6848\u4F8B\u8207\u7ACB\u5834", b: [
-            PICK("hd_case", "\u9078\u4E00\u500B\u66F8\u4E2D\u6848\u4F8B", "hd_ev", { req: 1, key: 1 }),
-            T("hd_cbg", "\u6848\u4F8B\u80CC\u666F\uFF08\u7C21\u8FF0\uFF09", { req: 1, key: 1 }),
-            T("hd_cconf", "\u554F\u984C\u8207\u885D\u7A81", { min: 20, req: 1, key: 1 }),
-            CARDS("hd_side", "\u5404\u65B9\u7ACB\u5834", "\u89D2\u8272", [F("title", "\u89D2\u8272", "short", { b: 1 }), F("pos", "\u7ACB\u5834", "text", { b: 1 }), F("why", "\u7406\u7531", "text", { b: 1 })], { need: ["title", "pos", "why"], req: 3, key: 1 })
+        { t: "醫療倫理思考", goal: "用書中事件回答倫理問題", steps: [{ t: "四個問題", b: [NOTE("每一題都要選一個書中事件當例子，不可只寫抽象感想。")].concat(...[["pro", "什麼是專業責任？"], ["need", "病人真正的需求是什麼？"], ["rule", "制度與人情會不會衝突？"], ["choose", "沒有完美答案時，怎麼做出合理的選擇？"]].map(([k, q], i) => [{ t: "h", h: "".concat(i + 1, ". ").concat(q) }, PICK("hd_" + k + "ev", "引用的書中事件", "hd_ev", { req: 1, key: 1 }), T("hd_" + k, "我的看法（用事件說明）", { min: 30, req: 1, key: 1 }), S("hd_" + k + "p", "我的原則（一句話）", { key: 1 })])) }] },
+        { t: "醫療倫理案例會議", goal: "角色分析、方案比較與決定", steps: [
+          { t: "案例與立場", b: [
+            PICK("hd_case", "選一個書中案例", "hd_ev", { req: 1, key: 1 }),
+            T("hd_cbg", "案例背景（簡述）", { req: 1, key: 1 }),
+            T("hd_cconf", "問題與衝突", { min: 20, req: 1, key: 1 }),
+            CARDS("hd_side", "各方立場", "角色", [F("title", "角色", "short", { b: 1 }), F("pos", "立場", "text", { b: 1 }), F("why", "理由", "text", { b: 1 })], { need: ["title", "pos", "why"], req: 3, key: 1 })
           ] },
-          { t: "\u65B9\u6848\u8207\u6C7A\u5B9A", b: [
-            CARDS("hd_opt", "\u53EF\u80FD\u7684\u8655\u7406\u65B9\u6848", "\u65B9\u6848", [F("title", "\u65B9\u6848", "short", { b: 1 }), F("good", "\u512A\u9EDE", "text", { b: 1 }), F("limit", "\u9650\u5236\u6216\u98A8\u96AA", "text", { b: 1 })], { need: ["title", "good", "limit"], req: 2, key: 1 }),
-            PICK("hd_pick", "\u6211\u7684\u6C7A\u5B9A", "hd_opt", { req: 1, key: 1 }),
-            T("hd_why", "\u7406\u7531\uFF1A\u70BA\u4EC0\u9EBC\u9019\u500B\u65B9\u6848\u6BD4\u5176\u4ED6\u7684\u597D\uFF1F", { min: 30, req: 1, key: 1 }),
-            T("hd_hurt", "\u9019\u500B\u6C7A\u5B9A\u53EF\u80FD\u8B93\u8AB0\u53D7\u50B7\uFF1F\u4F60\u6703\u600E\u9EBC\u5F4C\u88DC\uFF1F", { min: 20, req: 1, key: 1, hint: "\u6C92\u6709\u5B8C\u7F8E\u7684\u6C7A\u5B9A\u3002\u8AA0\u5BE6\u5BEB\u51FA\u4EE3\u50F9\uFF0C\u6BD4\u5047\u88DD\u6C92\u6709\u4EE3\u50F9\u66F4\u6709\u8AAA\u670D\u529B\u3002" })
+          { t: "方案與決定", b: [
+            CARDS("hd_opt", "可能的處理方案", "方案", [F("title", "方案", "short", { b: 1 }), F("good", "優點", "text", { b: 1 }), F("limit", "限制或風險", "text", { b: 1 })], { need: ["title", "good", "limit"], req: 2, key: 1 }),
+            PICK("hd_pick", "我的決定", "hd_opt", { req: 1, key: 1 }),
+            T("hd_why", "理由：為什麼這個方案比其他的好？", { min: 30, req: 1, key: 1 }),
+            T("hd_hurt", "這個決定可能讓誰受傷？你會怎麼彌補？", { min: 20, req: 1, key: 1, hint: "沒有完美的決定。誠實寫出代價，比假裝沒有代價更有說服力。" })
           ] }
         ] },
-        { t: "\u77E5\u8B58\u738B\u60C5\u5883\u6311\u6230", goal: "\u5206\u6790\u65B0\u7684\u91AB\u7642\u60C5\u5883", steps: [{ t: "\u65B0\u60C5\u5883", b: [{
+        { t: "知識王情境挑戰", goal: "分析新的醫療情境", steps: [{ t: "新情境", b: [{
           t: "reveal",
           k: "hd_ch5",
           timer: 8,
           draw: 1,
           req: 1,
           key: 1,
-          stories: ["\u3010\u65B0\u60C5\u5883\uFF0C\u975E\u66F8\u4E2D\u60C5\u7BC0\u3011\u4E00\u4F4D\u570B\u4E09\u5B78\u751F\u4F4F\u9662\uFF0C\u91AB\u5E2B\u5EFA\u8B70\u76E1\u5FEB\u624B\u8853\uFF1B\u4F46\u624B\u8853\u65E5\u6B63\u597D\u662F\u4ED6\u6E96\u5099\u4E86\u4E00\u5E74\u7684\u6BD4\u8CFD\u3002\u7236\u6BCD\u5E0C\u671B\u5148\u624B\u8853\uFF0C\u4ED6\u60F3\u5148\u6BD4\u8CFD\u518D\u8AAA\u3002", "\u3010\u65B0\u60C5\u5883\uFF0C\u975E\u66F8\u4E2D\u60C5\u7BC0\u3011\u6025\u8A3A\u5BA4\u5F88\u5FD9\uFF0C\u4E00\u4F4D\u5BE6\u7FD2\u91AB\u5E2B\u767C\u73FE\u81EA\u5DF1\u53EF\u80FD\u628A\u5169\u4F4D\u75C5\u4EBA\u7684\u6AA2\u67E5\u55AE\u5F04\u6DF7\u4E86\u3002\u53CA\u65E9\u8AAA\u51FA\u4F86\u53EF\u80FD\u88AB\u8CAC\u5099\uFF1B\u4E0D\u8AAA\uFF0C\u4E5F\u8A31\u6C92\u4EBA\u6703\u767C\u73FE\u3002", "\u3010\u65B0\u60C5\u5883\uFF0C\u975E\u66F8\u4E2D\u60C5\u7BC0\u3011\u4E00\u4F4D\u5E74\u9577\u7684\u75C5\u4EBA\u4E0D\u60F3\u77E5\u9053\u81EA\u5DF1\u7684\u75C5\u60C5\uFF0C\u5BB6\u5C6C\u4E5F\u8981\u6C42\u91AB\u5E2B\u4E0D\u8981\u8AAA\uFF1B\u4F46\u75C5\u4EBA\u63A5\u4E0B\u4F86\u8981\u505A\u7684\u6CBB\u7642\u6C7A\u5B9A\uFF0C\u9700\u8981\u4E86\u89E3\u75C5\u60C5\u3002"],
-          qs: [["prob", "\u554F\u984C\u7684\u6838\u5FC3\u662F\u4EC0\u9EBC\uFF1F", ""], ["sides", "\u6709\u54EA\u4E9B\u7ACB\u5834\uFF1F\u5404\u81EA\u5728\u4E4E\u4EC0\u9EBC\uFF1F", ""], ["opts", "\u6BD4\u8F03\u5169\u500B\u4EE5\u4E0A\u7684\u65B9\u6848", "\u5BEB\u51FA\u512A\u9EDE\u8207\u9650\u5236"], ["dec", "\u4F60\u7684\u5EFA\u8B70\u8207\u7406\u7531", ""], ["link", "\u672C\u66F8\u54EA\u500B\u4E8B\u4EF6\u7D66\u4F60\u555F\u767C\uFF1F", "\u5BEB\u51FA\u9801\u78BC"]]
+          stories: ["【新情境，非書中情節】一位國三學生住院，醫師建議盡快手術；但手術日正好是他準備了一年的比賽。父母希望先手術，他想先比賽再說。", "【新情境，非書中情節】急診室很忙，一位實習醫師發現自己可能把兩位病人的檢查單弄混了。及早說出來可能被責備；不說，也許沒人會發現。", "【新情境，非書中情節】一位年長的病人不想知道自己的病情，家屬也要求醫師不要說；但病人接下來要做的治療決定，需要了解病情。"],
+          qs: [["prob", "問題的核心是什麼？", ""], ["sides", "有哪些立場？各自在乎什麼？", ""], ["opts", "比較兩個以上的方案", "寫出優點與限制"], ["dec", "你的建議與理由", ""], ["link", "本書哪個事件給你啟發？", "寫出頁碼"]]
         }] }] }
       ]
     }
@@ -1131,7 +1131,7 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
   async function enter(cls, seat, name, silent) {
     const local = LS.get("bk:" + B.id + ":" + keyOf(cls, seat));
     if (local && local.name !== name && !API) {
-      toast2("\u9019\u53F0\u96FB\u8166\u4E0A ".concat(CL(cls), " ").concat(seat, " \u865F\u662F\u300C").concat(local.name, "\u300D\uFF0C\u8ACB\u78BA\u8A8D\u73ED\u7D1A\u5EA7\u865F"), 5e3);
+      toast2("這台電腦上 ".concat(CL(cls), " ").concat(seat, " 號是「").concat(local.name, "」，請確認班級座號"), 5e3);
       return false;
     }
     if (!API) {
@@ -1145,11 +1145,11 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
       if (r.v !== 2) {
         cloudOff = true;
         loadLocal2(cls, seat, name);
-        if (!silent) toast2("\u96F2\u7AEF\u9084\u6C92\u66F4\u65B0\u5230\u65B0\u7248\uFF0C\u9032\u5EA6\u5148\u5B58\u5728\u9019\u53F0\u96FB\u8166\uFF08\u8ACB\u8001\u5E2B\u66F4\u65B0 Apps Script\uFF09", 6e3);
+        if (!silent) toast2("雲端還沒更新到新版，進度先存在這台電腦（請老師更新 Apps Script）", 6e3);
         return true;
       }
       if (!r.ok) {
-        toast2(r.error === "name" ? "".concat(CL(cls), " ").concat(seat, " \u865F\u5DF2\u7D93\u6709\u5176\u4ED6\u540C\u5B78\u7684\u7D00\u9304\uFF0C\u8ACB\u78BA\u8A8D\u73ED\u7D1A\u548C\u5EA7\u865F") : "\u767B\u5165\u5931\u6557\uFF1A" + r.error, 5500);
+        toast2(r.error === "name" ? "".concat(CL(cls), " ").concat(seat, " 號已經有其他同學的紀錄，請確認班級和座號") : "登入失敗：" + r.error, 5500);
         return false;
       }
       loadLocal2(cls, seat, name);
@@ -1159,13 +1159,13 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
       } else if (data.upd) push2();
       cloudAt = Date.now();
       cloudErr = false;
-      if (r.data && !silent) toast2("\u2601\uFE0F \u5DF2\u8F09\u5165\u4F60\u4E0A\u6B21\u7684\u9032\u5EA6");
+      if (r.data && !silent) toast2("☁️ 已載入你上次的進度");
       return true;
     } catch (e) {
       loading2(false);
       loadLocal2(cls, seat, name);
       cloudErr = true;
-      if (!silent) toast2("\u9023\u4E0D\u5230\u96F2\u7AEF\uFF0C\u5148\u7528\u9019\u53F0\u96FB\u8166\u7684\u7D00\u9304\uFF08\u9023\u4E0A\u5F8C\u6703\u81EA\u52D5\u88DC\u5B58\uFF09", 5e3);
+      if (!silent) toast2("連不到雲端，先用這台電腦的紀錄（連上後會自動補存）", 5e3);
       return true;
     }
   }
@@ -1177,14 +1177,14 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
   const itemName = (src, id) => {
     const it = items(src).find((x) => x.id === id);
     if (!it) return "";
-    return it.title || (it.who ? itemName(BLKS[src] && BLKS[src].fields.find((f) => f.f === "who").src, it.who) : "") || "\uFF08\u672A\u547D\u540D\uFF09";
+    return it.title || (it.who ? itemName(BLKS[src] && BLKS[src].fields.find((f) => f.f === "who").src, it.who) : "") || "（未命名）";
   };
   let BLKS = {};
-  const showHint = (b, p) => b.hint && data.hinted[p] ? '<div class="hint">\u{1F4A1} '.concat(b.hint, "</div>") : "";
-  const ta = (p, label, ph, rows = 3) => '<label class="fld">'.concat(label ? '<span class="lab">'.concat(label, "</span>") : "", '<textarea data-k="').concat(p, '" rows="').concat(rows, '" placeholder="').concat(ph || "\u9019\u984C\u6C92\u6709\u6A19\u6E96\u7B54\u6848\uFF0C\u5BEB\u4E0B\u4F60\u7684\u60F3\u6CD5", '">').concat(esc(V(p)), "</textarea></label>");
+  const showHint = (b, p) => b.hint && data.hinted[p] ? '<div class="hint">💡 '.concat(b.hint, "</div>") : "";
+  const ta = (p, label, ph, rows = 3) => '<label class="fld">'.concat(label ? '<span class="lab">'.concat(label, "</span>") : "", '<textarea data-k="').concat(p, '" rows="').concat(rows, '" placeholder="').concat(ph || "這題沒有標準答案，寫下你的想法", '">').concat(esc(V(p)), "</textarea></label>");
   const tx = (p, label, ph) => '<label class="fld">'.concat(label ? '<span class="lab">'.concat(label, "</span>") : "", '<input type="text" data-k="').concat(p, '" value="').concat(esc(V(p)), '" placeholder="').concat(esc(ph || ""), '"></label>');
-  const pgf = (p) => '<label class="pg">\u{1F4D6} \u66F8\u4E2D\u9801\u78BC <input type="text" data-k="'.concat(p, '" value="').concat(esc(V(p)), '" placeholder="\u4F8B\uFF1Ap.35"></label>');
-  const selH = (p, label, opts, named) => '<label class="fld"><span class="lab">'.concat(label, '</span><select data-k="').concat(p, '"><option value="">\u8ACB\u9078\u64C7</option>').concat(opts.map((o) => {
+  const pgf = (p) => '<label class="pg">📖 書中頁碼 <input type="text" data-k="'.concat(p, '" value="').concat(esc(V(p)), '" placeholder="例：p.35"></label>');
+  const selH = (p, label, opts, named) => '<label class="fld"><span class="lab">'.concat(label, '</span><select data-k="').concat(p, '"><option value="">請選擇</option>').concat(opts.map((o) => {
     const val = named ? o[0] : o, tx2 = named ? o[1] : o;
     return '<option value="'.concat(esc(val), '" ').concat(String(V(p)) === String(val) ? "selected" : "", ">").concat(esc(tx2), "</option>");
   }).join(""), "</select></label>");
@@ -1200,29 +1200,29 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
       const L = items(b.src), W = 600, H = 420, m = 50;
       const X = (v) => m + (+v || 0) / 10 * (W - 2 * m), Y = (v) => H - m - (+v || 0) / 10 * (H - 2 * m);
       let g = '<rect x="'.concat(m, '" y="').concat(m, '" width="').concat(W - 2 * m, '" height="').concat(H - 2 * m, '" fill="#fbfaf6" stroke="#999"/><line x1="').concat(W / 2, '" y1="').concat(m, '" x2="').concat(W / 2, '" y2="').concat(H - m, '" stroke="#ddd"/><line x1="').concat(m, '" y1="').concat(H / 2, '" x2="').concat(W - m, '" y2="').concat(H / 2, '" stroke="#ddd"/>');
-      g += svgText(W / 2, H - 12, b.x[1] + " \u2192", 'text-anchor="middle" font-size="16" fill="#444"') + svgText(16, H / 2, b.y[1] + " \u2192", 'text-anchor="middle" font-size="16" fill="#444" transform="rotate(-90 16 ' + H / 2 + ')"');
+      g += svgText(W / 2, H - 12, b.x[1] + " →", 'text-anchor="middle" font-size="16" fill="#444"') + svgText(16, H / 2, b.y[1] + " →", 'text-anchor="middle" font-size="16" fill="#444" transform="rotate(-90 16 ' + H / 2 + ')"');
       L.forEach((it) => {
         var _a, _b;
         const x = X((_a = it[b.x[0]]) != null ? _a : 5), y = Y((_b = it[b.y[0]]) != null ? _b : 5);
         g += '<circle cx="'.concat(x, '" cy="').concat(y, '" r="9" style="fill:var(--cut)"/>') + svgText(x + 12, y + 5, it.title || "", 'font-size="17" fill="#1e2a2c"');
       });
-      return '<svg viewBox="0 0 '.concat(W, " ").concat(H, '" role="img" aria-label="').concat(esc(b.x[1]), "\u8207").concat(esc(b.y[1]), '\u5730\u5716">').concat(g, "</svg>");
+      return '<svg viewBox="0 0 '.concat(W, " ").concat(H, '" role="img" aria-label="').concat(esc(b.x[1]), "與").concat(esc(b.y[1]), '地圖">').concat(g, "</svg>");
     },
     relmap(b) {
       const L = items(b.src), W = 600, H = 440, cx = W / 2, cy = H / 2, R = 165;
-      const col = { \u6B63\u9762: "#2f7d5b", \u8CA0\u9762: "#c8432b", \u8907\u96DC: "#c9831a" };
+      const col = { 正面: "#2f7d5b", 負面: "#c8432b", 複雜: "#c9831a" };
       let g = "";
       L.forEach((it, i) => {
         const a = -Math.PI / 2 + i * 2 * Math.PI / Math.max(L.length, 1), x = cx + R * Math.cos(a), y = cy + R * Math.sin(a), lv = +it.lv || 3;
-        g += '<line x1="'.concat(cx, '" y1="').concat(cy, '" x2="').concat(x, '" y2="').concat(y, '" stroke="').concat(col[it.tone] || "#999", '" stroke-width="').concat(lv * 2, '" ').concat(it.tone === "\u8907\u96DC" ? 'stroke-dasharray="10 6"' : "", "/>");
+        g += '<line x1="'.concat(cx, '" y1="').concat(cy, '" x2="').concat(x, '" y2="').concat(y, '" stroke="').concat(col[it.tone] || "#999", '" stroke-width="').concat(lv * 2, '" ').concat(it.tone === "複雜" ? 'stroke-dasharray="10 6"' : "", "/>");
       });
       L.forEach((it, i) => {
         const a = -Math.PI / 2 + i * 2 * Math.PI / Math.max(L.length, 1), x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
         g += '<rect x="'.concat(x - 62, '" y="').concat(y - 30, '" width="124" height="60" rx="8" fill="#fff" stroke="').concat(col[it.tone] || "#999", '" stroke-width="2"/>') + svgText(x, y - 5, (it.title || "").slice(0, 8), 'text-anchor="middle" font-size="17" font-weight="700" fill="#1e2a2c"') + svgText(x, y + 18, (it.rel || "").slice(0, 8), 'text-anchor="middle" font-size="14" fill="#555"');
       });
       g += '<circle cx="'.concat(cx, '" cy="').concat(cy, '" r="46" fill="#1d3a40"/>') + svgText(cx, cy + 7, b.center, 'text-anchor="middle" font-size="20" font-weight="700" fill="#fff"');
-      g += svgText(10, H - 12, "\u7DDA\u689D\uFF1A\u7DA0\uFF1D\u6B63\u9762\u3000\u7D05\uFF1D\u8CA0\u9762\u3000\u6A58\u865B\u7DDA\uFF1D\u8907\u96DC\u3000\u7C97\u7D30\uFF1D\u5F71\u97FF\u5927\u5C0F", 'font-size="14" fill="#555"');
-      return '<svg viewBox="0 0 '.concat(W, " ").concat(H, '" role="img" aria-label="\u4EBA\u7269\u95DC\u4FC2\u5716">').concat(g, "</svg>");
+      g += svgText(10, H - 12, "線條：綠＝正面　紅＝負面　橘虛線＝複雜　粗細＝影響大小", 'font-size="14" fill="#555"');
+      return '<svg viewBox="0 0 '.concat(W, " ").concat(H, '" role="img" aria-label="人物關係圖">').concat(g, "</svg>");
     },
     bars(b) {
       const L = items(b.src).filter((it) => len(it.title)), W = 600, rowH = 24, lab = 110;
@@ -1238,8 +1238,8 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
         });
         y += 8;
       });
-      if (!L.length) return '<p class="note">\u5148\u5728\u4E0A\u4E00\u6B65\u65B0\u589E\u52D5\u7269\u8CC7\u6599\u5361\u3002</p>';
-      return '<svg viewBox="0 0 '.concat(W, " ").concat(y, '" role="img" aria-label="\u52D5\u7269\u8996\u89BA\u6BD4\u8F03\u5716">').concat(g, "</svg>");
+      if (!L.length) return '<p class="note">先在上一步新增動物資料卡。</p>';
+      return '<svg viewBox="0 0 '.concat(W, " ").concat(y, '" role="img" aria-label="動物視覺比較圖">').concat(g, "</svg>");
     }
   };
   async function submit(n) {
@@ -1249,8 +1249,8 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
       if (m) m.textContent = t;
     };
     if (data.pv) {
-      msg("\u{1F440} \u9810\u89BD\u6A21\u5F0F\u4E0D\u6703\u9001\u51FA\u3002\u5B78\u751F\u8ACB\u5230\u672C\u66F8\u9996\u9801\u586B\u73ED\u7D1A\u3001\u5EA7\u865F\u3001\u59D3\u540D\u5F8C\u4F5C\u7B54\u3002");
-      toast2("\u9810\u89BD\u6A21\u5F0F\u4E0D\u6703\u9001\u51FA");
+      msg("👀 預覽模式不會送出。學生請到本書首頁填班級、座號、姓名後作答。");
+      toast2("預覽模式不會送出");
       return;
     }
     for (const [si, step] of st.steps.entries()) for (const b of step.b) {
@@ -1276,7 +1276,7 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
       save2(true);
       ui.step[n] = thin[0][1];
       render2();
-      toast2("\u6709 ".concat(thin.length, " \u984C\u53EF\u4EE5\u60F3\u5F97\u66F4\u6DF1\u4E00\u9EDE\uFF0C\u770B\u770B\u{1F4A1}\u63D0\u793A\u518D\u6539\u6539\uFF1B\u60F3\u597D\u4E86\u518D\u6309\u4E00\u6B21\u9001\u51FA"), 5200);
+      toast2("有 ".concat(thin.length, " 題可以想得更深一點，看看💡提示再改改；想好了再按一次送出"), 5200);
       const el = document.querySelector('[data-k="a.'.concat(thin[0][0].k, '"]'));
       el && el.scrollIntoView({ block: "center" });
       return;
@@ -1284,15 +1284,15 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
     data.done[n] = Date.now();
     save2(true);
     render2();
-    msg("\u9001\u51FA\u4E2D\u2026");
+    msg("送出中…");
     const ok = await push2();
     if (ok) {
-      msg("\u{1F389} \u5DF2\u9001\u51FA\uFF01\u7B2C ".concat(n, " \u7AD9\u5B8C\u6210\uFF08").concat(hm(data.done[n]), "\uFF09").concat(useCloud() ? "\uFF0C\u5DF2\u5B58\u5230\u96F2\u7AEF" : "\uFF0C\u7D00\u9304\u4FDD\u5B58\u5728\u9019\u53F0\u96FB\u8166", "\u3002"));
-      toast2("\u{1F389} \u5DF2\u9001\u51FA\uFF01");
-    } else msg("\u9001\u51FA\u5931\u6557\uFF1A\u66AB\u6642\u9023\u4E0D\u5230\u96F2\u7AEF\uFF0C\u8ACB\u518D\u6309\u4E00\u6B21\u300C\u9001\u51FA\u300D\uFF08\u9019\u53F0\u96FB\u8166\u4ECD\u6709\u5B58\uFF09");
+      msg("🎉 已送出！第 ".concat(n, " 站完成（").concat(hm(data.done[n]), "）").concat(useCloud() ? "，已存到雲端" : "，紀錄保存在這台電腦", "。"));
+      toast2("🎉 已送出！");
+    } else msg("送出失敗：暫時連不到雲端，請再按一次「送出」（這台電腦仍有存）");
   }
   let full = false, newpage = false;
-  const ans = (v) => len(v) ? '<div class="ans">'.concat(esc(v), "</div>") : '<div class="ans e">\uFF08\u672A\u586B\u5BEB\uFF09</div>';
+  const ans = (v) => len(v) ? '<div class="ans">'.concat(esc(v), "</div>") : '<div class="ans e">（未填寫）</div>';
   const go = (r) => {
     location.hash = r;
   };
@@ -1301,17 +1301,17 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
     const cls = $("#cls").value.trim(), sr = $("#seat").value.trim(), name = $("#nm").value.trim();
     const seat = /^\d{1,2}$/.test(sr) ? String(+sr) : "";
     if (!cls) {
-      toast2("\u8ACB\u586B\u73ED\u7D1A");
+      toast2("請填班級");
       $("#cls").focus();
       return false;
     }
     if (!seat || +seat < 1 || +seat > 60) {
-      toast2("\u5EA7\u865F\u8ACB\u586B 1\uFF5E60 \u7684\u6578\u5B57");
+      toast2("座號請填 1～60 的數字");
       $("#seat").focus();
       return false;
     }
     if (!name) {
-      toast2("\u8ACB\u586B\u59D3\u540D");
+      toast2("請填姓名");
       $("#nm").focus();
       return false;
     }
@@ -1359,7 +1359,7 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
       data = null;
       go(B.id);
       render2();
-      toast2("\u5DF2\u767B\u51FA");
+      toast2("已登出");
     },
     step(e) {
       ui.step[curN()] = +e.dataset.i;
@@ -1401,7 +1401,7 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
     },
     cDel(e) {
       const k = e.dataset.k, i = +e.dataset.i;
-      ask2("\u522A\u9664\u9019\u4E00\u5F35\uFF1F", "\u522A\u9664\u5F8C\u7121\u6CD5\u5FA9\u539F\u3002", "\u522A\u9664", () => {
+      ask2("刪除這一張？", "刪除後無法復原。", "刪除", () => {
         data.a[k].splice(i, 1);
         save2();
         render2();
@@ -1426,7 +1426,7 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
       const d = data.a[k];
       const q = b.qs[(d.rev || 1) - 1][0];
       if (!len(d[q])) {
-        toast2("\u5148\u5BEB\u4E0B\u9019\u4E00\u984C\u7684\u60F3\u6CD5\uFF0C\u518D\u770B\u4E0B\u4E00\u984C");
+        toast2("先寫下這一題的想法，再看下一題");
         return;
       }
       d.rev = (d.rev || 1) + 1;
@@ -1453,7 +1453,7 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
         if (!s) {
           clearInterval(timer);
           timer = null;
-          toast2("\u23F0 \u6642\u9593\u5230\uFF01\u6574\u7406\u4E00\u4E0B\u4F60\u7684\u7B54\u6848", 5e3);
+          toast2("⏰ 時間到！整理一下你的答案", 5e3);
           render2();
         }
       }, 500);
@@ -1473,7 +1473,7 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
       } catch (x) {
       }
       const p = $("#printnote");
-      if (p) p.textContent = "\u82E5\u6C92\u6709\u8DF3\u51FA\u5217\u5370\u8996\u7A97\uFF0C\u8ACB\u6309 Ctrl+P\uFF08Mac\uFF1A\u2318+P\uFF09\u3002";
+      if (p) p.textContent = "若沒有跳出列印視窗，請按 Ctrl+P（Mac：⌘+P）。";
     }
   };
   document.addEventListener("click", (e) => {
