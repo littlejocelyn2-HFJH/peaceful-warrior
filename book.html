@@ -1114,15 +1114,19 @@ body.theme-hd{--night:#6ccbe0;--cream:#ffffff;--paper:#ffffff;--cut:#f08f6f;--in
   let data = null, B = null, ui = { step: {}, open: {} }, savedAt = 0, cloudAt = 0, cloudErr = false, cloudOff = false, dirty = false, pushing = null, saveT = null, timer = null;
   const keyOf = (c, s) => c + "|" + s;
   const dkey = () => "bk:" + B.id + ":" + keyOf(data.cls, data.seat);
-  async function call(action, body, ms = 12e3) {
-    const c = new AbortController();
-    const t = setTimeout(() => c.abort(), ms);
-    try {
-      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action }, body)), signal: c.signal });
-      return await r.json();
-    } finally {
-      clearTimeout(t);
-    }
+  function call(action, body, ms = 15e3) {
+    const payload = JSON.stringify(Object.assign({ action }, body));
+    const once = () => new Promise((res, rej) => {
+      const x = new XMLHttpRequest();
+      x.open("POST", API, true);
+      x.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+      x.timeout = ms;
+      x.onload = () => { try { res(JSON.parse(x.responseText)); } catch (e) { rej(new Error("notjson")); } };
+      x.onerror = () => rej(new Error("network"));
+      x.ontimeout = () => rej(new Error("timeout"));
+      x.send(payload);
+    });
+    return once().catch(() => once());
   }
   const useCloud = () => API && !cloudOff;
   setInterval(() => {

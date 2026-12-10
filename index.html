@@ -480,7 +480,7 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
       const d = i ? id2 && LS.get("bk:" + b[0] + ":" + id2.cls + "|" + id2.seat) : data;
       const n = d && d.name === (id2 || {}).name ? Object.keys(d.done || {}).length : 0;
       const tot = i ? 5 : 6;
-      return '<a class="bk '.concat(i ? "" : "cur", '" href="').concat(i ? "book.html?v=9#" + b[0] : "#", '" ').concat(i ? "" : 'data-go=""', '><span class="no">').concat(b[1], "</span><b>").concat(b[2], "</b><span>").concat(b[3], '</span><span class="pr">').concat(i ? "" : "目前在這本・").concat(n ? "已完成 ".concat(n, " / ").concat(tot, " 站") : "尚未開始", '</span><i style="width:').concat(n / tot * 100, '%"></i></a>');
+      return '<a class="bk '.concat(i ? "" : "cur", '" href="').concat(i ? "book.html?v=10#" + b[0] : "#", '" ').concat(i ? "" : 'data-go=""', '><span class="no">').concat(b[1], "</span><b>").concat(b[2], "</b><span>").concat(b[3], '</span><span class="pr">').concat(i ? "" : "目前在這本・").concat(n ? "已完成 ".concat(n, " / ").concat(tot, " 站") : "尚未開始", '</span><i style="width:').concat(n / tot * 100, '%"></i></a>');
     }).join(""), '</div></section>\n <section class="map"><h2>第一冊｜六站任務地圖</h2><p class="sub">建議依序完成；每一站都可以隨時回來修改。</p><div class="stations">').concat([1, 2, 3, 4, 5, 6].map((n) => {
       const dn = data && data.done[n];
       return '<button class="st" data-go="s'.concat(n, '">').concat(poster2(SINFO[n][0], tagT2([["站別", "第" + "一二三四五六"[n - 1] + "站"], ["任務", SINFO[n][1]]], "right:4%;bottom:6%"), 40, 40), '<span class="cap"><span class="no">第 ').concat(n, ' 站</span><span class="nm">').concat(SINFO[n][1], '</span><span class="stat ').concat(dn ? "done" : "", '">').concat(dn ? "✅ 已送出 " + dt(dn) : SINFO[n][2], "</span></span></button>");
@@ -779,15 +779,19 @@ textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-colo
   const keyOf = (c, s) => c + "|" + s;
   const CL = (c) => /^\d+$/.test(String(c)) ? c + " 班" : String(c);
   const who = (d) => d ? "".concat(CL(d.cls), " ").concat(d.seat, " 號 ").concat(d.name) : "";
-  async function call(action, body, ms = 12e3) {
-    const c = new AbortController();
-    const t = setTimeout(() => c.abort(), ms);
-    try {
-      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action }, body)), signal: c.signal });
-      return await r.json();
-    } finally {
-      clearTimeout(t);
-    }
+  function call(action, body, ms = 15e3) {
+    const payload = JSON.stringify(Object.assign({ action }, body));
+    const once = () => new Promise((res, rej) => {
+      const x = new XMLHttpRequest();
+      x.open("POST", API, true);
+      x.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+      x.timeout = ms;
+      x.onload = () => { try { res(JSON.parse(x.responseText)); } catch (e) { rej(new Error("notjson")); } };
+      x.onerror = () => rej(new Error("network"));
+      x.ontimeout = () => rej(new Error("timeout"));
+      x.send(payload);
+    });
+    return once().catch(() => once());
   }
   setInterval(() => {
     if (dirty) push2();
