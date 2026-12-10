@@ -7,6 +7,7 @@
 // ★ 教師密碼：請改成 10 字以上、英數混合（維持 change-me 時一律無法登入）
 const PASSWORD = 'change-me';
 
+// 第一冊 key＝班級|座號；第二～六冊 key＝#書籍代碼|班級|座號（同一個工作表，互不覆蓋）
 const DATA_SHEET = '雲端進度';
 const VIEW_SHEET = '老師看';
 const CHUNK = 45000, MAX_CHUNKS = 40, FIRST = 7; // 第 7 欄起放 JSON 分段
@@ -30,29 +31,30 @@ const ACT = {
   load(b) {
     const id = ident(b); if (id.error) return id;
     const sh = sheet(), row = findRow(sh, id.key);
-    if (!row) return { ok: true, data: null };
-    if (rowName(sh, row) !== id.name) return { ok: false, error: 'name' };
-    return { ok: true, data: readData(sh, row) };
+    if (!row) return { ok: true, v: 2, data: null };
+    if (rowName(sh, row) !== id.name) return { ok: false, v: 2, error: 'name' };
+    return { ok: true, v: 2, data: readData(sh, row) };
   },
 
   // 自動存檔：姓名要相符；雲端版本比較新時不覆蓋，回傳雲端版本
   save(b) {
     const id = ident(b); if (id.error) return id;
     const d = b.data || {};
-    if (d.name !== id.name || String(d.cls) !== id.cls || String(d.seat) !== id.seat) return { ok: false, error: 'mismatch' };
+    if (d.name !== id.name || String(d.cls) !== id.cls || String(d.seat) !== id.seat) return { ok: false, v: 2, error: 'mismatch' };
+    if (id.book && d.book !== id.book) return { ok: false, v: 2, error: 'mismatch' };
     const sh = sheet();
     let row = findRow(sh, id.key);
     if (row) {
-      if (rowName(sh, row) !== id.name) return { ok: false, error: 'name' };
+      if (rowName(sh, row) !== id.name) return { ok: false, v: 2, error: 'name' };
       const storedUpd = Number(sh.getRange(row, 5).getValue()) || 0;
-      if (storedUpd > (Number(d.upd) || 0)) return { ok: false, stale: true, data: readData(sh, row) };
+      if (storedUpd > (Number(d.upd) || 0)) return { ok: false, v: 2, stale: true, data: readData(sh, row) };
     } else {
       row = sh.getLastRow() + 1;
       sh.getRange(row, 1, 1, 4).setValues([[safe(id.key), safe(id.cls), Number(id.seat), safe(id.name)]]);
     }
     writeData(sh, row, d);
-    updateView(id, d);
-    return { ok: true, upd: d.upd };
+    if (!id.book) updateView(id, d);
+    return { ok: true, v: 2, upd: d.upd };
   },
 
   // 老師：讀取全部學生
@@ -61,7 +63,7 @@ const ACT = {
     const sh = sheet(), last = sh.getLastRow(), list = [];
     for (let r = 2; r <= last; r++) {
       const key = unsafe(sh.getRange(r, 1).getValue());
-      if (key) list.push({ key: key, data: readData(sh, r) });
+      if (key && key.charAt(0) !== '#') list.push({ key: key, data: readData(sh, r) });  // 只回傳第一冊
     }
     return { ok: true, students: list };
   },
@@ -88,7 +90,10 @@ function ident(b) {
   if (!cls || cls.length > 10) return { ok: false, error: '班級不正確' };
   if (!/^\d{1,2}$/.test(seat) || +seat < 1 || +seat > 60) return { ok: false, error: '座號要 1～60' };
   if (!name || name.length > 20) return { ok: false, error: '姓名不正確' };
-  return { cls: cls, seat: String(+seat), name: name, key: cls + '|' + (+seat) };
+  const book = String(b.book || '');
+  if (book && !/^[a-z]{2}$/.test(book)) return { ok: false, error: '書籍代碼不正確' };
+  // 第一冊沿用原本的 key；第二～六冊加上書籍代碼，資料互不影響
+  return { cls: cls, seat: String(+seat), name: name, book: book, key: (book ? '#' + book + '|' : '') + cls + '|' + (+seat) };
 }
 function sheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();

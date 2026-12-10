@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知識王閱讀思維訓練室｜書櫃</title>
+<meta name="claude:search" content="知識王閱讀思維訓練室的第二到第六冊閱讀任務：動物農莊、泡泡紙男孩、貝多芬、動物眼中的世界、大醫院小醫師。每本書有不同的互動思考任務與可列印的精簡閱讀筆記。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 與第一冊同一套視覺：深藍綠夜色、米白紙面、橘黃重點、朱紅剪紙 */
+:root{--night:#0f2c31;--night3:#1f525a;--cream:#f3ead8;--paper:#fbfaf6;--line:#e7e3da;--ink:#1e2a2c;--mute:#5d6b6d;--amber:#e5a02e;--amber2:#c9831a;--cut:#c8432b;--seal:#1d3a40;--gray:#f4f2ed;--bd:#d3cec3;--ok:#2f7d5b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ink);font:22px/1.7 "Noto Serif TC","Songti TC","PMingLiU",serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sans{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.top{position:sticky;top:0;z-index:30;background:var(--night);border-bottom:1px solid #2a5a62;display:flex;align-items:center;gap:14px;padding:10px max(3vw,14px);flex-wrap:wrap}
+.brand{color:var(--cream);text-decoration:none;font-weight:900;font-size:24px;display:flex;align-items:center;gap:10px}
+.brand .dot{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--amber);display:grid;place-items:center;font-size:15px;color:var(--amber)}
+.who{margin-left:auto;color:#cfe0dc;font-size:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.who b{color:var(--amber)}
+.tbtn{background:transparent;border:1.5px solid #4c7f86;color:var(--cream);border-radius:999px;padding:6px 16px;font-size:18px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.tbtn:hover{border-color:var(--amber);color:var(--amber)}
+@media(max-width:600px){.top{position:static}.brand{font-size:20px}}
+main{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(3vw,14px) 80px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;padding:12px 22px;font-size:22px;cursor:pointer;border:1.5px solid var(--bd);background:#fff;min-height:52px;font-weight:600;color:var(--ink);text-decoration:none}
+.btn.pri{background:var(--cut);border-color:var(--cut);color:#fff}.btn.amb{background:var(--amber);border-color:var(--amber);color:#2a1a00}.btn.big{font-size:26px;min-height:64px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.tbtn:focus-visible,.chip:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.note{font-size:18px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main id="app"><p style="color:#cfe0dc">載入中…</p></main>
+<div id="toast" class="sans" role="status" aria-live="polite"></div>
+<div id="modal"></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,54px);align-items:center;color:var(--cream)}
+.hero h1{font-size:clamp(32px,4.6vw,48px);line-height:1.15;margin:0 0 10px;font-weight:900;text-wrap:balance}
+.vol{display:inline-block;color:var(--amber);font-size:22px;border-bottom:2px solid var(--amber);margin-bottom:12px}
+.mission{font-size:clamp(24px,3vw,30px);font-weight:600;margin:0}
+.core{color:#cfe0dc;font-size:20px;margin:6px 0 20px}
+.namebox{background:var(--cream);color:var(--ink);border-radius:10px;padding:20px 22px;box-shadow:0 10px 0 #0a2125}
+.idrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1.4fr);gap:10px}
+.idrow label{font-size:20px;font-weight:600}
+.idrow input{display:block;width:100%;margin-top:4px;background:var(--gray);border:1px solid var(--bd);border-radius:4px;padding:10px 12px;font-size:23px}
+.welcome{font-size:20px;color:var(--mute);margin-top:8px}
+.lastpin{background:#fff4dc;border:1px dashed var(--amber2);border-radius:6px;padding:8px 12px;font-size:19px;margin-top:12px}
+.bigbtns{display:grid;gap:12px;margin-top:16px}.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.minilinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:18px}.minilinks button,.minilinks a{background:none;border:0;color:var(--night3);text-decoration:underline;cursor:pointer;padding:6px 0;font-size:18px}
+.poster{position:relative;background:var(--cream);border-radius:4px;aspect-ratio:1/1.05;overflow:hidden}
+.poster svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;color:#222;background:#fffdf7;border:1.5px solid #2a2a2a;font:15px/1.35 "Noto Sans TC",sans-serif;border-collapse:collapse;transform:rotate(-7deg);box-shadow:2px 3px 0 rgba(0,0,0,.08)}
+.tag td{border:1px solid #2a2a2a;padding:3px 8px;white-space:nowrap}.tag td:first-child{font-weight:700;letter-spacing:.2em}
+.map h2{color:var(--cream);font-size:31px;margin:46px 0 6px}.map p.sub{color:#cfe0dc;margin:0 0 20px;font-size:20px}
+.stations{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.st{background:var(--cream);border-radius:6px;cursor:pointer;border:0;padding:0;text-align:left;display:flex;flex-direction:column;overflow:hidden}
+.st .poster{aspect-ratio:1.2/1;border-radius:0}.st .cap{padding:10px 14px 14px;border-top:1px dashed #cdbf9f}
+.st .no{font-size:17px;color:var(--cut);font-weight:700}.st .nm{font-size:22px;font-weight:900;display:block;line-height:1.3}
+.st .stat{font-size:16px;color:var(--mute)}.st .stat.done{color:var(--ok);font-weight:700}
+@media(max-width:1000px){.stations{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero .poster{max-width:440px;margin:0 auto;width:100%}.stations{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.stations{grid-template-columns:1fr}.idrow{grid-template-columns:1fr 1fr}.idrow label:last-child{grid-column:1/-1}}
+</style>
+
+<style>
+.sheet{background:var(--paper);border-radius:4px;box-shadow:0 12px 0 #0a2125;overflow:hidden}
+.shead{display:grid;grid-template-columns:130px minmax(0,1fr);gap:20px;align-items:center;background:var(--cream);padding:14px 24px;border-bottom:2px solid #2a2a2a}
+.shead .poster{aspect-ratio:1/1}.shead .no{color:var(--cut);font-weight:700;font-size:20px}.shead h2{margin:0;font-size:32px;line-height:1.2}.shead .goal{font-size:19px;color:var(--mute);margin:4px 0 0}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.steps button{border:1.5px solid #2a2a2a;background:#fff;border-radius:999px;font-size:17px;padding:2px 12px;cursor:pointer;min-height:36px}.steps button.cur{background:#2a2a2a;color:#fff}
+.paper{background:var(--paper) repeating-linear-gradient(to bottom,transparent 0 44px,var(--line) 44px 45px);background-attachment:local;padding:26px clamp(16px,3.5vw,44px) 34px}
+.paper h3{display:inline-block;background:var(--paper);font-size:30px;font-weight:900;margin:0 0 10px;padding-right:12px}
+.lead{font-size:21px;margin:0 0 14px;background:var(--paper)}
+.blk{border-left:4px solid #cfcac0;padding:4px 0 4px 18px;margin:18px 0 22px}
+.blk.plain{border:0;padding:0}
+.qt{font-weight:700;margin-bottom:6px}.qh{font-size:25px;font-weight:900;margin:26px 0 4px;background:var(--paper);display:inline-block}
+.fld{display:block;margin:8px 0}.fld .lab{display:block;font-size:19px;font-weight:600;color:#3b4a4c;margin-bottom:4px}
+textarea,input[type=text],input[type=date],select{width:100%;background:var(--gray);border:1px solid var(--bd);border-radius:4px;padding:10px 14px;font-size:22px;line-height:1.6}
+textarea{resize:vertical;min-height:80px}
+textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-color:var(--cut)}
+.pg{display:flex;align-items:center;gap:8px;font-size:19px;margin-top:6px}.pg input{width:150px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--gray);border:1px solid var(--bd);border-radius:4px;padding:6px 14px;font-size:20px;cursor:pointer;min-height:44px}.chip.on{background:var(--cut);border-color:var(--cut);color:#fff}
+.hint{background:#fff4dc;border-left:4px solid var(--amber);padding:8px 12px;margin-top:6px;font-size:19px}
+.scale{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:19px;margin:6px 0}.scale input{flex:1 1 180px;accent-color:var(--cut);height:30px}.scale b{min-width:1.5em;text-align:center}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:18px clamp(16px,3.5vw,44px);border-top:1px solid var(--line);background:var(--paper)}
+.savestat{font-size:18px;color:var(--mute)}
+.submitzone{text-align:center;padding:24px 12px 8px;border-top:2px dashed var(--bd);margin-top:26px}.submitzone .how{font-size:18px;color:var(--mute);margin-bottom:12px}.submitzone .msg{margin-top:12px;font-size:20px;font-weight:700}
+.donebar{background:#e3f1e9;border:1.5px solid var(--ok);color:#1d5a40;border-radius:6px;padding:10px 14px;font-size:20px;margin-bottom:16px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);background:#1e2a2c;color:#fff;padding:12px 22px;border-radius:8px;font-size:19px;z-index:60;transition:transform .25s;max-width:92vw;visibility:hidden}
+#toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+.mbg{position:fixed;inset:0;background:rgba(5,20,23,.6);display:grid;place-items:center;z-index:70;padding:16px}
+.mbox{background:var(--paper);border-radius:8px;padding:22px 24px;max-width:560px;width:100%}.mbox h4{margin:0 0 8px;font-size:26px}.mbox .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+@media(max-width:700px){.shead{grid-template-columns:80px minmax(0,1fr);padding:12px 14px}.shead h2{font-size:26px}.row2{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* 卡片、時間線、冰山、矩陣、圖 */
+.cards{display:grid;gap:14px;margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:12px 16px;position:relative}
+.card .ch{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.card .ch b{font-size:23px}
+.card .tools{margin-left:auto;display:flex;gap:6px}
+.mini{background:#fff;border:1px solid var(--bd);border-radius:4px;font-size:17px;padding:2px 10px;cursor:pointer;min-height:38px}
+.card .sum{font-size:19px;color:#3b4a4c;margin-top:4px;white-space:pre-wrap}
+.card.ok{border-left:6px solid var(--ok)}
+.tl{position:relative;margin:10px 0 12px 14px;padding-left:28px;border-left:3px solid #2a2a2a}
+.tl .card::before{content:"";position:absolute;left:-39px;top:18px;width:18px;height:18px;border-radius:50%;background:var(--cut);border:3px solid var(--paper)}
+.card.ice{background:linear-gradient(#fff 0 46%,#dcecf0 46% 100%);border-color:#9fc3cc}
+.card.ice .waterline{font-size:15px;color:#3d7884;border-top:2px dashed #3d7884;margin:8px 0;padding-top:2px}
+.mx{width:100%;border-collapse:collapse;font-size:19px}.mx th,.mx td{border:1px solid var(--bd);padding:6px;vertical-align:top}.mx th{background:var(--cream);text-align:left}
+.mx textarea{min-height:70px;font-size:19px;padding:6px 8px}
+@media(max-width:700px){.mx thead{display:none}.mx tr{display:block;margin-bottom:10px}.mx td,.mx th{display:block;border:0}.mx td::before{content:attr(data-l);display:block;font-size:16px;font-weight:700;color:var(--mute)}}
+.figbox{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:6px;margin:10px 0}.figbox svg{width:100%;height:auto;display:block}
+.sliders{display:grid;gap:4px;margin:10px 0}.sliders .sr{display:grid;grid-template-columns:7em minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;font-size:19px}
+.sliders .sr input{accent-color:var(--cut)}
+@media(max-width:600px){.sliders .sr{grid-template-columns:1fr}}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr);align-items:center;gap:6px}.flow .ar{font-size:28px;text-align:center;color:var(--cut)}
+@media(max-width:800px){.flow{grid-template-columns:1fr}.flow .ar{transform:rotate(90deg)}}
+.zones{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0}.zones .z{flex:1 1 160px;background:var(--cream);border:2px solid #2a2a2a;padding:10px;font-size:19px}.zones .z b{display:block;color:var(--cut)}.zones .door{align-self:center;font-size:17px;color:var(--mute)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}.bins div{background:var(--cream);border-radius:6px;padding:8px 12px;font-size:19px;min-height:70px}.bins b{display:block;font-size:18px;color:var(--cut)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.two>div{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:10px 14px;font-size:19px}.two h4{margin:0 0 6px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+.story{background:var(--cream);border-radius:6px;padding:12px 16px;font-size:21px;margin-bottom:10px}
+.timer{display:inline-flex;gap:10px;align-items:center;font-size:20px;margin:6px 0 10px}.timer b{font-size:28px;font-variant-numeric:tabular-nums;color:var(--cut)}
+.emo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:19px;margin:6px 0}.emo span{background:var(--cream);border-radius:4px;padding:2px 8px}.emo .ar{background:none;color:var(--cut)}
+.tally div{display:grid;grid-template-columns:10em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:19px;margin:4px 0}.tally i{display:block;height:18px;background:var(--cut);border-radius:3px}
+</style>
+
+<style>
+.notesctl{background:var(--paper);border-radius:6px;padding:18px 22px;margin-bottom:18px}
+.doc{background:#fff;color:#111;max-width:820px;margin:0 auto;padding:44px 52px;font-size:16px;line-height:1.7;box-shadow:0 12px 0 #0a2125}
+.doc .cover{text-align:center;padding:70px 0 50px;border:2px solid #111;margin-bottom:24px}
+.doc .cover .k{font-size:16px;letter-spacing:.3em}.doc .cover h1{font-size:30px;margin:18px 0 6px}.doc .cover .m{font-size:20px}
+.doc .cover table{margin:30px auto 0;border-collapse:collapse;font-size:17px}.doc .cover td{border:1px solid #111;padding:5px 16px}
+.doc h2{font-size:22px;border-bottom:2px solid #111;padding-bottom:3px;margin:26px 0 10px;break-after:avoid}
+.doc h3{font-size:17px;margin:12px 0 3px;break-after:avoid}
+.doc .blk2{break-inside:avoid;margin:0 0 8px}
+.doc .ans{white-space:pre-wrap;border-left:3px solid #999;padding-left:10px}.doc .ans.e{color:#999}
+.doc table.t{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 10px}
+.doc table.t th,.doc table.t td{border:1px solid #444;padding:4px 6px;vertical-align:top;text-align:left;white-space:pre-wrap}
+.doc table.t th{background:#eee}.doc table.t tr{break-inside:avoid}
+.doc .pgref{font-size:13px;color:#444}.doc svg{max-width:100%;height:auto;break-inside:avoid}
+.doc.newpage section.ch{break-before:page}
+@media(max-width:700px){.doc{padding:22px 16px}}
+@page{size:A4 portrait;margin:15mm 14mm}
+@media print{body{background:#fff!important;font-size:12pt}.top,.notesctl,.noprint,#toast,#modal,#app>*:not(.printarea){display:none!important}main{padding:0;max-width:none}.doc{box-shadow:none;padding:0;max-width:none;font-size:11pt}.doc .cover{break-after:page;padding:50mm 0 30mm}.doc table.t{font-size:10pt}.doc table.t th{background:#fff}}
+</style>
+
+<script src="config.js?v=3"></script>
+<script>
+{
+/* ---------- 工具 ---------- */
+const P='pw1:';
+const LS={get(k){try{return JSON.parse(localStorage.getItem(P+k))}catch(e){return null}},set(k,v){try{localStorage.setItem(P+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(P+k)}catch(e){}}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const ymd=t=>{const d=t?new Date(t):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dt=t=>t?ymd(t).slice(5).replace('-','/')+' '+hm(t):'—';
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+function setP(o,p,v){const ks=p.split('.');let a=o;for(let i=0;i<ks.length-1;i++){if(a[ks[i]]==null)a[ks[i]]=/^\d+$/.test(ks[i+1])?[]:{};a=a[ks[i]]}a[ks[ks.length-1]]=v}
+const uid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const len=s=>String(Array.isArray(s)?s.join(''):s||'').replace(/\s/g,'').length;
+const CL=c=>/^\d+$/.test(String(c))?c+' 班':String(c);
+const who=d=>d?`${CL(d.cls)} ${d.seat} 號 ${d.name}`:'';
+const CN='一二三四五六七八九十';
+function toast(m,ms=2800){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms)}
+function ask(title,body,okText,cb){$('#modal').innerHTML=`<div class="mbg"><div class="mbox" role="dialog" aria-modal="true"><h4>${title}</h4><div>${body}</div><div class="acts"><button class="btn" data-m="no">取消</button><button class="btn pri" data-m="ok">${okText}</button></div></div></div>`;
+ $('#modal').onclick=e=>{const m=e.target.dataset.m;if(!m&&!e.target.classList.contains('mbg'))return;$('#modal').innerHTML='';if(m==='ok')cb()}}
+function loading(on){const m=$('#modal');m.onclick=null;m.innerHTML=on?'<div class="mbg"><div class="mbox" style="text-align:center"><h4>☁️ 正在從雲端載入進度…</h4><p class="note">請稍等幾秒</p></div></div>':'';$('#app').inert=!!on}
+
+/* ---------- 剪紙插圖 ---------- */
+const C='#c8432b',PA='#f3ead8',INK='#1d3a40';
+const seal=(x,y)=>`<g transform="translate(${x} ${y}) rotate(-14)"><circle r="25" fill="${PA}" stroke="${INK}" stroke-width="3"/><circle r="20.5" fill="none" stroke="${INK}" stroke-width="1.2"/><text y="-2" text-anchor="middle" font-size="13" font-weight="900" fill="${INK}" font-family="Noto Serif TC,serif">知識</text><text y="14" text-anchor="middle" font-size="14" font-weight="900" fill="${INK}" font-family="Noto Serif TC,serif">王</text></g>`;
+const cuts=d=>`<path d="${d}" stroke="${PA}" stroke-width="1.6" fill="none" opacity=".85"/>`;
+const ART={
+ mill:`<path d="M100 110 L140 110 L156 222 L84 222Z" fill="${C}"/><path d="M112 190 h16 v32 h-16z" fill="${PA}"/><g transform="translate(120 104)">${[0,90,180,270].map(r=>`<g transform="rotate(${r+20})"><path d="M-6 0 L-10 -88 L12 -88 L6 0Z" fill="${C}"/><path d="M-8 -30h18M-9 -50h20M-10 -70h22" stroke="${PA}" stroke-width="2"/></g>`).join('')}<circle r="9" fill="${INK}"/></g><path d="M30 226 Q120 214 214 226" stroke="${C}" stroke-width="6" fill="none"/>${cuts('M110 130 L104 200 M130 130 L136 200')}`,
+ skate:`<g fill="${PA}" stroke="${C}" stroke-width="3">${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<circle cx="${70+c*34+(r%2)*17}" cy="${46+r*30}" r="13"/>`).join('')).join('')}</g><g transform="rotate(-10 120 180)"><path d="M28 170 Q30 156 50 158 L192 158 Q212 156 214 170 Q212 186 192 184 L50 184 Q30 186 28 170Z" fill="${C}"/><circle cx="66" cy="200" r="12" fill="${INK}"/><circle cx="176" cy="200" r="12" fill="${INK}"/>${cuts('M60 166 L182 166')}</g>`,
+ metro:`<path d="M90 34 L150 34 L190 214 L50 214Z" fill="${C}"/><path d="M104 60 L136 60 L162 196 L78 196Z" fill="${PA}"/><path d="M120 190 L150 52" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M134 106 l18 4 l-4 16 l-18 -4z" fill="${INK}"/><path d="M40 214 L200 214 L206 228 L34 228Z" fill="${C}"/><path d="M188 60 v52 a10 9 0 1 1 -6 -8 v-40 l22 -6 v8z" fill="${INK}"/>`,
+ eye:`<path d="M20 126 Q120 36 220 126 Q120 216 20 126Z" fill="${C}"/><circle cx="120" cy="126" r="44" fill="${PA}"/><circle cx="120" cy="126" r="30" fill="${INK}"/><path d="M114 100 Q120 126 114 152 L126 152 Q120 126 126 100Z" fill="${PA}"/>${[0,1,2,3,4].map(i=>`<path d="M${60+i*30} ${62-Math.abs(i-2)*10} L${54+i*32} ${36-Math.abs(i-2)*12}" stroke="${C}" stroke-width="6" stroke-linecap="round"/>`).join('')}${cuts('M40 126 Q120 60 200 126')}`,
+ steth:`<path d="M80 40 C78 110 96 140 120 140 C144 140 162 110 160 40" stroke="${C}" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="80" cy="36" r="9" fill="${INK}"/><circle cx="160" cy="36" r="9" fill="${INK}"/><path d="M120 140 C120 190 150 206 176 196" stroke="${C}" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="184" cy="184" r="30" fill="${C}"/><circle cx="184" cy="184" r="16" fill="${PA}"/><path d="M40 196 h40 M60 176 v40" stroke="${INK}" stroke-width="10"/>`
+};
+const poster=(key,tag,sx=40,sy=40)=>`<div class="poster"><svg viewBox="0 0 240 250" aria-hidden="true">${ART[key]}${seal(sx,sy)}</svg>${tag||''}</div>`;
+const tagT=(rows,pos)=>`<table class="tag" style="${pos}">${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
+
+/* ---------- 題目積木 ---------- */
+const T=(k,label,o={})=>Object.assign({t:'text',k,label},o);
+const S=(k,label,o={})=>Object.assign({t:'short',k,label},o);
+const PG=(k)=>({t:'page',k});
+const CH=(k,label,opts,multi,o={})=>Object.assign({t:'chips',k,label,opts,multi:!!multi},o);
+const PICK=(k,label,src,o={})=>Object.assign({t:'pick',k,label,src},o);
+const CARDS=(k,label,item,fields,o={})=>Object.assign({t:'cards',k,label,item,fields},o);
+const F=(f,label,type,o={})=>Object.assign({f,label,type},o);
+const NOTE=h=>({t:'note',h});
+const EMO=['害怕','緊張','生氣','委屈','自卑','孤單','興奮','勇敢','罪惡感','期待','平靜','其他'];
+const CONF=['專業與人情','制度與個人','病人意願與家屬意願','學習成長與病人安全','時間與資源有限','說實話與保護','其他'];
+
+/* ---------- 五本書 ---------- */
+const BOOKS={
+af:{no:'第二冊',title:'動物農莊',mission:'動物農莊制度改革委員會',core:'從故事理解走向權力分析、制度設計與批判思考',note:'動物農莊制度改革與閱讀思考筆記',art:'mill',role:'改革委員',
+ st:[
+ {t:'農場事件調查',goal:'從革命前到革命後，建立事件時間線',steps:[
+  {t:'事件時間線',b:[NOTE('依故事順序新增事件，至少 6 個。每個事件都要寫出它<b>造成的影響</b>，並記下相關人物和頁碼。'),
+   CARDS('af_ev','農場事件','事件',[F('title','事件（自己概括）','short',{b:1}),F('phase','時期','sel',{opts:['革命前','革命','建設與分裂','權力集中','結局'],b:1}),F('who','相關人物','short',{b:1}),F('what','發生了什麼','text'),F('impact','造成的影響：誰得到什麼？誰失去什麼？','text',{b:1}),F('page','頁碼','page',{b:1})],{need:['title','impact','page'],req:6,key:1,view:'tl'})]},
+  {t:'因果鏈',b:[PICK('af_c1','前一個事件','af_ev',{req:1}),PICK('af_c2','後一個事件','af_ev',{req:1}),
+   T('af_cause','前一個事件怎麼一步步導致後一個事件？',{min:25,req:1,hint:'試著用「因為……，所以……，結果……」寫出中間的連結，至少兩個環節。'}),
+   T('af_noreturn','哪一個事件是「回不去的點」？從那之後，動物們還有機會阻止嗎？',{min:25,req:1,key:1,hint:'想一想：在那之前，動物們手上還有什麼力量？之後失去了什麼？'})]}]},
+ {t:'人物與權力分析',goal:'人物的目標、行動、影響與立場',steps:[
+  {t:'人物檔案',b:[CARDS('af_ch','人物檔案','人物',[F('title','人物','short',{b:1}),F('goal','他想要什麼？（目標）','text',{b:1}),F('act','他做了什麼？（關鍵行動）','text'),F('impact','他對農莊造成的影響','text',{b:1}),F('stand','立場','chips',{opts:['掌權者','挑戰者','執行者','支持者','旁觀者','反對者'],b:1}),F('page','頁碼','page',{b:1})],{preset:['老少校','拿破崙','雪球','斯奎拉','拳擊手','班傑明'],add:'＋ 新增其他人物',need:['goal','impact'],req:6,key:1})]},
+  {t:'權力地圖',b:[NOTE('依你的判斷，替每個人物在兩個軸上打分數，圖會即時畫出。'),{t:'map2d',k:'af_map',src:'af_ch',x:['ideal','堅持理想'],y:['power','實際權力'],key:1},
+   T('af_far','圖上距離最遠的兩個人物是誰？他們的價值觀差在哪裡？',{min:20,req:1}),
+   T('af_bb','拳擊手和班傑明都沒有掌權。他們「沒有掌權」的原因和態度有什麼不同？',{min:25,req:1,key:1,hint:'一個人相信什麼？另一個人看見什麼？他們各自做了什麼選擇？'})]},
+  {t:'雪球與拿破崙',b:[{t:'matrix',k:'af_vs',label:'雪球與拿破崙比較',rows:['取得支持的方式','對其他動物的態度','使用的工具（語言、武力、資訊…）','關鍵事件與頁碼'],cols:['雪球','拿破崙'],req:6,key:1},
+   T('af_vsq','如果最後掌權的是雪球，農莊一定會比較好嗎？說出你的理由。',{min:30,req:1,key:1,hint:'從書中雪球的實際作為找根據，也想想「權力」本身會不會改變一個人。'})]}]},
+ {t:'理想為什麼改變？',goal:'比較原本的理想與後來的現實',steps:[
+  {t:'原本的理想',b:[T('af_dream','老少校描述的理想生活是什麼樣子？用自己的話列出 2～3 點。',{req:1,key:1}),PG('af_dreampg'),T('af_dreamwhy','這個理想為什麼能讓動物們願意起來改變？',{min:15,req:1})]},
+  {t:'變化對照表',b:[{t:'matrix',k:'af_mx',label:'理想到現實的變化',rows:['規則','口號','資訊','權力'],cols:['一開始','後來變成','關鍵事件／頁碼','誰推動的？怎麼做到的？'],req:12,key:1}]},
+  {t:'理想與現實的差距',b:[PICK('af_gapev','選一個你認為最關鍵的事件','af_ev',{req:1,key:1}),
+   T('af_gap1','這個事件中，原本的理想是什麼？實際發生了什麼？',{min:25,req:1}),
+   CH('af_gapwhy','差距是怎麼產生的？（可複選）',['資訊被控制','規則被改寫','製造恐懼','大家記不清楚','個人利益','沒有人監督','太相信領導者','其他'],1,{req:1,key:1}),
+   T('af_gap2','動物們為什麼沒有及時發現或阻止？',{min:25,req:1,key:1,hint:'從「記憶、識字、資訊、恐懼、信任」其中兩個角度想。'})]}]},
+ {t:'制度改革挑戰',goal:'設計新的農場制度，每項都要有書中依據',steps:[
+  {t:'六項改革',b:[NOTE('你是新任農場改革委員。每一項改革都要寫出：<b>書中哪個情節證明需要它</b>。'),
+   CARDS('af_rf','新制度','改革項目',[F('title','項目','short',{b:1}),F('plan','我的制度設計（具體怎麼做）','text',{b:1}),F('why','書中依據：哪個情節證明需要這項設計？','text',{b:1}),F('page','頁碼','page',{b:1}),F('hole','這項設計可能的漏洞','text')],{preset:['權利與義務','工作分配','資訊公開','規則修訂','權力監督','防止制度再次失敗'],need:['plan','why','page'],req:6,key:1})]},
+  {t:'壓力測試',b:[T('af_test','假設一隻像拿破崙的動物出現了，他最可能從你制度的哪個地方下手？擋得住嗎？',{min:30,req:1,key:1,hint:'回頭看拿破崙在書中用過的手段，一個一個拿來測試你的制度。'}),
+   T('af_oppose','誰可能會反對你的制度？你會怎麼說服他們？',{min:20,req:1})]}]},
+ {t:'知識王挑戰',goal:'用書中思想判斷新的農場情境',steps:[{t:'新農場情境',b:[{t:'reveal',k:'af_ch5',timer:8,draw:1,req:1,key:1,stories:[
+   '【新情境，非書中情節】鄰近的「晨光牧場」趕走了人類，動物們選出三隻能言善道的鵝管理飼料倉庫。半年後，倉庫帳本只有鵝看得懂；規則牌上的字，也悄悄多了幾個附加條件。',
+   '【新情境，非書中情節】「青草牧場」原本每週開全體大會。最近主持的山羊說「大家太忙，改成每月一次」，議題也只由牠決定；提出反對意見的動物，下週就被分配到最累的工作。'],
+   qs:[['warn','你注意到哪些警訊？至少兩個。',''],['link','對照《動物農莊》哪個情節？','寫出頁碼'],['risk','如果不處理，可能會怎麼發展？',''],['act','你會先採取哪三個行動？','依優先順序寫'],['block','你的行動可能遇到什麼阻力？怎麼應對？','']]}]}]}
+ ]},
+bw:{no:'第三冊',title:'泡泡紙男孩',sub:'The Bubble Wrap Boy',mission:'人物專訪與成長解密',core:'人物心理分析、同理理解、情節推論及觀點表達',note:'泡泡紙男孩人物成長分析與專訪筆記',art:'skate',role:'專訪記者',
+ st:[
+ {t:'人物關係圖',goal:'Charlie 身邊的人如何影響他',steps:[
+  {t:'人物卡',b:[NOTE('先完成 Sinus 和 Charlie 的母親，再新增至少 2 位你認為重要的人物。'),
+   CARDS('bw_rel','人物關係','人物',[F('title','人物','short',{b:1}),F('rel','和 Charlie 的關係','short',{b:1}),F('tone','對 Charlie 的影響','sel',{opts:['正面','負面','複雜'],b:1}),F('lv','影響有多大','scale',{min:1,max:5,lo:'小',hi:'大'}),F('ex','具體例子：他做了什麼？Charlie 有什麼反應？','text',{b:1}),F('page','頁碼','page',{b:1})],{preset:['Sinus','Charlie 的母親'],add:'＋ 新增其他重要人物',need:['rel','tone','ex'],req:4,key:1})]},
+  {t:'關係圖',b:[{t:'relmap',k:'bw_map',src:'bw_rel',center:'Charlie',key:1},
+   T('bw_complex','誰對 Charlie 的影響最「複雜」？為什麼不能簡單說他是好或壞？',{min:25,req:1,key:1,hint:'想想這個人做某件事時，「出發點」和「造成的結果」是不是一樣。'}),
+   T('bw_miss','如果少了其中一個人，Charlie 的故事會有什麼不同？',{min:20,req:1})]}]},
+ {t:'成長事件分析',goal:'事件前後的情緒、想法與行動',steps:[
+  {t:'成長事件',b:[CARDS('bw_ev','成長事件','事件',[F('title','事件','short',{b:1}),F('page','頁碼','page',{b:1}),F('emo1','事件前的情緒','chips',{opts:EMO,b:1}),F('th1','事件前：他怎麼想？怎麼做？','text'),F('emo2','事件後的情緒','chips',{opts:EMO,b:1}),F('th2','事件後：他怎麼想？怎麼做？','text',{b:1})],{need:['title','emo1','emo2','th2'],req:4,key:1,view:'tl'})]},
+  {t:'真正的改變',b:[{t:'emoline',src:'bw_ev',key:1},T('bw_real','Charlie「真正」改變的是什麼？（不是學會了什麼技能，而是內在的什麼？）',{min:25,req:1,key:1,hint:'比較第一個和最後一個事件：他面對害怕的方式、他看自己的方式有什麼不同？'}),PG('bw_realpg'),T('bw_same','有沒有什麼是他一直沒變的？這重要嗎？',{min:15,req:1})]}]},
+ {t:'人物內心解密',goal:'從表面行為推論真正的想法',steps:[
+  {t:'冰山分析',b:[NOTE('每張卡片是一座冰山：水面上是看得到的行為，水面下是你推論的想法。至少 3 座，其中至少 1 座<b>不是</b> Charlie。'),
+   CARDS('bw_ice','人物冰山','冰山',[F('title','人物','short',{b:1}),F('surface','表面行為：書中他做了什麼？','text',{b:1}),F('inner','真正的想法可能是……','text',{b:1}),F('proof','哪些事件支持你的判斷？','text'),F('page','頁碼','page',{b:1}),F('mis','其他人物為什麼無法理解他？','text',{b:1})],{need:['title','surface','inner','proof'],req:3,key:1,view:'ice'})]},
+  {t:'檢驗推論',b:[T('bw_unsure','哪一個推論你最沒把握？還需要書中什麼證據才能確定？',{min:20,req:1}),T('bw_empathy','如果你是 Charlie 的母親，讀完你的冰山分析，你最想對 Charlie 說什麼？',{min:20,req:1,key:1})]}]},
+ {t:'人物專訪任務',goal:'扮演記者，為 Charlie 設計成長專訪',steps:[
+  {t:'訪談問題',b:[NOTE('設計 5 個有深度的問題。每題都要連到書中事件、勾選探討的面向；五題合起來要涵蓋<b>情緒、家庭關係、成長、選擇</b>四個面向。不能只問「發生了什麼事」。'),
+   CARDS('bw_iv','訪談問題','問題',[F('title','問題','text',{b:1}),F('ev','連結的書中事件','short',{b:1}),F('page','頁碼','page'),F('dim','探討面向','chips',{opts:['情緒','家庭關係','成長','選擇'],b:1}),F('ans','你猜 Charlie 會怎麼回答？','text')],{need:['title','ev','dim'],req:5,key:1,check:'dims'})]},
+  {t:'標題與導言',b:[S('bw_head','專訪標題',{req:1,key:1}),T('bw_lead','導言：用兩三句話告訴讀者，為什麼值得認識 Charlie？',{min:30,req:1,key:1}),T('bw_self','哪一題最可能讓 Charlie 說出真心話？為什麼？',{min:15,req:1})]}]},
+ {t:'成長解密挑戰',goal:'幫助一位處境相似的國中生',steps:[{t:'小宇的困境',b:[{t:'reveal',k:'bw_ch5',timer:8,req:1,key:1,stories:['【新情境，非書中情節】小宇國二，從小被家人保護得很好：不能騎腳踏車、不能參加校外教學，連體育課都常被要求請假。他其實很想加入學校社團，卻不知道怎麼開口，越來越不想和同學說話。'],
+  qs:[['need','小宇真正的困境是什麼？（不只是表面上「不能做什麼」）',''],['cause','可能的原因','從小宇自己、家人、同學三方面分析'],['plan','提出三個具體做法','先做什麼、再做什麼'],['book','書中哪個人物的經歷支持你的建議？','寫出人物、情節與頁碼'],['back','如果家人還是反對，你的備案是什麼？','']]}]}]}
+ ]},
+bt:{no:'第四冊',short:'貝多芬',title:'貝多芬與他的音樂＋21個創意實驗',mission:'貝多芬創意探索展',core:'人物傳記理解、資料統整、跨領域轉化及創意企畫',note:'貝多芬創意探索展企畫與閱讀筆記',art:'metro',role:'策展人',
+ st:[
+ {t:'貝多芬人生探索',goal:'人生事件、時間線與創作的關係',steps:[
+  {t:'人生時間線',b:[CARDS('bt_life','人生時間線','人生事件',[F('when','年代或年紀','short',{b:1}),F('title','事件','short',{b:1}),F('cat','類別','chips',{opts:['家庭','學習','健康','人際','時代背景','創作'],b:1}),F('eff','這件事對他的音樂或想法有什麼影響？','text',{b:1}),F('page','頁碼','page',{b:1})],{need:['title','eff','page'],req:6,key:1,view:'tl'})]},
+  {t:'生命→思想→音樂',b:[PICK('bt_fev','選一個人生事件','bt_life',{req:1,key:1}),{t:'flow',k:'bt_flow',boxes:['生活經歷：發生了什麼','思想：他因此相信或堅持什麼','音樂：反映在哪部作品或創作方式'],req:1,key:1},T('bt_flowq','這個連結是書中直接寫的，還是你的推論？根據是什麼？',{min:20,req:1,hint:'把「書上寫的」和「我推論的」分開寫，並標出頁碼。'})]}]},
+ {t:'音樂與生命',goal:'作品如何表達情緒、思想與生命經驗',steps:[
+  {t:'重要作品',b:[CARDS('bt_work','重要作品','作品',[F('title','作品名稱（依書中寫法）','short',{b:1}),F('ev','對應的人生時期或事件','short',{b:1}),F('emo','作品表達的情緒或思想','chips',{opts:['痛苦','掙扎','憤怒','反抗','希望','喜悅','寧靜','勝利','愛','自由'],b:1}),F('how','書中怎麼說明這部作品和他經歷的關係？','text',{b:1}),F('page','頁碼','page',{b:1}),F('me','（可選）我聽了之後的感受','text')],{need:['title','ev','how','page'],req:3,key:1})]},
+  {t:'音樂怎麼說話',b:[T('bt_say','用一部作品當例子：音樂沒有文字，它怎麼表達生命經驗？',{min:30,req:1,key:1,hint:'可以從速度、強弱、重複、轉折，或書中提到的創作手法想。'}),T('bt_diff','文字和音樂，哪一種更適合表達「痛苦之後的希望」？為什麼？',{min:20,req:1})]}]},
+ {t:'創意實驗探索',goal:'分析書中的創意實驗',steps:[
+  {t:'實驗卡',b:[NOTE('從書中的創意實驗挑選至少 2 個，依書中內容整理。如果實際做做看，也把結果寫下來。'),
+   CARDS('bt_exp','創意實驗','實驗',[F('title','實驗名稱（依書中寫法）','short',{b:1}),F('page','頁碼','page',{b:1}),F('aim','實驗目的','text',{b:1}),F('mat','材料','short'),F('way','方法（簡述步驟）','text'),F('res','成果，或我試做的結果','text'),F('mix','結合了哪些領域','chips',{opts:['音樂','文字','圖像','歷史','科學','身體動作'],b:1})],{need:['title','aim','way','page'],req:2,key:1})]},
+  {t:'跨領域轉化',b:[PICK('bt_best','哪一個實驗最能幫助人理解貝多芬？','bt_exp',{req:1,key:1}),T('bt_bestwhy','為什麼？它讓人理解了貝多芬的哪一面？',{min:20,req:1}),T('bt_mix','如果要把音樂、文字、圖像與歷史結合成一件作品，你會怎麼做？',{min:30,req:1,key:1})]}]},
+ {t:'創意探索展企畫',goal:'策畫一場貝多芬主題展',steps:[
+  {t:'主題與展區',b:[S('bt_theme','展覽主題（展名）',{req:1,key:1}),T('bt_view','展覽希望傳達的觀點',{min:15,req:1,key:1}),
+   CARDS('bt_zone','展區規劃','展區',[F('title','展區名稱','short',{b:1}),F('story','這個展區要說什麼故事？','text',{b:1}),F('stage','對應的人生階段或作品','short',{b:1})],{need:['title','story'],req:3,key:1}),{t:'zones',src:'bt_zone',key:1}]},
+  {t:'展品與互動',b:[CARDS('bt_item','三項重要展覽內容','展品',[F('title','展品名稱','short',{b:1}),F('why','為什麼重要？觀眾會看到什麼？','text',{b:1}),F('page','書中依據頁碼','page',{b:1})],{preset:['展品一','展品二','展品三'],editTitle:1,need:['why','page'],req:3,key:1}),
+   S('bt_ia','觀眾互動體驗名稱',{req:1,key:1}),T('bt_iahow','觀眾要怎麼做？想讓觀眾體會什麼？參考了書中哪個創意實驗？',{min:30,req:1,key:1}),
+   CH('bt_cwform','一項創意作品：形式',['短片','聲音裝置','漫畫','互動遊戲','立體模型','詩或歌詞','其他'],0,{req:1,key:1}),T('bt_cw','創意作品內容',{min:25,req:1,key:1})]}]},
+ {t:'知識王創意挑戰',goal:'把本書的方法用在陌生主題',steps:[{t:'抽一個主題',b:[{t:'reveal',k:'bt_ch5',timer:10,draw:1,req:1,key:1,stories:['陌生主題：布袋戲','陌生主題：北管音樂','陌生主題：浮世繪','陌生主題：台灣廟宇彩繪','陌生主題：居禮夫人','陌生主題：一位你不熟悉的作曲家'],
+  qs:[['know','你對這個主題已經知道什麼？還需要查什麼？',''],['method','你要借用本書哪一個創意方法或實驗？為什麼適合？',''],['work','展示作品名稱與形式',''],['steps','製作或展示的步驟（三步）',''],['gain','觀眾看完會得到什麼新的理解？','']]}]}]}
+ ]},
+av:{no:'第五冊',short:'動物眼中的世界',title:'翻頁大驚奇：動物眼中的世界',mission:'動物視角觀察研究室',core:'科學閱讀、資訊比較、觀察推論及視角轉換',note:'動物視角觀察與科學推論筆記',art:'eye',role:'研究員',
+ st:[
+ {t:'動物視覺資料庫',goal:'整理書中動物的視覺特徵',steps:[
+  {t:'資料卡',b:[NOTE('依書中資料建立至少 5 種動物的資料卡。分數是你<b>依書中描述</b>做的比較，以人類為 3 分當基準。'),
+   CARDS('av_db','動物視覺資料庫','動物',[F('title','動物','short',{b:1}),F('page','資料頁碼','page',{b:1}),F('fov','視野','scale',{min:1,max:5,lo:'窄',hi:'寬',d:3}),F('col','顏色','scale',{min:1,max:5,lo:'少',hi:'多',d:3}),F('sharp','清晰度','scale',{min:1,max:5,lo:'模糊',hi:'清楚',d:3}),F('dark','暗處視力','scale',{min:1,max:5,lo:'弱',hi:'強',d:3}),F('feat','書中提到的視覺特徵（重點摘錄）','text',{b:1}),F('special','特殊的感知方式（如果有）','short',{b:1})],{need:['title','page','feat'],req:5,key:1})]},
+  {t:'比較圖',b:[{t:'bars',src:'av_db',dims:[['fov','視野'],['col','顏色'],['sharp','清晰度'],['dark','暗處視力']],key:1},T('av_pattern','看比較圖，你發現什麼規律？哪些動物有相似的組合？',{min:25,req:1,key:1,hint:'把動物依「怎麼取得食物」「會不會被獵食」「白天或夜晚活動」分組，再看看分數。'})]}]},
+ {t:'同一世界，不同視角',goal:'視覺特徵與生活方式的關係',steps:[
+  {t:'同一個場景',b:[CH('av_scene','選一個場景',['花田','夜晚的森林','水面下','草原','城市街道'],0,{req:1,key:1}),
+   CARDS('av_cmp','不同動物看見的世界','視角',[F('who','動物','pickfrom',{src:'av_db',b:1}),F('see','在這個場景中，牠可能看見什麼？','text',{b:1}),F('life','這樣的視覺和牠的生活方式有什麼關係？','text',{b:1}),F('page','依據頁碼','page')],{need:['who','see','life'],req:3,key:1})]},
+  {t:'分類',b:[{t:'classify',k:'av_cls',src:'av_db',label:'把每種動物分到最適合的一組',groups:['適合找獵物','適合發現危險','適合夜間活動','適合辨認顏色','其他'],req:1,key:1},T('av_clsq','你的分類標準是什麼？有沒有很難分類的動物？為什麼？',{min:20,req:1})]}]},
+ {t:'科學推論',goal:'區分書中事實與自己的推測',steps:[
+  {t:'推論卡',b:[NOTE('每一張推論卡都要把<b>書中事實</b>和<b>我的推論</b>分開寫。'),
+   CARDS('av_inf','科學推論','推論',[F('who','動物','pickfrom',{src:'av_db',b:1}),F('sit','情境','sel',{opts:['尋找食物','躲避危險','移動'],b:1}),F('fact','書中事實：書上怎麼說？','text',{b:1}),F('page','頁碼','page',{b:1}),F('guess','我的推論：可能的優勢或限制','text',{b:1}),F('why','推論的依據：為什麼這樣推？','text'),F('sure','我有多確定','scale',{min:1,max:5,lo:'猜測',hi:'很確定',d:3})],{need:['who','fact','page','guess','why'],req:3,key:1})]},
+  {t:'事實或推測？',b:[{t:'factsort',src:'av_inf',key:1},T('av_verify','哪一個推論最需要再查證？你會用什麼方法驗證？',{min:20,req:1,key:1})]}]},
+ {t:'動物視角城市導覽',goal:'用動物的眼睛看城市',steps:[
+  {t:'導覽企畫',b:[PICK('av_guide','導覽主角','av_db',{req:1,key:1}),S('av_gname','導覽名稱',{req:1,key:1}),T('av_gfeat','這種動物的視角特徵（用自己的話整理）',{min:20,req:1,key:1}),
+   CARDS('av_spot','觀察場景','場景',[F('title','場景','short',{b:1}),F('see','牠可能看到的內容','text',{b:1}),F('eff','視覺特徵對牠的生存或移動有什麼影響？','text',{b:1})],{preset:['場景一','場景二','場景三'],editTitle:1,need:['see','eff'],req:3,key:1}),
+   T('av_human','怎麼讓人類理解這種視角？設計一個體驗方式',{min:25,req:1,key:1,hint:'例如：讓人戴上什麼、看什麼，或限制哪一種感官？'})]}]},
+ {t:'知識王觀察挑戰',goal:'用比較與推論觀察陌生情境',steps:[{t:'陌生情境',b:[{t:'reveal',k:'av_ch5',timer:8,draw:1,req:1,key:1,stories:['【假想生物】一種住在深海的生物：眼睛很大，只朝向一個方向，身體會發出微弱的光。','【假想生物】一種住在沙漠的小型動物：兩眼長在頭的兩側，白天躲在洞裡，黃昏才出來覓食。','【假想環境】四周都是玻璃帷幕大樓的城市廣場，中午陽光反射非常強烈。選一種書中的動物，推論牠在這裡會遇到什麼。'],
+  qs:[['obs','觀察結果：這個情境中，視覺上最大的挑戰或優勢是什麼？',''],['cmp','拿書中哪一種動物來比較？相同與不同之處？','寫出頁碼'],['inf','你的推論是什麼？',''],['split','哪些是書中事實？哪些是你的推測？','分兩行寫'],['test','設計一個方法驗證你的推論','']]}]}]}
+ ]},
+hd:{no:'第六冊',title:'大醫院小醫師',mission:'醫療倫理案例會議',core:'多角度閱讀、事件分析、價值判斷、倫理思辨及論證表達',note:'大醫院小醫師醫療倫理與閱讀思考筆記',art:'steth',role:'會議成員',
+ st:[
+ {t:'醫療事件整理',goal:'背景、人物、問題、結果與衝突',steps:[
+  {t:'事件卡',b:[CARDS('hd_ev','醫療事件','事件',[F('title','事件或篇名','short',{b:1}),F('page','頁碼','page',{b:1}),F('bg','背景','text'),F('who','人物','short',{b:1}),F('prob','遇到的問題','text',{b:1}),F('res','結果','text'),F('conf','最重要的衝突','chips',{opts:CONF,b:1}),F('proof','證據：書中哪一句或哪個細節？','text')],{need:['title','page','prob','conf','proof'],req:4,key:1})]},
+  {t:'看見模式',b:[{t:'tally',src:'hd_ev',f:'conf',key:1},T('hd_pattern','哪一種衝突最常出現？你覺得作者想讓讀者看見醫療現場的什麼？',{min:30,req:1,key:1,hint:'作者寫的時候常帶著幽默，幽默背後他真正在意的是什麼？'})]}]},
+ {t:'人物立場分析',goal:'醫師、病人、家屬與制度的立場',steps:[
+  {t:'立場表',b:[PICK('hd_base','以哪一個事件為主要依據？','hd_ev',{req:1,key:1}),{t:'matrix',k:'hd_mx',label:'各方立場',rows:['醫師（含實習醫師）','病人','家屬','醫療制度'],cols:['面臨的問題','需求與立場','可能和誰衝突？為什麼？','限制選擇的因素'],req:12,key:1}]},
+  {t:'選擇空間',b:[CH('hd_least','誰的選擇空間最小？',['醫師','病人','家屬','醫療制度中的人員'],0,{req:1,key:1}),T('hd_leastwhy','為什麼？這對事件的結果造成什麼影響？',{min:25,req:1,key:1}),T('hd_swap','挑一個你最不認同的角色，用他的立場重新看這件事',{min:25,req:1,hint:'用他的語氣寫三句話：他擔心什麼？他想保護什麼？'})]}]},
+ {t:'醫療倫理思考',goal:'用書中事件回答倫理問題',steps:[{t:'四個問題',b:[NOTE('每一題都要選一個書中事件當例子，不可只寫抽象感想。')].concat(...[['pro','什麼是專業責任？'],['need','病人真正的需求是什麼？'],['rule','制度與人情會不會衝突？'],['choose','沒有完美答案時，怎麼做出合理的選擇？']].map(([k,q],i)=>[{t:'h',h:`${i+1}. ${q}`},PICK('hd_'+k+'ev','引用的書中事件','hd_ev',{req:1,key:1}),T('hd_'+k,'我的看法（用事件說明）',{min:30,req:1,key:1}),S('hd_'+k+'p','我的原則（一句話）',{key:1})]))}]},
+ {t:'醫療倫理案例會議',goal:'角色分析、方案比較與決定',steps:[
+  {t:'案例與立場',b:[PICK('hd_case','選一個書中案例','hd_ev',{req:1,key:1}),T('hd_cbg','案例背景（簡述）',{req:1,key:1}),T('hd_cconf','問題與衝突',{min:20,req:1,key:1}),
+   CARDS('hd_side','各方立場','角色',[F('title','角色','short',{b:1}),F('pos','立場','text',{b:1}),F('why','理由','text',{b:1})],{need:['title','pos','why'],req:3,key:1})]},
+  {t:'方案與決定',b:[CARDS('hd_opt','可能的處理方案','方案',[F('title','方案','short',{b:1}),F('good','優點','text',{b:1}),F('limit','限制或風險','text',{b:1})],{need:['title','good','limit'],req:2,key:1}),
+   PICK('hd_pick','我的決定','hd_opt',{req:1,key:1}),T('hd_why','理由：為什麼這個方案比其他的好？',{min:30,req:1,key:1}),T('hd_hurt','這個決定可能讓誰受傷？你會怎麼彌補？',{min:20,req:1,key:1,hint:'沒有完美的決定。誠實寫出代價，比假裝沒有代價更有說服力。'})]}]},
+ {t:'知識王情境挑戰',goal:'分析新的醫療情境',steps:[{t:'新情境',b:[{t:'reveal',k:'hd_ch5',timer:8,draw:1,req:1,key:1,stories:['【新情境，非書中情節】一位國三學生住院，醫師建議盡快手術；但手術日正好是他準備了一年的比賽。父母希望先手術，他想先比賽再說。','【新情境，非書中情節】急診室很忙，一位實習醫師發現自己可能把兩位病人的檢查單弄混了。及早說出來可能被責備；不說，也許沒人會發現。','【新情境，非書中情節】一位年長的病人不想知道自己的病情，家屬也要求醫師不要說；但病人接下來要做的治療決定，需要了解病情。'],
+  qs:[['prob','問題的核心是什麼？',''],['sides','有哪些立場？各自在乎什麼？',''],['opts','比較兩個以上的方案','寫出優點與限制'],['dec','你的建議與理由',''],['link','本書哪個事件給你啟發？','寫出頁碼']]}]}]}
+ ]}
+};
+
+/* ---------- 雲端 ---------- */
+const API=String((window.PW_CONFIG||{}).api||'').trim();
+let data=null,B=null,ui={step:{},open:{}},savedAt=0,cloudAt=0,cloudErr=false,cloudOff=false,dirty=false,pushing=null,saveT=null,timer=null;
+const keyOf=(c,s)=>c+'|'+s;
+const dkey=()=>'bk:'+B.id+':'+keyOf(data.cls,data.seat);
+async function call(action,body,ms=12000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action},body)),signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
+const useCloud=()=>API&&!cloudOff;
+function statusText(){const a=savedAt?`已暫存 ${hm(savedAt)}`:'內容會自動暫存';if(!useCloud())return a+(savedAt?'，寫完記得按「送出」':'');return a+(cloudErr?'・⚠ 暫時存不到雲端，這台電腦仍有存':cloudAt?`・☁️ 已存到雲端 ${hm(cloudAt)}`:'')+'，寫完記得按「送出」'}
+function paintStatus(){const s=$('.savestat');if(s)s.textContent=statusText()}
+function push(){if(!useCloud()||!data)return Promise.resolve(true);if(pushing)return pushing;dirty=false;
+ pushing=(async()=>{try{const r=await call('save',{book:B.id,cls:data.cls,seat:data.seat,name:data.name,data});
+  if(r.ok&&r.v===2){cloudAt=Date.now();cloudErr=false}
+  else if(r.stale&&r.data){data=norm(r.data);LS.set(dkey(),data);cloudErr=false;cloudAt=Date.now();toast('另一台裝置有比較新的進度，已載入',4000);render()}
+  else{cloudErr=true;dirty=r.error!=='name'}}catch(e){cloudErr=true;dirty=true}
+  pushing=null;paintStatus();return !cloudErr})();return pushing}
+setInterval(()=>{if(dirty)push()},15000);
+function save(now){if(!data)return;clearTimeout(saveT);const d0=data,k0=dkey();const run=()=>{if(data!==d0){LS.set(k0,d0);return}data.upd=Date.now();savedAt=data.upd;LS.set(dkey(),data);dirty=true;paintStatus();if(now)push()};now?run():saveT=setTimeout(run,500)}
+function blank(cls,seat,name){return{app:'pw1b',book:B.id,cls,seat,name,created:Date.now(),upd:0,readDate:ymd(),last:null,done:{},hinted:{},a:{}}}
+function norm(d){const b=blank(d.cls,d.seat,d.name);for(const k in b)if(d[k]==null)d[k]=b[k];initPresets(d);return d}
+function initPresets(d){B.st.forEach(s=>s.steps.forEach(p=>p.b.forEach(b=>{if(b.t==='cards'){if(!Array.isArray(d.a[b.k]))d.a[b.k]=(b.preset||[]).map(t=>({id:uid(),title:t,preset:1}))}})))}
+function loadLocal(cls,seat,name){B&&0;const k='bk:'+B.id+':'+keyOf(cls,seat);let d=LS.get(k);if(!d||d.name!==name)d=blank(cls,seat,name);data=norm(d);LS.set(k,data);LS.set('bcur:'+B.id,keyOf(cls,seat));LS.set('lastid',{cls,seat,name});ui={step:{},open:{}}}
+async function enter(cls,seat,name,silent){const local=LS.get('bk:'+B.id+':'+keyOf(cls,seat));
+ if(local&&local.name!==name&&!API){toast(`這台電腦上 ${CL(cls)} ${seat} 號是「${local.name}」，請確認班級座號`,5000);return false}
+ if(!API){loadLocal(cls,seat,name);return true}
+ loading(true);try{const r=await call('load',{book:B.id,cls,seat,name},8000);loading(false);
+  if(r.v!==2){cloudOff=true;loadLocal(cls,seat,name);if(!silent)toast('雲端還沒更新到新版，進度先存在這台電腦（請老師更新 Apps Script）',6000);return true}
+  if(!r.ok){toast(r.error==='name'?`${CL(cls)} ${seat} 號已經有其他同學的紀錄，請確認班級和座號`:'登入失敗：'+r.error,5500);return false}
+  loadLocal(cls,seat,name);if(r.data&&(r.data.upd||0)>=(data.upd||0)){data=norm(r.data);LS.set(dkey(),data)}else if(data.upd)push();
+  cloudAt=Date.now();cloudErr=false;if(r.data&&!silent)toast('☁️ 已載入你上次的進度');return true
+ }catch(e){loading(false);loadLocal(cls,seat,name);cloudErr=true;if(!silent)toast('連不到雲端，先用這台電腦的紀錄（連上後會自動補存）',5000);return true}}
+
+/* ---------- 讀值與欄位 ---------- */
+const V=p=>getP(data,p)??'';
+const items=k=>Array.isArray(data.a[k])?data.a[k]:[];
+const itemName=(src,id)=>{const it=items(src).find(x=>x.id===id);if(!it)return '';return it.title||(it.who?itemName(BLKS[src]&&BLKS[src].fields.find(f=>f.f==='who').src,it.who):'')||'（未命名）'};
+let BLKS={};
+const showHint=(b,p)=>b.hint&&data.hinted[p]?`<div class="hint">💡 ${b.hint}</div>`:'';
+const ta=(p,label,ph,rows=3)=>`<label class="fld">${label?`<span class="lab">${label}</span>`:''}<textarea data-k="${p}" rows="${rows}" placeholder="${ph||'這題沒有標準答案，寫下你的想法'}">${esc(V(p))}</textarea></label>`;
+const tx=(p,label,ph)=>`<label class="fld">${label?`<span class="lab">${label}</span>`:''}<input type="text" data-k="${p}" value="${esc(V(p))}" placeholder="${esc(ph||'')}"></label>`;
+const pgf=p=>`<label class="pg">📖 書中頁碼 <input type="text" data-k="${p}" value="${esc(V(p))}" placeholder="例：p.35"></label>`;
+function chipsH(p,opts,multi){const v=V(p);const on=o=>multi?(Array.isArray(v)&&v.includes(o)):v===o;return `<div class="chips">${opts.map(o=>`<button type="button" class="chip ${on(o)?'on':''}" data-chip="${p}" data-multi="${multi?1:0}" data-v="${esc(o)}" aria-pressed="${on(o)}">${esc(o)}</button>`).join('')}</div>`}
+const selH=(p,label,opts,named)=>`<label class="fld"><span class="lab">${label}</span><select data-k="${p}"><option value="">請選擇</option>${opts.map(o=>{const val=named?o[0]:o,tx=named?o[1]:o;return `<option value="${esc(val)}" ${String(V(p))===String(val)?'selected':''}>${esc(tx)}</option>`}).join('')}</select></label>`;
+function scaleH(p,f,redraw){let v=V(p);if(v===''){v=f.d??Math.round((f.min+f.max)/2)}return `<div class="scale"><span>${f.label}</span><small>${f.lo||f.min}</small><input type="range" min="${f.min}" max="${f.max}" step="1" value="${v}" data-k="${p}" data-num="1" ${redraw?`data-redraw="${redraw}"`:''} aria-label="${esc(f.label)}"><small>${f.hi||f.max}</small><b data-show>${v}</b></div>`}
+const pickOpts=src=>items(src).map(it=>[it.id,itemName(src,it.id)]);
+
+function fieldH(b,f,i,it){const p=`a.${b.k}.${i}.${f.f}`;
+ switch(f.type){case 'short':return tx(p,f.label);case 'text':return ta(p,f.label,'',2);case 'page':return pgf(p);
+  case 'sel':return selH(p,f.label,f.opts);case 'chips':return `<div class="fld"><span class="lab">${f.label}</span>${chipsH(p,f.opts,true)}</div>`;
+  case 'scale':return scaleH(p,f,b.k);case 'pickfrom':return selH(p,f.label,pickOpts(f.src),1)}}
+const filled=(b,it)=>(b.need||[]).every(f=>{const fd=b.fields.find(x=>x.f===f);return fd&&fd.type==='chips'?Array.isArray(it[f])&&it[f].length:len(it[f])});
+const doneCount=b=>items(b.k).filter(it=>filled(b,it)).length;
+function fmtVal(b,f,it){const v=it[f.f];if(f.type==='chips')return Array.isArray(v)?v.join('、'):'';if(f.type==='pickfrom')return itemName(f.src,v);if(f.type==='scale')return v===undefined||v===''?'':String(v);return v||''}
+function cardH(b,it,i){if(ui.open[it.id]===undefined)ui.open[it.id]=!filled(b,it);const open=ui.open[it.id];const titleF=b.fields[0];
+ const head=`<div class="ch"><b>${b.item} ${i+1}${it.preset&&!b.editTitle?'：'+esc(it.title):(fmtVal(b,titleF,it)?'：'+esc(fmtVal(b,titleF,it)).slice(0,40):'')}</b>${filled(b,it)?'<span class="note">✔ 完成</span>':''}<span class="tools"><button class="mini" data-a="cUp" data-k="${b.k}" data-i="${i}" aria-label="上移">↑</button><button class="mini" data-a="cDn" data-k="${b.k}" data-i="${i}" aria-label="下移">↓</button><button class="mini" data-a="cTog" data-id="${it.id}">${open?'收合':'編輯'}</button>${it.preset?'':`<button class="mini" data-a="cDel" data-k="${b.k}" data-i="${i}">刪除</button>`}</span></div>`;
+ if(!open)return `<div class="card ${b.view==='ice'?'ice':''} ${filled(b,it)?'ok':''}">${head}<div class="sum">${b.fields.slice(1).filter(f=>f.b).map(f=>{const v=fmtVal(b,f,it);return v?`${f.label.split('：')[0].split('？')[0]}：${esc(v)}`:''}).filter(Boolean).join('\n')}</div></div>`;
+ const fs=b.fields.filter(f=>!(f.f==='title'&&it.preset&&!b.editTitle));
+ let body=fs.map(f=>fieldH(b,f,i,it)).join('');
+ if(b.view==='ice'){const sIdx=fs.findIndex(f=>f.f==='inner');body=fs.slice(0,sIdx).map(f=>fieldH(b,f,i,it)).join('')+'<div class="waterline">〰 水面下：真正的想法 〰</div>'+fs.slice(sIdx).map(f=>fieldH(b,f,i,it)).join('')}
+ return `<div class="card ${b.view==='ice'?'ice':''}">${head}${body}</div>`}
+
+/* ---------- 圖 ---------- */
+const svgText=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o} font-family="Noto Sans TC,sans-serif">${esc(t)}</text>`;
+const DRAW={
+ map2d(b){const L=items(b.src),W=600,H=420,m=50;const X=v=>m+(+v||0)/10*(W-2*m),Y=v=>H-m-(+v||0)/10*(H-2*m);
+  let g=`<rect x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}" fill="#fbfaf6" stroke="#999"/><line x1="${W/2}" y1="${m}" x2="${W/2}" y2="${H-m}" stroke="#ddd"/><line x1="${m}" y1="${H/2}" x2="${W-m}" y2="${H/2}" stroke="#ddd"/>`;
+  g+=svgText(W/2,H-12,b.x[1]+' →','text-anchor="middle" font-size="16" fill="#444"')+svgText(16,H/2,b.y[1]+' →','text-anchor="middle" font-size="16" fill="#444" transform="rotate(-90 16 '+H/2+')"');
+  L.forEach(it=>{const x=X(it[b.x[0]]??5),y=Y(it[b.y[0]]??5);g+=`<circle cx="${x}" cy="${y}" r="9" fill="#c8432b"/>`+svgText(x+12,y+5,it.title||'','font-size="17" fill="#1e2a2c"')});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(b.x[1])}與${esc(b.y[1])}地圖">${g}</svg>`},
+ relmap(b){const L=items(b.src),W=600,H=440,cx=W/2,cy=H/2,R=165;const col={正面:'#2f7d5b',負面:'#c8432b',複雜:'#c9831a'};let g='';
+  L.forEach((it,i)=>{const a=-Math.PI/2+i*2*Math.PI/Math.max(L.length,1),x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),lv=+it.lv||3;
+   g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${col[it.tone]||'#999'}" stroke-width="${lv*2}" ${it.tone==='複雜'?'stroke-dasharray="10 6"':''}/>`});
+  L.forEach((it,i)=>{const a=-Math.PI/2+i*2*Math.PI/Math.max(L.length,1),x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+   g+=`<rect x="${x-62}" y="${y-30}" width="124" height="60" rx="8" fill="#fff" stroke="${col[it.tone]||'#999'}" stroke-width="2"/>`+svgText(x,y-5,(it.title||'').slice(0,8),'text-anchor="middle" font-size="17" font-weight="700" fill="#1e2a2c"')+svgText(x,y+18,(it.rel||'').slice(0,8),'text-anchor="middle" font-size="14" fill="#555"')});
+  g+=`<circle cx="${cx}" cy="${cy}" r="46" fill="#1d3a40"/>`+svgText(cx,cy+7,b.center,'text-anchor="middle" font-size="20" font-weight="700" fill="#fff"');
+  g+=svgText(10,H-12,'線條：綠＝正面　紅＝負面　橘虛線＝複雜　粗細＝影響大小','font-size="14" fill="#555"');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="人物關係圖">${g}</svg>`},
+ bars(b){const L=items(b.src).filter(it=>len(it.title)),W=600,rowH=24,lab=110;let y=10,g='';
+  b.dims.forEach(([f,l])=>{g+=svgText(0,y+16,l,'font-size="17" font-weight="700" fill="#1e2a2c"');y+=26;
+   L.forEach(it=>{const v=+(it[f]??3);g+=svgText(lab-8,y+16,(it.title||'').slice(0,6),'text-anchor="end" font-size="15" fill="#333"')+`<rect x="${lab}" y="${y+3}" width="${(W-lab-40)*v/5}" height="${rowH-8}" fill="${v>3?'#c8432b':v<3?'#7f9ea4':'#c9b48a'}"/>`+svgText(lab+(W-lab-40)*v/5+6,y+16,String(v),'font-size="14" fill="#333"');y+=rowH});y+=8});
+  if(!L.length)return '<p class="note">先在上一步新增動物資料卡。</p>';
+  return `<svg viewBox="0 0 ${W} ${y}" role="img" aria-label="動物視覺比較圖">${g}</svg>`}
+};
+function figH(b){BLKS[b.k||b.src]=BLKS[b.k||b.src]||b;return `<div class="figbox" id="fig-${b.k||b.src}">${DRAW[b.t](b)}</div>`}
+
+/* ---------- 積木渲染 ---------- */
+function blockH(b){const p='a.'+b.k;
+ switch(b.t){
+ case 'note':return `<p class="lead">${b.h}</p>`;
+ case 'h':return `<div class="qh">${b.h}</div>`;
+ case 'text':return `<div class="blk"><div class="qt">${b.label}</div>${ta(p,'',b.ph)}${showHint(b,p)}</div>`;
+ case 'short':return `<div class="blk"><div class="qt">${b.label}</div>${tx(p,'')}</div>`;
+ case 'page':return pgf(p);
+ case 'chips':return `<div class="blk"><div class="qt">${b.label}</div>${chipsH(p,b.opts,b.multi)}</div>`;
+ case 'pick':{const o=pickOpts(b.src);return `<div class="blk">${selH(p,b.label,o,1)}${o.length?'':'<p class="note">（前面的任務還沒有可以選的項目）</p>'}</div>`}
+ case 'cards':{BLKS[b.k]=b;const L=items(b.k);return `<div class="blk plain"><div class="qt">${b.label}<span class="note">（至少 ${b.req} 個，已完成 ${doneCount(b)} 個）</span></div><div class="${b.view==='tl'?'tl':'cards'}">${L.map((it,i)=>cardH(b,it,i)).join('')||`<p class="note">還沒有${b.item}，按下面的按鈕新增。</p>`}</div>${b.preset&&!b.add?'':`<button class="btn amb" data-a="cAdd" data-k="${b.k}">${b.add||'＋ 新增'+b.item}</button>`}</div>`}
+ case 'matrix':return `<div class="blk plain"><div class="qt">${b.label}</div><table class="mx"><thead><tr><th></th>${b.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r,ri)=>`<tr><th>${r}</th>${b.cols.map((c,ci)=>`<td data-l="${esc(r)}｜${esc(c)}"><textarea data-k="${p}.${ri}_${ci}" rows="2">${esc(V(`${p}.${ri}_${ci}`))}</textarea></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ case 'map2d':{const L=items(b.src);BLKS[b.k]=b;return `<div class="sliders">${L.map((it,i)=>`<div class="sr"><b>${esc(it.title||'（未命名）')}</b>${scaleH(`a.${b.src}.${i}.${b.x[0]}`,{label:b.x[1],min:0,max:10,lo:'低',hi:'高',d:5},b.k)}${scaleH(`a.${b.src}.${i}.${b.y[0]}`,{label:b.y[1],min:0,max:10,lo:'低',hi:'高',d:5},b.k)}</div>`).join('')}</div><div class="figbox" id="fig-${b.k}">${DRAW.map2d(b)}</div>`}
+ case 'relmap':case 'bars':return figH(b);
+ case 'flow':return `<div class="blk plain"><div class="flow">${b.boxes.map((x,i)=>(i?'<div class="ar">→</div>':'')+`<div>${ta(`${p}.${i}`,x,'',4)}</div>`).join('')}</div></div>`;
+ case 'zones':{const L=items(b.src);return `<div class="zones"><span class="door">入口 →</span>${L.map((z,i)=>`<div class="z"><b>${i+1}. ${esc(z.title||'展區')}</b>${esc(z.stage||'')}</div>`).join('<span class="door">→</span>')}<span class="door">→ 出口</span></div>`}
+ case 'emoline':{const L=items(b.src);return `<div class="blk plain"><div class="qt">情緒變化一覽</div>${L.map((e,i)=>`<div class="emo"><b>${i+1}. ${esc(e.title||'')}</b>${(e.emo1||[]).map(x=>`<span>${esc(x)}</span>`).join('')}<span class="ar">→</span>${(e.emo2||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`).join('')||'<p class="note">先在上一步新增事件。</p>'}</div>`}
+ case 'tally':{const c={};items(b.src).forEach(it=>(it[b.f]||[]).forEach(x=>c[x]=(c[x]||0)+1));const mx=Math.max(1,...Object.values(c));const ks=Object.keys(c).sort((a,b2)=>c[b2]-c[a]);
+  return `<div class="blk plain tally"><div class="qt">衝突類型統計</div>${ks.map(k=>`<div><span>${esc(k)}</span><i style="width:${c[k]/mx*100}%"></i><b>${c[k]}</b></div>`).join('')||'<p class="note">先在上一步替事件選擇衝突類型。</p>'}</div>`}
+ case 'classify':{const L=items(b.src).filter(it=>len(it.title));return `<div class="blk plain"><div class="qt">${b.label}</div>${L.map(it=>selH(`${p}.${it.id}`,it.title,b.groups)).join('')||'<p class="note">先建立動物資料卡。</p>'}<div class="bins">${b.groups.map(g=>`<div><b>${g}</b>${L.filter(it=>V(`${p}.${it.id}`)===g).map(it=>esc(it.title)).join('、')}</div>`).join('')}</div></div>`}
+ case 'factsort':{const L=items(b.src);return `<div class="two"><div><h4>📘 書中事實</h4>${L.map(it=>`<p>${esc(itemName('av_db',it.who))}：${esc(it.fact||'')} <span class="note">${esc(it.page||'')}</span></p>`).join('')}</div><div><h4>💭 我的推論</h4>${L.map(it=>`<p>${esc(itemName('av_db',it.who))}：${esc(it.guess||'')} <span class="note">確定度 ${esc(it.sure??'')}/5</span></p>`).join('')}</div></div>`}
+ case 'reveal':return revealH(b)}
+ return ''}
+function revealH(b){const p='a.'+b.k;let d=data.a[b.k];if(!d){d=data.a[b.k]={si:b.draw?Math.floor(Math.random()*b.stories.length):0,rev:1}}
+ const answered=b.qs.some(q=>len(d[q[0]]));
+ const rev=Math.max(1,d.rev||1);
+ return `<div class="story">${esc(b.stories[d.si||0])}</div>
+  <div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${b.stories.length>1&&!answered?`<button class="btn" data-a="rvDraw" data-k="${b.k}">🔀 換一個情境</button>`:''}${b.timer?`<span class="timer">⏱ <b id="tm">${timer?'':b.timer+':00'}</b><button class="btn" data-a="tmGo" data-n="${b.timer}">${timer?'停止計時':`開始計時 ${b.timer} 分鐘`}</button></span>`:''}</div>
+  ${b.qs.slice(0,rev).map((q,i)=>`<div class="blk"><div class="qt">${i+1}. ${q[1]}</div>${q[2]?`<div class="note">${q[2]}</div>`:''}${ta(`${p}.${q[0]}`,'','',3)}</div>`).join('')}
+  <p style="text-align:center">${rev<b.qs.length?`<button class="btn amb" data-a="rvNext" data-k="${b.k}">下一題 →</button>`:''}</p>`}
+
+/* ---------- 檢查與送出 ---------- */
+function missing(b){const v=data.a[b.k];
+ switch(b.t){case 'text':case 'short':return len(v)?null:`請先寫下「${b.label.slice(0,18)}」再送出`;
+  case 'chips':return len(v)?null:`請先選擇「${b.label.slice(0,18)}」`;
+  case 'pick':return v&&items(b.src).some(it=>it.id===v)?null:`請先選擇「${b.label.slice(0,18)}」`;
+  case 'cards':{const n=doneCount(b);if(n<b.req){const ls=(b.need||[]).map(f=>b.fields.find(x=>x.f===f).label.split('：')[0].split('？')[0].split('（')[0]);return `「${b.label}」至少要完成 ${b.req} 個（每個都要填：${ls.join('、')}），目前 ${n} 個`}
+   if(b.check==='dims'){const all=new Set();items(b.k).forEach(it=>(it.dim||[]).forEach(x=>all.add(x)));const lack=['情緒','家庭關係','成長','選擇'].filter(x=>!all.has(x));if(lack.length)return `五個問題合起來還缺少這些面向：${lack.join('、')}`}return null}
+  case 'matrix':{let n=0;b.rows.forEach((r,ri)=>b.cols.forEach((c,ci)=>{if(len(V(`a.${b.k}.${ri}_${ci}`)))n++}));return n>=b.req?null:`「${b.label}」至少要填 ${b.req} 格（目前 ${n} 格）`}
+  case 'flow':return b.boxes.every((x,i)=>len(V(`a.${b.k}.${i}`)))?null:'三個方框都要寫';
+  case 'classify':{const L=items(b.src).filter(it=>len(it.title));return L.length&&L.every(it=>V(`a.${b.k}.${it.id}`))?null:'每一種動物都要分組'}
+  case 'reveal':{const d=v||{};const n=b.qs.filter(q=>len(d[q[0]])).length;return n===b.qs.length?null:`挑戰題還有 ${b.qs.length-n} 題沒寫完`}}
+ return null}
+async function submit(n){const st=B.st[n-1];const msg=t=>{const m=$('#smsg');if(m)m.textContent=t};
+ for(const [si,step] of st.steps.entries())for(const b of step.b){if(!b.req)continue;const m=missing(b);if(m){ui.step[n]=si;render();toast(m,4500);const el=document.querySelector(`[data-k^="a.${b.k}"]`);if(el){el.scrollIntoView({block:'center'})}return}}
+ const thin=[];st.steps.forEach((step,si)=>step.b.forEach(b=>{if(b.t==='text'&&b.min&&b.hint&&len(data.a[b.k])<b.min&&!data.hinted['a.'+b.k])thin.push([b,si])}));
+ if(thin.length){thin.forEach(([b])=>data.hinted['a.'+b.k]=1);save(true);ui.step[n]=thin[0][1];render();toast(`有 ${thin.length} 題可以想得更深一點，看看💡提示再改改；想好了再按一次送出`,5200);const el=document.querySelector(`[data-k="a.${thin[0][0].k}"]`);el&&el.scrollIntoView({block:'center'});return}
+ data.done[n]=Date.now();save(true);render();msg('送出中…');const ok=await push();
+ if(ok){msg(`🎉 已送出！第 ${n} 站完成（${hm(data.done[n])}）${useCloud()?'，已存到雲端':'，紀錄保存在這台電腦'}。`);toast('🎉 已送出！')}else msg('送出失敗：暫時連不到雲端，請再按一次「送出」（這台電腦仍有存）')}
+
+/* ---------- 畫面 ---------- */
+function header(){$('#top').innerHTML=`<div class="top sans"><a class="brand" href="index.html#shelf"><span class="dot">知</span>知識王閱讀思維訓練室</a><div class="who">${data?`<span>閱讀者：<b>${esc(who(data))}</b></span><a class="tbtn" href="#${B.id}-notes">我的閱讀筆記</a><button class="tbtn" data-a="logout">登出</button>`:''}<a class="tbtn" href="#${B.id}">本書首頁</a><a class="tbtn" href="index.html#shelf">📚 書櫃</a></div></div>`}
+function bookHome(){const id=data||LS.get('lastid')||{};const last=data&&data.last;
+ return `<section class="hero"><div><span class="vol">${B.no}</span><h1>${esc(B.title)}</h1>${B.sub?`<div style="color:#cfe0dc;font-size:20px;margin:-4px 0 8px">${B.sub}</div>`:''}<p class="mission">任務：${B.mission}</p><p class="core">核心訓練：${B.core}</p>
+  <div class="namebox"><div class="idrow"><label>班級<input id="cls" type="text" maxlength="10" placeholder="例：801" value="${esc(id.cls||'')}"></label><label>座號<input id="seat" type="text" inputmode="numeric" maxlength="2" placeholder="1～60" value="${esc(id.seat||'')}"></label><label>姓名<input id="nm" type="text" maxlength="20" placeholder="你的姓名" value="${esc(id.name||'')}"></label></div>
+   <div class="welcome">${data?`歡迎，${esc(who(data))}。本書已完成 ${Object.keys(data.done).length} / 5 站。`:'先讀實體書，再填好班級、座號、姓名開始任務。'}</div>
+   ${last?`<div class="lastpin">📌 上次（${dt(last.t)}）做到：${last.s?`第${last.s}站 ${B.st[last.s-1].t}`:'閱讀筆記'}</div>`:''}
+   <div class="bigbtns"><button class="btn pri big" data-a="start">開始任務</button><div class="row2"><button class="btn" data-a="resume">繼續上次進度</button><button class="btn" data-a="notes">我的閱讀筆記</button></div></div>
+   <div class="minilinks sans"><a href="index.html#shelf">← 回書櫃</a>${data?'<button data-a="logout">登出／換人</button>':''}</div></div>
+ </div>${poster(B.art,tagT([['書名',B.short||B.title],['任務',B.mission.slice(0,10)],['身分',B.role]],'right:5%;bottom:7%'),46,46)}</section>
+ <section class="map"><h2>五站任務</h2><p class="sub">建議依序完成；每一站都可以隨時回來修改。</p><div class="stations">${B.st.map((s,i)=>{const dn=data&&data.done[i+1];return `<button class="st" data-go="${B.id}-s${i+1}">${poster(B.art,tagT([['站別','第'+CN[i]+'站']],'right:4%;bottom:6%'),40,40)}<span class="cap"><span class="no">第 ${i+1} 站</span><span class="nm">${s.t}</span><span class="stat ${dn?'done':''}">${dn?'✅ 已送出 '+dt(dn):s.goal}</span></span></button>`}).join('')}</div></section>`}
+function stationH(n){const st=B.st[n-1];let s=Math.min(ui.step[n]??(data.last&&data.last.s===n?data.last.step:0),st.steps.length-1);ui.step[n]=s;const last=s===st.steps.length-1;const dn=data.done[n];
+ return `<div class="sheet"><div class="shead">${poster(B.art,'',40,40)}<div><div class="no">${B.short||B.title}｜第 ${n} 站</div><h2>${st.t}</h2><p class="goal">${st.goal}</p><div class="steps">${st.steps.map((x,i)=>`<button data-a="step" data-i="${i}" class="${i===s?'cur':''}">${i+1} ${x.t}</button>`).join('')}</div></div></div>
+  <div class="paper" id="paper">${dn?`<div class="donebar">✅ 這一站已在 ${dt(dn)} 送出。仍然可以修改，改完再按一次送出。</div>`:''}<h3>${CN[s]}、 ${st.steps[s].t}</h3>${st.steps[s].b.map(blockH).join('')}
+   ${last?`<div class="submitzone"><div class="how">① 每一題寫好 ② 按「送出這一站」 ③ 看到「已送出」才算完成</div><button class="btn pri big" data-a="submit" data-n="${n}">✅ 送出這一站</button><div class="msg" id="smsg"></div></div>`:''}</div>
+  <div class="nav sans"><button class="btn" data-a="prev" ${s===0?'disabled':''}>← 上一步</button><span class="savestat">${statusText()}</span>${last?(n<B.st.length?`<button class="btn amb" data-go="${B.id}-s${n+1}">前往第 ${n+1} 站 →</button>`:`<button class="btn amb" data-go="${B.id}-notes">產生我的閱讀筆記 →</button>`):`<button class="btn amb" data-a="next">下一步 →</button>`}</div></div>`}
+
+/* ---------- 閱讀筆記 ---------- */
+let full=false,newpage=false;
+const ans=v=>len(v)?`<div class="ans">${esc(v)}</div>`:'<div class="ans e">（未填寫）</div>';
+function noteB(b){const v=data.a[b.k];if(!full&&!b.key)return '';
+ switch(b.t){case 'text':case 'short':return `<div class="blk2"><h3>${b.label}</h3>${ans(v)}</div>`;
+  case 'page':return len(v)?`<div class="pgref">頁碼：${esc(v)}</div>`:'';
+  case 'chips':return `<div class="blk2"><h3>${b.label}</h3><div>${esc(Array.isArray(v)?v.join('、'):v||'（未選）')}</div></div>`;
+  case 'pick':return `<div class="blk2"><b>${b.label}：</b>${esc(itemName(b.src,v)||'（未選）')}</div>`;
+  case 'cards':{const L=items(b.k);if(!L.length)return `<h3>${b.label}</h3>${ans('')}`;
+   if(!full){const fs=b.fields.filter(f=>f.b);return `<h3>${b.label}</h3><table class="t"><thead><tr><th style="width:4%">#</th>${fs.map(f=>`<th>${f.label.split('：')[0].split('？')[0].split('（')[0]}</th>`).join('')}</tr></thead><tbody>${L.map((it,i)=>`<tr><td>${i+1}</td>${fs.map(f=>`<td>${esc(fmtVal(b,f,it))}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+   return `<h3>${b.label}</h3>${L.map((it,i)=>`<div class="blk2"><table class="t"><tr><th colspan="2">${b.item} ${i+1}</th></tr>${b.fields.map(f=>`<tr><th style="width:28%">${f.label.split('：')[0].split('？')[0]}</th><td>${esc(fmtVal(b,f,it))}</td></tr>`).join('')}</table></div>`).join('')}`}
+  case 'matrix':return `<div class="blk2"><h3>${b.label}</h3><table class="t"><thead><tr><th></th>${b.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r,ri)=>`<tr><th>${r}</th>${b.cols.map((c,ci)=>`<td>${esc(V(`a.${b.k}.${ri}_${ci}`))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  case 'map2d':case 'relmap':case 'bars':return `<div class="blk2">${DRAW[b.t](b)}</div>`;
+  case 'flow':return `<div class="blk2"><h3>生命 → 思想 → 音樂</h3><table class="t"><tr>${b.boxes.map((x,i)=>`<td><b>${x.split('：')[0]}</b><br>${esc(V(`a.${b.k}.${i}`))}</td>`).join('')}</tr></table></div>`;
+  case 'zones':return `<div class="blk2"><b>參觀動線：</b>入口 → ${items(b.src).map((z,i)=>`${i+1}. ${esc(z.title||'')}`).join(' → ')} → 出口</div>`;
+  case 'emoline':return `<div class="blk2"><h3>情緒變化</h3>${items(b.src).map((e,i)=>`<div>${i+1}. ${esc(e.title||'')}：${esc((e.emo1||[]).join('、'))} → ${esc((e.emo2||[]).join('、'))}</div>`).join('')}</div>`;
+  case 'tally':{const c={};items(b.src).forEach(it=>(it[b.f]||[]).forEach(x=>c[x]=(c[x]||0)+1));return `<div class="blk2"><b>衝突類型統計：</b>${Object.keys(c).sort((a,b2)=>c[b2]-c[a]).map(k=>`${esc(k)} ${c[k]}`).join('、')||'—'}</div>`}
+  case 'classify':{const L=items(b.src).filter(it=>len(it.title));return `<div class="blk2"><h3>${b.label}</h3><table class="t">${b.groups.map(g=>`<tr><th style="width:28%">${g}</th><td>${L.filter(it=>V(`a.${b.k}.${it.id}`)===g).map(it=>esc(it.title)).join('、')}</td></tr>`).join('')}</table></div>`}
+  case 'factsort':return '';
+  case 'reveal':{const d=v||{};return `<div class="blk2"><h3>挑戰情境</h3><div class="pgref">${esc(b.stories[d.si||0])}</div><table class="t">${b.qs.map(q=>`<tr><th style="width:30%">${q[1]}</th><td>${esc(d[q[0]]||'')}</td></tr>`).join('')}</table></div>`}
+  case 'h':return full?`<h3>${b.h}</h3>`:'';}
+ return ''}
+function pageIndex(){const r=[];B.st.forEach((s,si)=>s.steps.forEach(p=>p.b.forEach(b=>{
+  if(b.t==='page'&&len(data.a[b.k]))r.push([data.a[b.k],s.t,'']);
+  if(b.t==='cards'&&b.fields.some(f=>f.type==='page'))items(b.k).forEach(it=>{const pf=b.fields.find(f=>f.type==='page');if(len(it[pf.f]))r.push([it[pf.f],s.t,fmtVal(b,b.fields[0],it)||it.title||''])})})));
+ const n=p=>{const m=String(p).match(/\d+/);return m?+m[0]:9999};return r.sort((a,b)=>n(a[0])-n(b[0]))}
+function notesDoc(){const done=Object.keys(data.done).length;const P=pageIndex();
+ return `<div class="doc ${newpage?'newpage':''}"><div class="cover"><svg viewBox="0 0 240 250" width="120" aria-hidden="true">${ART[B.art]}</svg><div class="k">知識王閱讀思維訓練室　${B.no}</div><h1>《${esc(B.note)}》</h1><div class="m">${esc(B.title)}｜${esc(B.mission)}</div>
+  <table><tr><td>班級座號</td><td>${esc(CL(data.cls))} ${esc(data.seat)} 號</td></tr><tr><td>姓名</td><td>${esc(data.name)}</td></tr><tr><td>閱讀日期</td><td>${esc(data.readDate||'')}</td></tr><tr><td>完成任務</td><td>${done} / 5 站</td></tr><tr><td>版本</td><td>${full?'完整版':'精簡版（比賽攜帶）'}</td></tr></table></div>
+  ${B.st.map((s,i)=>`<section class="ch"><h2>${CN[i]}、${s.t}</h2>${s.steps.map(p=>p.b.map(noteB).join('')).join('')}</section>`).join('')}
+  <section class="ch"><h2>頁碼索引</h2>${P.length?`<table class="t"><thead><tr><th style="width:14%">頁碼</th><th>內容</th><th style="width:24%">出自</th></tr></thead><tbody>${P.map(p=>`<tr><td>${esc(p[0])}</td><td>${esc(p[2])}</td><td>${esc(p[1])}</td></tr>`).join('')}</tbody></table>`:ans('')}</section></div>`}
+function notesView(){return `<div class="notesctl sans noprint"><h2 style="margin:0 0 6px;font-size:30px">產生我的閱讀筆記</h2>
+  <div class="note">「精簡版」只放重點，適合帶進知識王競賽；「完整版」包含所有作答。列印時選 A4、直向，或另存為 PDF。</div>
+  <label class="pg" style="margin:10px 0">閱讀日期 <input type="date" data-k="readDate" value="${esc(data.readDate||'')}" style="width:220px"></label>
+  <div class="chips"><button class="chip ${!full?'on':''}" data-a="nfull" data-v="0">精簡版（比賽攜帶）</button><button class="chip ${full?'on':''}" data-a="nfull" data-v="1">完整版</button><button class="chip ${newpage?'on':''}" data-a="npage">每站從新的一頁開始</button></div>
+  <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri big" data-a="print">🖨 列印／另存 PDF</button><a class="btn" href="#${B.id}">← 本書首頁</a></p><div class="note" id="printnote"></div></div><div class="printarea">${notesDoc()}</div>`}
+
+/* ---------- 路由 ---------- */
+function render(){const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^([a-z]{2})(?:-(s[1-5]|notes))?$/);
+ if(!m||!BOOKS[m[1]]){location.replace('index.html#shelf');return}
+ if(!B||B.id!==m[1]){if(data&&saveT){clearTimeout(saveT);data.upd=Date.now();LS.set(dkey(),data)}B=Object.assign({id:m[1]},BOOKS[m[1]]);data=null;cloudOff=false;const c=LS.get('bcur:'+B.id),d=c&&LS.get('bk:'+B.id+':'+c);if(d){data=norm(d);if(API)enter(data.cls,data.seat,data.name,true).then(ok=>{if(ok)render()})}}
+ document.title=`${B.title}｜知識王閱讀思維訓練室`;header();const app=$('#app');BLKS={};
+ if(m[2]&&!data){app.innerHTML=bookHome();toast('請先填班級、座號、姓名');return}
+ if(m[2]==='notes'){app.innerHTML=notesView();mark(null);return}
+ if(m[2]){const n=+m[2].slice(1);app.innerHTML=stationH(n);mark(n);return}
+ app.innerHTML=bookHome()}
+function mark(n){if(!data)return;data.last={s:n,step:n?ui.step[n]:0,t:Date.now()};save()}
+const go=r=>{location.hash=r};
+
+/* ---------- 動作 ---------- */
+async function ensureId(){if(!$('#nm'))return !!data;const cls=$('#cls').value.trim(),sr=$('#seat').value.trim(),name=$('#nm').value.trim();const seat=/^\d{1,2}$/.test(sr)?String(+sr):'';
+ if(!cls){toast('請填班級');$('#cls').focus();return false}if(!seat||+seat<1||+seat>60){toast('座號請填 1～60 的數字');$('#seat').focus();return false}if(!name){toast('請填姓名');$('#nm').focus();return false}
+ if(data&&data.cls===cls&&data.seat===seat&&data.name===name)return true;if(data)save(true);return enter(cls,seat,name)}
+const curN=()=>{const m=location.hash.match(/-s(\d)/);return m?+m[1]:0};
+const blkOf=k=>BLKS[k];
+const A={
+ async start(){if(await ensureId())go(B.id+'-s1')},
+ async resume(){if(!(await ensureId()))return;const l=data.last;if(l&&l.s){ui.step[l.s]=l.step;go(B.id+'-s'+l.s)}else if(l)go(B.id+'-notes');else go(B.id+'-s1')},
+ async notes(){if(await ensureId())go(B.id+'-notes')},
+ async logout(){if(dirty||pushing){await push()}LS.del('bcur:'+B.id);data=null;go(B.id);render();toast('已登出')},
+ step(e){ui.step[curN()]=+e.dataset.i;save(true);render();scrollTo(0,0)},
+ next(){ui.step[curN()]++;save(true);render();scrollTo(0,0)},
+ prev(){ui.step[curN()]--;render();scrollTo(0,0)},
+ submit(e){submit(+e.dataset.n)},
+ cAdd(e){const k=e.dataset.k;const id=uid();data.a[k]=items(k).concat([{id}]);ui.open[id]=true;save();render();setTimeout(()=>{const c=document.querySelectorAll(`[data-k^="a.${k}."]`);const el=c[c.length-1];el&&el.closest('.card').scrollIntoView({block:'center'})},30)},
+ cTog(e){const id=e.dataset.id;ui.open[id]=!ui.open[id];render()},
+ cDel(e){const k=e.dataset.k,i=+e.dataset.i;ask('刪除這一張？','刪除後無法復原。','刪除',()=>{data.a[k].splice(i,1);save();render()})},
+ cUp(e){mv(e.dataset.k,+e.dataset.i,-1)},cDn(e){mv(e.dataset.k,+e.dataset.i,1)},
+ rvDraw(e){const b=Object.values(BLKS).find(x=>x.k===e.dataset.k)||findBlk(e.dataset.k);const d=data.a[e.dataset.k];d.si=((d.si||0)+1)%b.stories.length;save();render()},
+ rvNext(e){const k=e.dataset.k;const b=findBlk(k);const d=data.a[k];const q=b.qs[(d.rev||1)-1][0];if(!len(d[q])){toast('先寫下這一題的想法，再看下一題');return}d.rev=(d.rev||1)+1;save();render();setTimeout(()=>{const t=document.querySelectorAll('#paper textarea');const el=t[t.length-1];el&&(el.focus(),el.scrollIntoView({block:'center'}))},30)},
+ tmGo(e){if(timer){clearInterval(timer);timer=null;render();return}const end=Date.now()+(+e.dataset.n)*60000;timer=setInterval(()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));const el=$('#tm');if(el)el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){clearInterval(timer);timer=null;toast('⏰ 時間到！整理一下你的答案',5000);render()}},500);render()},
+ nfull(e){full=e.dataset.v==='1';render()},npage(){newpage=!newpage;render()},
+ print(){try{window.print()}catch(x){}const p=$('#printnote');if(p)p.textContent='若沒有跳出列印視窗，請按 Ctrl+P（Mac：⌘+P）。'}
+};
+function findBlk(k){for(const s of B.st)for(const p of s.steps)for(const b of p.b)if(b.k===k)return b}
+function mv(k,i,d){const a=items(k),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();render()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();const r=g.dataset.go;if(!data){ensureId().then(ok=>ok&&go(r));return}go(r);scrollTo(0,0);return}
+ const c=e.target.closest('[data-chip]');if(c){const k=c.dataset.chip,v=c.dataset.v;if(c.dataset.multi==='1'){let a=V(k);a=Array.isArray(a)?a:[];a=a.includes(v)?a.filter(x=>x!==v):a.concat(v);setP(data,k,a)}else setP(data,k,V(k)===v?'':v);save();const y=scrollY;render();scrollTo(0,y);return}
+ const a=e.target.closest('[data-a]');if(a&&A[a.dataset.a]){e.preventDefault();A[a.dataset.a](a)}});
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(!k||!data)return;let v=t.value;if(t.dataset.num)v=+v;if(typeof v==='string'&&v.length>6000)v=v.slice(0,6000);setP(data,k,v);save();
+ if(t.dataset.num){const s=t.parentElement.querySelector('[data-show]');if(s)s.textContent=v}
+ const rd=t.dataset.redraw;if(rd){const b=BLKS[rd]||findBlk(rd);const f=$('#fig-'+rd);const fb=b&&b.t==='cards'?Object.values(BLKS).find(x=>(x.t==='relmap'||x.t==='bars')&&x.src===rd):b;if(f&&fb)f.innerHTML=DRAW[fb.t](fb)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'&&t.dataset.k){setP(data,t.dataset.k,t.value);save();const y=scrollY;render();scrollTo(0,y)}if(t.dataset&&t.dataset.k==='readDate'){save(true);render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&['cls','seat','nm'].includes(e.target.id)){e.preventDefault();A.start()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&data)save(true)});
+window.addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
