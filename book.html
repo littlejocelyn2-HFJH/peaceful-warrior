@@ -7,7 +7,7 @@
 <meta name="claude:search" content="知識王閱讀思維訓練室的第二到第六冊閱讀任務：動物農莊、泡泡紙男孩、貝多芬、動物眼中的世界、大醫院小醫師。每本書有不同的互動思考任務與可列印的精簡閱讀筆記。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;700;900&family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;700;900&family=Archivo+Black&family=Patrick+Hand+SC&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* 與第一冊同一套視覺：深藍綠夜色、米白紙面、橘黃重點、朱紅剪紙 */
 :root{--night:#0f2c31;--night3:#1f525a;--cream:#f3ead8;--paper:#fbfaf6;--line:#e7e3da;--ink:#1e2a2c;--mute:#5d6b6d;--amber:#e5a02e;--amber2:#c9831a;--cut:#c8432b;--seal:#1d3a40;--gray:#f4f2ed;--bd:#d3cec3;--ok:#2f7d5b}
@@ -28,6 +28,7 @@ main{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(3vw,14px) 8
 .btn.pri{background:var(--cut);border-color:var(--cut);color:#fff}.btn.amb{background:var(--amber);border-color:var(--amber);color:#2a1a00}.btn.big{font-size:26px;min-height:64px}.btn:disabled{opacity:.5;cursor:not-allowed}
 .btn:focus-visible,.tbtn:focus-visible,.chip:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .note{font-size:18px;color:var(--mute)}
+.esub{color:#cfe0dc;font-size:20px;margin:-4px 0 8px}.theme-bw .esub{color:#444;font-family:"Patrick Hand SC",sans-serif;font-size:24px}
 </style>
 </head>
 <body>
@@ -179,6 +180,39 @@ body.theme-af{--night:#f6f6f3;--cream:#ffffff;--paper:#ffffff;--cut:#2448d8;--in
 .theme-af .minilinks a,.theme-af .minilinks button{color:#2448d8}
 @media print{.theme-af .doc{border:0}}
 </style>
+<style>
+/* 泡泡紙男孩主題：粗黑墨線、淡藍與淡黃平塗、手寫大寫字 */
+body.theme-bw{--night:#f4f1ea;--cream:#fffdf6;--paper:#fffdf6;--cut:#111;--ink:#111;--line:#ece6d6;background:#f4f1ea;color:#111;font-family:"Noto Sans TC","PingFang TC",sans-serif}
+.theme-bw .top{background:#f4f1ea;border-bottom:3px solid #111}.theme-bw .brand{color:#111}.theme-bw .brand .dot{border-color:#111;color:#111;background:#f2e7a0}
+.theme-bw .who{color:#333}.theme-bw .who b{color:#111;background:#f2e7a0;padding:0 4px}.theme-bw .tbtn{color:#111;border:2.5px solid #111;background:#fff}.theme-bw .tbtn:hover{background:#8ec5dc;color:#111}
+.theme-bw h1,.theme-bw h2,.theme-bw h3,.theme-bw .qh,.theme-bw .mission,.theme-bw .st .nm,.theme-bw .qt{font-family:"LXGW WenKai TC","Patrick Hand SC","Noto Sans TC",sans-serif;font-weight:700}
+.theme-bw .hero{color:#111}.theme-bw .hero h1{font-size:clamp(40px,5vw,58px)}.theme-bw .vol{color:#111;border-color:#111}.theme-bw .core{color:#333}
+.theme-bw .eng{font-family:"Patrick Hand SC",sans-serif;font-size:clamp(60px,9vw,112px);line-height:.92;margin:0 0 16px;color:#111}
+.theme-bw .eng span{display:block}.theme-bw .eng .l2{display:flex;align-items:center;gap:16px}
+.theme-bw .eng .aside{flex:none;width:8.6em;font:700 15px/1.3 "LXGW WenKai TC","Noto Sans TC",sans-serif;color:#111;margin:0;border-left:4px solid #8ec5dc;padding-left:8px}
+.theme-bw .namebox{background:#fff;border:3px solid #111;border-radius:16px;box-shadow:8px 8px 0 #8ec5dc}
+.theme-bw .btn{border:3px solid #111;border-radius:12px;box-shadow:4px 4px 0 #111}.theme-bw .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #111}
+.theme-bw .btn.pri{background:#f2e07a;color:#111;border-color:#111}.theme-bw .btn.amb{background:#8ec5dc;color:#111;border-color:#111}
+.theme-bw .poster{background:#fffdf6}
+.theme-bw .poster.big{aspect-ratio:1/1.1;border:3px solid #111;border-radius:16px}
+.theme-bw .poster.big svg{inset:auto;height:auto}
+.theme-bw .poster.big .p1{width:86%;left:6%;bottom:6%}.theme-bw .poster.big .p2{width:58%;left:30%;top:12%;transform:rotate(-16deg)}.theme-bw .poster.big .p3{width:34%;left:3%;top:4%}
+.theme-bw .poster.big b{position:absolute;font-family:"Patrick Hand SC",sans-serif;font-size:clamp(48px,7vw,88px);color:#111;line-height:1}.theme-bw .w1{right:6%;top:4%;transform:rotate(8deg)}
+.theme-bw .map h2,.theme-bw .map p.sub{color:#111}
+.theme-bw .st{border:3px solid #111;border-radius:16px;box-shadow:5px 5px 0 #111}.theme-bw .st .cap{border-top:3px solid #111}.theme-bw .st .no{color:#111}
+.theme-bw .sheet{border:3px solid #111;border-radius:16px;box-shadow:8px 8px 0 #111}.theme-bw .shead{border-bottom:3px solid #111;background:#f2e7a0}.theme-bw .shead .no{color:#111}
+.theme-bw .steps button{border-width:2.5px}.theme-bw .steps button.cur{background:#111}
+.theme-bw .chip.on{background:#8ec5dc;color:#111;border:2px solid #111}
+.theme-bw .lastpin{background:#f2e7a0;border:2px solid #111}.theme-bw .hint{background:#eaf5fa;border-left-color:#8ec5dc}
+.theme-bw .card{border:2.5px solid #111;border-radius:12px}.theme-bw .card.ok{border-left:10px solid #8ec5dc}.theme-bw .tl .card::before{background:#f2e7a0;border:3px solid #111}
+.theme-bw .card.ice{background:linear-gradient(#fff 0 46%,#d6ecf5 46% 100%)}
+.theme-bw .mx th{background:#f2e7a0}.theme-bw .story{background:#eaf5fa;border:2.5px solid #111;border-radius:12px}.theme-bw .donebar{background:#eaf5fa;border:2.5px solid #111;color:#111}
+.theme-bw .emo span{background:#eaf5fa;border:1.5px solid #111}.theme-bw .timer b{color:#111}
+.theme-bw .notesctl{border:3px solid #111;border-radius:16px}.theme-bw .doc{box-shadow:8px 8px 0 #8ec5dc;border:3px solid #111}
+.theme-bw .minilinks a,.theme-bw .minilinks button{color:#111}
+@media print{.theme-bw .doc{border:0}}
+</style>
+
 <script src="config.js?v=3"></script>
 <script>
 {
@@ -223,6 +257,15 @@ Object.assign(ART,{
  hen:doodle('M72 150 C62 112 98 92 130 102 C160 92 192 104 192 130 C192 162 166 178 136 178 C104 180 80 172 72 150Z M72 150 C70 120 74 96 86 88 C98 80 112 86 114 100 M88 76 q5 -12 10 0 q5 -12 10 0 M82 92 L66 98 L82 104 M186 108 L210 84 M190 118 L216 104 M192 130 L218 124 M118 180 L114 212 l-12 6 M114 212 l12 6 M146 178 L148 212 l-12 6 M148 212 l12 6 M118 132 C132 152 162 148 168 130',dot(96,94)),
  mill2:doodle('M98 216 L110 112 L132 112 L144 216 M112 216 L112 190 L128 190 L128 216 M121 106 L72 60 M121 106 L172 56 M121 106 L168 160 M121 106 L74 150 M80 68 L96 54 M164 64 L150 50 M160 152 L174 140 M82 142 L68 128 M40 220 Q120 206 206 220')
 });
+const K='#111',LB='#8ec5dc',LY='#f2e7a0';
+const ink=x=>`<g stroke="${K}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${x}</g>`;
+Object.assign(ART,{
+ board:`<circle cx="168" cy="72" r="48" fill="${LY}"/>`+ink(`<path d="M28 166 Q30 146 54 148 L188 134 Q214 132 216 152 Q216 170 192 172 L58 186 Q32 188 28 166Z" fill="${LB}"/><path d="M56 166 L190 152" fill="none" stroke-dasharray="2 10"/><path d="M64 184 L72 198 M166 172 L172 188" fill="none"/><circle cx="74" cy="204" r="13" fill="#fff"/><circle cx="174" cy="194" r="13" fill="#fff"/>`),
+ sneaker:`<circle cx="70" cy="70" r="40" fill="${LY}"/>`+ink(`<path d="M64 106 L70 50 L106 46 L104 108Z" fill="${K}"/><path d="M40 156 C38 116 68 100 96 106 L122 122 C142 130 172 128 198 138 C216 144 218 170 202 174 L54 180 C42 180 40 170 40 156Z" fill="#fff"/><path d="M42 166 L214 160" fill="none"/><path d="M102 114 l14 -10 M114 124 l14 -10 M126 132 l14 -10" fill="none"/><path d="M54 180 L202 174 L202 186 L54 192Z" fill="${LB}"/>`),
+ bubbles:ink([0,1,2,3,4].map(r=>[0,1,2,3].map(c=>{const x=52+c*44+(r%2)*22,y=44+r*40;return (r*4+c)%5===3?`<path d="M${x-14} ${y} l8 -4 l-2 -10 l8 6 l6 -8 l2 10 l10 0 l-8 6 l6 8 l-10 -2 l-4 10 l-4 -10 l-10 2z" fill="${LY}"/>`:`<circle cx="${x}" cy="${y}" r="17" fill="${LB}"/><path d="M${x-7} ${y-6} q4 -5 9 -4" fill="none" stroke-width="3" stroke="#fff"/>`}).join('')).join('')),
+ think:ink(`<path d="M48 120 C20 120 20 80 48 78 C46 46 92 38 104 60 C118 32 170 36 172 66 C206 62 220 104 192 118 C204 150 160 168 140 150 C124 174 76 172 70 148 C50 152 36 134 48 120Z" fill="#fff"/><circle cx="66" cy="182" r="12" fill="#fff"/><circle cx="46" cy="212" r="7" fill="#fff"/>`)+`<text x="122" y="128" text-anchor="middle" font-size="72" font-family="Patrick Hand SC,sans-serif" fill="${K}">?</text><circle cx="182" cy="196" r="30" fill="${LB}" stroke="${K}" stroke-width="5"/>`,
+ mic:`<circle cx="164" cy="74" r="44" fill="${LB}"/>`+ink(`<rect x="94" y="34" width="52" height="92" rx="26" fill="${LY}"/><path d="M96 66 H144 M96 88 H144 M108 36 V124 M132 36 V124" fill="none" stroke-width="3"/><path d="M76 98 Q76 154 120 154 Q164 154 164 98" fill="none"/><path d="M120 154 L120 204 M88 208 L152 208" fill="none"/>`)
+});
 const poster=(key,tag,sx=40,sy=40)=>`<div class="poster"><svg viewBox="0 0 240 250" aria-hidden="true">${ART[key]}${B&&B.theme?'':seal(sx,sy)}</svg>${tag||''}</div>`;
 const tagT=(rows,pos)=>`<table class="tag" style="${pos}">${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
 
@@ -240,7 +283,7 @@ const CONF=['專業與人情','制度與個人','病人意願與家屬意願','�
 
 /* ---------- 五本書 ---------- */
 const BOOKS={
-af:{no:'第二冊',title:'動物農莊',mission:'動物農莊制度改革委員會',core:'從故事理解走向權力分析、制度設計與批判思考',note:'動物農莊制度改革與閱讀思考筆記',art:'pig',arts:['pig','horse','sheep','hen','mill2'],theme:'af',eng:['animal','farm'],aside:'一座農場、<br>一場革命、<br>一套會變的規則',role:'改革委員',
+af:{no:'第二冊',title:'動物農莊',mission:'動物農莊制度改革委員會',core:'從故事理解走向權力分析、制度設計與批判思考',note:'動物農莊制度改革與閱讀思考筆記',art:'pig',arts:['pig','horse','sheep','hen','mill2'],theme:'af',hero:{l:[['horse','p1'],['pig','p2'],['hen','p3']],w:[['all','w1'],['equal?','w2']]},eng:['animal','farm'],aside:'一座農場、<br>一場革命、<br>一套會變的規則',role:'改革委員',
  st:[
  {t:'農場事件調查',goal:'從革命前到革命後，建立事件時間線',steps:[
   {t:'事件時間線',b:[NOTE('依故事順序新增事件，至少 6 個。每個事件都要寫出它<b>造成的影響</b>，並記下相關人物和頁碼。'),
@@ -272,7 +315,7 @@ af:{no:'第二冊',title:'動物農莊',mission:'動物農莊制度改革委員�
    '【新情境，非書中情節】「青草牧場」原本每週開全體大會。最近主持的山羊說「大家太忙，改成每月一次」，議題也只由牠決定；提出反對意見的動物，下週就被分配到最累的工作。'],
    qs:[['warn','你注意到哪些警訊？至少兩個。',''],['link','對照《動物農莊》哪個情節？','寫出頁碼'],['risk','如果不處理，可能會怎麼發展？',''],['act','你會先採取哪三個行動？','依優先順序寫'],['block','你的行動可能遇到什麼阻力？怎麼應對？','']]}]}]}
  ]},
-bw:{no:'第三冊',title:'泡泡紙男孩',sub:'The Bubble Wrap Boy',mission:'人物專訪與成長解密',core:'人物心理分析、同理理解、情節推論及觀點表達',note:'泡泡紙男孩人物成長分析與專訪筆記',art:'skate',role:'專訪記者',
+bw:{no:'第三冊',title:'泡泡紙男孩',sub:'The Bubble Wrap Boy',mission:'人物專訪與成長解密',core:'人物心理分析、同理理解、情節推論及觀點表達',note:'泡泡紙男孩人物成長分析與專訪筆記',art:'board',arts:['bubbles','sneaker','think','mic','board'],theme:'bw',eng:['POP THE','BUBBLE.'],aside:'一份人物專訪<br>與成長解密任務',hero:{l:[['board','p1'],['sneaker','p2'],['bubbles','p3']],w:[['POP!','w1']]},role:'專訪記者',
  st:[
  {t:'人物關係圖',goal:'Charlie 身邊的人如何影響他',steps:[
   {t:'人物卡',b:[NOTE('先完成 Sinus 和 Charlie 的母親，再新增至少 2 位你認為重要的人物。'),
@@ -492,13 +535,13 @@ async function submit(n){const st=B.st[n-1];const msg=t=>{const m=$('#smsg');if(
 /* ---------- 畫面 ---------- */
 function header(){$('#top').innerHTML=`<div class="top sans"><a class="brand" href="index.html#shelf"><span class="dot">知</span>知識王閱讀思維訓練室</a><div class="who">${data?`<span>閱讀者：<b>${esc(who(data))}</b></span><a class="tbtn" href="#${B.id}-notes">我的閱讀筆記</a><button class="tbtn" data-a="logout">登出</button>`:''}<a class="tbtn" href="#${B.id}">本書首頁</a><a class="tbtn" href="index.html#shelf">📚 書櫃</a></div></div>`}
 function bookHome(){const id=data||LS.get('lastid')||{};const last=data&&data.last;
- return `<section class="hero"><div>${B.eng?`<div class="eng"><span>${B.eng[0]}</span><span class="l2"><p class="aside">${B.aside}</p>${B.eng[1]}</span></div>`:''}<span class="vol">${B.no}</span><h1>${esc(B.title)}</h1>${B.sub?`<div style="color:#cfe0dc;font-size:20px;margin:-4px 0 8px">${B.sub}</div>`:''}<p class="mission">任務：${B.mission}</p><p class="core">核心訓練：${B.core}</p>
+ return `<section class="hero"><div>${B.eng?`<div class="eng"><span>${B.eng[0]}</span><span class="l2"><p class="aside">${B.aside}</p>${B.eng[1]}</span></div>`:''}<span class="vol">${B.no}</span><h1>${esc(B.title)}</h1>${B.sub?`<div class="esub">${B.sub}</div>`:''}<p class="mission">任務：${B.mission}</p><p class="core">核心訓練：${B.core}</p>
   <div class="namebox"><div class="idrow"><label>班級<input id="cls" type="text" maxlength="10" placeholder="例：801" value="${esc(id.cls||'')}"></label><label>座號<input id="seat" type="text" inputmode="numeric" maxlength="2" placeholder="1～60" value="${esc(id.seat||'')}"></label><label>姓名<input id="nm" type="text" maxlength="20" placeholder="你的姓名" value="${esc(id.name||'')}"></label></div>
    <div class="welcome">${data?`歡迎，${esc(who(data))}。本書已完成 ${Object.keys(data.done).length} / 5 站。`:'先讀實體書，再填好班級、座號、姓名開始任務。'}</div>
    ${last?`<div class="lastpin">📌 上次（${dt(last.t)}）做到：${last.s?`第${last.s}站 ${B.st[last.s-1].t}`:'閱讀筆記'}</div>`:''}
    <div class="bigbtns"><button class="btn pri big" data-a="start">開始任務</button><div class="row2"><button class="btn" data-a="resume">繼續上次進度</button><button class="btn" data-a="notes">我的閱讀筆記</button></div></div>
    <div class="minilinks sans"><a href="index.html#shelf">← 回書櫃</a>${data?'<button data-a="logout">登出／換人</button>':''}</div></div>
- </div>${B.theme?`<div class="poster big"><svg viewBox="0 0 240 250" aria-hidden="true">${ART.horse}</svg><svg viewBox="0 0 240 250" aria-hidden="true" class="p2">${ART.pig}</svg><svg viewBox="0 0 240 250" aria-hidden="true" class="p3">${ART.hen}</svg><b class="w1">all</b><b class="w2">equal?</b></div>`:poster(B.art,tagT([['書名',B.short||B.title],['任務',B.mission.slice(0,10)],['身分',B.role]],'right:5%;bottom:7%'),46,46)}</section>
+ </div>${B.hero?`<div class="poster big">${B.hero.l.map(([a,c])=>`<svg viewBox="0 0 240 250" aria-hidden="true" class="${c}">${ART[a]}</svg>`).join('')}${B.hero.w.map(([t,c])=>`<b class="${c}">${t}</b>`).join('')}</div>`:poster(B.art,tagT([['書名',B.short||B.title],['任務',B.mission.slice(0,10)],['身分',B.role]],'right:5%;bottom:7%'),46,46)}</section>
  <section class="map"><h2>五站任務</h2><p class="sub">建議依序完成；每一站都可以隨時回來修改。</p><div class="stations">${B.st.map((s,i)=>{const dn=data&&data.done[i+1];return `<button class="st" data-go="${B.id}-s${i+1}">${poster(B.arts?B.arts[i]:B.art,B.theme?'':tagT([['站別','第'+CN[i]+'站']],'right:4%;bottom:6%'),40,40)}<span class="cap"><span class="no">第 ${i+1} 站</span><span class="nm">${s.t}</span><span class="stat ${dn?'done':''}">${dn?'✅ 已送出 '+dt(dn):s.goal}</span></span></button>`}).join('')}</div></section>`}
 function stationH(n){const st=B.st[n-1];let s=Math.min(ui.step[n]??(data.last&&data.last.s===n?data.last.step:0),st.steps.length-1);ui.step[n]=s;const last=s===st.steps.length-1;const dn=data.done[n];
  return `<div class="sheet"><div class="shead">${poster(B.arts?B.arts[n-1]:B.art,'',40,40)}<div><div class="no">${B.short||B.title}｜第 ${n} 站</div><h2>${st.t}</h2><p class="goal">${st.goal}</p><div class="steps">${st.steps.map((x,i)=>`<button data-a="step" data-i="${i}" class="${i===s?'cur':''}">${i+1} ${x.t}</button>`).join('')}</div></div></div>
