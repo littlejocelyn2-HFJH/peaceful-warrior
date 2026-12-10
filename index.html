@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知識王閱讀思維訓練室</title>
+<meta name="claude:search" content="國中生自主閱讀思考訓練網站，第一冊《深夜加油站遇見蘇格拉底》。學生依六站任務整理時間線、人物分析、思想探索、生活情境與訓練營企畫，最後輸出可列印的 A4 閱讀筆記。深藍綠底、米白紙面、剪紙風格插圖與印章。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  安靜、專注的深夜閱讀室；不幼稚，像一本好好做的習作簿
+   IDEA   深夜加油站的值班日誌＋剪紙海報：紅色剪紙物件、圓形印章、斜貼的小資料卡
+   PICTURE 每一站一個剪紙物件（加油機、溢出的茶杯、路燈、考卷、吊環、筆記本）
+   COLOUR 深藍綠夜色為底、米白紙面、橘黃重點、朱紅剪紙
+   TYPE   Noto Serif TC 標題與作答；Noto Sans TC 標籤；字級放大給教室與平板 */
+:root{--night:#0f2c31;--night2:#163c43;--night3:#1f525a;--cream:#f3ead8;--paper:#fbfaf6;--line:#e7e3da;--ink:#1e2a2c;--mute:#5d6b6d;--amber:#e5a02e;--amber2:#c9831a;--cut:#c8432b;--seal:#1d3a40;--gray:#f4f2ed;--bd:#d3cec3;--ok:#2f7d5b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--night);color:var(--ink);font:22px/1.7 "Noto Serif TC","Songti TC","PMingLiU",serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sans{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+</style>
+</head>
+<body>
+
+<style>
+/* 頁首 */
+.top{position:sticky;top:0;z-index:30;background:var(--night);border-bottom:1px solid #2a5a62;display:flex;align-items:center;gap:14px;padding:10px max(3vw,14px);flex-wrap:wrap}
+.brand{color:var(--cream);text-decoration:none;font-weight:900;font-size:24px;letter-spacing:.04em;display:flex;align-items:center;gap:10px;cursor:pointer;background:none;border:0;padding:0}
+.brand .dot{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--amber);display:grid;place-items:center;font-size:15px;color:var(--amber)}
+.who{margin-left:auto;color:#cfe0dc;font-size:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.who b{color:var(--amber)}
+.tbtn{background:transparent;border:1.5px solid #4c7f86;color:var(--cream);border-radius:999px;padding:6px 16px;font-size:18px;cursor:pointer;min-height:44px}
+.tbtn:hover{border-color:var(--amber);color:var(--amber)}
+.pvbar{background:var(--amber);color:#2a1a00;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px max(3vw,14px);font-size:18px}
+.pvbar button{background:#fff8e8;border:1px solid #a4741c;border-radius:6px;padding:4px 12px;font-size:18px;cursor:pointer;min-height:40px}
+.pvbar button.on{background:#2a1a00;color:#fff8e8}
+main{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(3vw,14px) 80px}
+</style>
+<header id="top"></header>
+<main id="app"><p style="color:#cfe0dc">載入中…</p></main>
+<div id="toast" class="sans" role="status" aria-live="polite"></div>
+<div id="modal"></div>
+
+<style>
+/* 首頁 */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,54px);align-items:center;color:var(--cream)}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.12;margin:0 0 14px;font-weight:900;text-wrap:balance}
+.vol{display:inline-block;color:var(--amber);font-size:22px;border-bottom:2px solid var(--amber);padding-bottom:2px;margin-bottom:14px}
+.book{font-size:clamp(26px,3.2vw,34px);font-weight:600;margin:4px 0}
+.mission{color:#cfe0dc;font-size:22px;margin:0 0 22px}
+.namebox{background:var(--cream);color:var(--ink);border-radius:10px;padding:20px 22px;box-shadow:0 10px 0 #0a2125}
+.namebox label{font-size:20px;font-weight:600}
+.namerow{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.namerow input{flex:1 1 200px;background:var(--gray);border:1px solid var(--bd);border-radius:4px;padding:10px 14px;font-size:23px}
+.namerow input:focus{outline:none;background:#fff;border-color:var(--cut)}
+.idrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr) minmax(0,1.4fr);gap:10px}.idrow label{font-size:20px;font-weight:600}.idrow input{display:block;width:100%;margin-top:4px;background:var(--gray);border:1px solid var(--bd);border-radius:4px;padding:10px 12px;font-size:23px}.idrow input:focus{outline:none;background:#fff;border-color:var(--cut)}
+.welcome{font-size:20px;color:var(--mute);margin-top:8px}
+.bigbtns{display:grid;gap:12px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;padding:12px 22px;font-size:22px;cursor:pointer;border:1.5px solid var(--bd);background:#fff;min-height:52px;font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--cut);border-color:var(--cut);color:#fff}
+.btn.pri:hover{background:#ad3520}
+.btn.amb{background:var(--amber);border-color:var(--amber);color:#2a1a00}
+.btn.big{font-size:26px;min-height:64px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.tbtn:focus-visible,.chip:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.lastpin{background:#fff4dc;border:1px dashed var(--amber2);border-radius:6px;padding:8px 12px;font-size:19px;margin-top:12px}
+.minilinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:18px}
+.minilinks button{background:none;border:0;color:var(--night3);text-decoration:underline;cursor:pointer;padding:6px 0;font-size:18px}
+/* 剪紙插圖 */
+.poster{position:relative;background:var(--cream);border-radius:4px;aspect-ratio:1/1.05;overflow:hidden}
+.poster svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;color:#222;background:#fffdf7;border:1.5px solid #2a2a2a;font:15px/1.35 "Noto Sans TC",sans-serif;border-collapse:collapse;transform:rotate(-7deg);box-shadow:2px 3px 0 rgba(0,0,0,.08)}
+.tag td{border:1px solid #2a2a2a;padding:3px 8px;white-space:nowrap}
+.tag td:first-child{font-weight:700;letter-spacing:.2em}
+.map h2{color:var(--cream);font-size:31px;margin:46px 0 6px}
+.map p.sub{color:#cfe0dc;margin:0 0 20px;font-size:20px}
+.stations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.st{background:var(--cream);border-radius:6px;cursor:pointer;border:0;padding:0;text-align:left;display:flex;flex-direction:column;overflow:hidden;transition:transform .15s}
+.st:hover{transform:translateY(-3px)}
+.st .poster{aspect-ratio:1.35/1;border-radius:0}
+.st .cap{padding:12px 16px 16px;border-top:1px dashed #cdbf9f}
+.st .no{font-size:18px;color:var(--cut);font-weight:700}
+.st .nm{font-size:25px;font-weight:900;display:block}
+.st .stat{font-size:18px;color:var(--mute)}
+.st .stat.done{color:var(--ok);font-weight:700}
+.howto{color:#cfe0dc;margin-top:34px;font-size:20px;border-top:1px solid #2a5a62;padding-top:18px}
+.howto ol{padding-left:1.4em;margin:6px 0}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero .poster{max-width:460px;margin:0 auto;width:100%}.stations{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.stations{grid-template-columns:1fr}.tag{font-size:13px}}
+</style>
+
+<style>
+/* 站內：紙面 */
+.sheet{background:var(--paper);border-radius:4px;box-shadow:0 12px 0 #0a2125;overflow:hidden}
+.shead{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;background:var(--cream);padding:16px 24px;border-bottom:2px solid #2a2a2a}
+.shead .poster{aspect-ratio:1/1}
+.shead .no{color:var(--cut);font-weight:700;font-size:20px}
+.shead h2{margin:0;font-size:34px;line-height:1.2}
+.shead .goal{font-size:19px;color:var(--mute);margin:6px 0 0}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.steps button{border:1.5px solid #2a2a2a;background:#fff;border-radius:999px;font-size:17px;padding:2px 12px;cursor:pointer;min-height:36px}
+.steps button.cur{background:#2a2a2a;color:#fff}
+.steps button.fill{background:#f1dfb8}
+.paper{background:var(--paper) repeating-linear-gradient(to bottom,transparent 0 44px,var(--line) 44px 45px);background-attachment:local;padding:26px clamp(16px,3.5vw,44px) 34px}
+.paper h3{display:inline-block;background:var(--paper);font-size:30px;font-weight:900;margin:0 0 10px;padding-right:12px}
+.lead{font-size:22px;margin:0 0 16px}
+.lead small,.note{font-size:18px;color:var(--mute)}
+.q{border-left:4px solid #cfcac0;padding:4px 0 4px 18px;margin:18px 0 22px}
+.q .qt{font-weight:700;margin-bottom:6px}
+.q .qs{font-size:18px;color:var(--mute);margin:-2px 0 8px}
+.fld{display:block;margin:10px 0}
+.fld .lab{display:block;font-size:19px;font-weight:600;color:#3b4a4c;margin-bottom:4px}
+textarea,input[type=text],input[type=date],select{width:100%;background:var(--gray);border:1px solid var(--bd);border-radius:4px;padding:10px 14px;font-size:22px;line-height:1.6}
+textarea{resize:vertical;min-height:96px}
+textarea:focus,input:focus,select:focus{outline:none;background:#fff;border-color:var(--cut)}
+.pg{display:flex;align-items:center;gap:8px;font-size:19px;margin-top:6px}
+.pg input{width:150px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:700px){.row2{grid-template-columns:1fr}.shead{grid-template-columns:90px minmax(0,1fr);padding:12px 14px}.shead h2{font-size:27px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--gray);border:1px solid var(--bd);border-radius:4px;padding:6px 14px;font-size:20px;cursor:pointer;min-height:44px}
+.chip.on{background:var(--cut);border-color:var(--cut);color:#fff}
+.hint{background:#fff4dc;border-left:4px solid var(--amber);padding:8px 12px;margin-top:6px;font-size:19px}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px clamp(16px,3.5vw,44px);border-top:1px solid var(--line);background:var(--paper)}
+.submitzone{text-align:center;padding:24px 12px 8px;border-top:2px dashed var(--bd);margin-top:26px}
+.submitzone .how{font-size:18px;color:var(--mute);margin-bottom:12px}
+.submitzone .msg{margin-top:12px;font-size:20px;font-weight:700}
+.savestat{font-size:18px;color:var(--mute)}
+.donebar{background:#e3f1e9;border:1.5px solid var(--ok);color:#1d5a40;border-radius:6px;padding:10px 14px;font-size:20px;margin-bottom:16px}
+.empty{color:#9a9a9a}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);background:#1e2a2c;color:#fff;padding:12px 22px;border-radius:8px;font-size:19px;z-index:60;transition:transform .25s;max-width:92vw;visibility:hidden}
+#toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+.mbg{position:fixed;inset:0;background:rgba(5,20,23,.6);display:grid;place-items:center;z-index:70;padding:16px}
+.mbox{background:var(--paper);border-radius:8px;padding:22px 24px;max-width:560px;width:100%}
+.mbox h4{margin:0 0 8px;font-size:26px}
+.mbox .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+</style>
+
+<style>
+/* 時間線、卡片、曲線 */
+.tl{position:relative;margin:10px 0 10px 18px;padding-left:30px;border-left:3px solid #2a2a2a}
+.ev{position:relative;background:#fff;border:1px solid var(--bd);border-radius:6px;padding:12px 16px;margin:14px 0}
+.ev::before{content:"";position:absolute;left:-41px;top:18px;width:18px;height:18px;border-radius:50%;background:var(--cut);border:3px solid var(--paper)}
+.ev.m-2::before,.ev.m-1::before{background:#516c70}.ev.m0::before{background:#a8a29a}.ev.m1::before,.ev.m2::before{background:var(--amber)}
+.ev .evh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ev .evh b{font-size:23px}
+.ev .evh .pgl{font-size:18px;color:var(--mute)}
+.ev .tools{margin-left:auto;display:flex;gap:6px}
+.ev .tools button,.mini{background:#fff;border:1px solid var(--bd);border-radius:4px;font-size:17px;padding:2px 10px;cursor:pointer;min-height:38px}
+.ev .sum{font-size:19px;color:#3b4a4c;margin-top:4px;white-space:pre-wrap}
+.moodrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:19px}
+.moodrow input[type=range]{flex:1 1 220px;accent-color:var(--cut);height:30px}
+.fig{position:relative;height:340px;background:#fff;border:1px solid var(--bd);border-radius:6px;margin:10px 0}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:6px;padding:14px 18px}
+.card .ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card .ch b{font-size:24px}
+.card .ch .tools{margin-left:auto;display:flex;gap:6px}
+.scs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.scs{grid-template-columns:1fr}}
+.sc{background:#fff;border:1px solid var(--bd);border-left:6px solid var(--cut);border-radius:6px;padding:14px 18px;text-align:left;cursor:pointer;font-size:20px}
+.sc b{display:block;font-size:23px}
+.sc .st2{font-size:17px;color:var(--mute)}
+.sc.done{border-left-color:var(--ok)}
+.story{background:var(--cream);border-radius:6px;padding:12px 16px;font-size:21px;margin-bottom:10px}
+.campposter{background:var(--cream);border:2px solid #2a2a2a;border-radius:4px;padding:22px;position:relative;overflow:hidden}
+.campposter h4{font-size:32px;margin:0 0 4px;color:var(--cut)}
+.campposter ol{margin:10px 0;padding-left:1.3em}
+.summ section{margin:0 0 24px}
+.summ h4{font-size:25px;margin:0 0 6px;border-bottom:2px solid #2a2a2a;display:inline-block}
+.summ .pre{white-space:pre-wrap}
+</style>
+
+<style>
+/* 教師與大屏 */
+.panel{background:var(--paper);border-radius:6px;padding:22px clamp(16px,3vw,32px);margin-bottom:22px}
+.panel h2{margin:0 0 10px;font-size:31px}
+.ttab{width:100%;border-collapse:collapse;font-size:19px}
+.ttab th,.ttab td{border:1px solid var(--bd);padding:8px 10px;text-align:center}
+.ttab th{background:var(--cream)}
+.ttab td:nth-child(2){text-align:left;font-weight:700;white-space:nowrap}
+.ok{color:var(--ok);font-weight:700}.no{color:#b04a2c}
+.scroll{overflow-x:auto}
+.screen{background:#f6efe1;min-height:100vh;color:#1b1b1b;padding:4vh 5vw}
+.screen h1{font-size:clamp(40px,5vw,64px);margin:0}
+.screen .sr{display:grid;grid-template-columns:minmax(160px,18vw) minmax(0,1fr) 120px;gap:20px;align-items:center;background:#fff;border-radius:10px;padding:20px 26px;margin:18px 0;font-size:clamp(28px,3vw,42px)}
+.screen .bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.screen .bars span{height:44px;border-radius:6px;background:#e4dccb;display:grid;place-items:center;font-size:22px;color:#6b6252}
+.screen .bars span.on{background:#a8361f;color:#fff}
+</style>
+
+<style>
+/* 閱讀筆記（螢幕與列印共用） */
+.notesctl{background:var(--paper);border-radius:6px;padding:18px 22px;margin-bottom:18px}
+.notesctl .chips{margin:8px 0}
+.doc{background:#fff;color:#111;max-width:820px;margin:0 auto;padding:44px 52px;font-size:17px;line-height:1.75;box-shadow:0 12px 0 #0a2125}
+.doc .cover{text-align:center;padding:90px 0 60px;border:2px solid #111;margin-bottom:30px}
+.doc .cover .k{font-size:17px;letter-spacing:.3em}
+.doc .cover h1{font-size:36px;margin:24px 0 8px}
+.doc .cover .m{font-size:22px}
+.doc .cover table{margin:46px auto 0;border-collapse:collapse;font-size:18px}
+.doc .cover td{border:1px solid #111;padding:6px 18px}
+.doc h2{font-size:24px;border-bottom:2px solid #111;padding-bottom:4px;margin:30px 0 12px;break-after:avoid}
+.doc h3{font-size:19px;margin:16px 0 4px;break-after:avoid}
+.doc .blk{break-inside:avoid;margin:0 0 10px}
+.doc .ans{white-space:pre-wrap;border-left:3px solid #999;padding-left:10px}
+.doc .ans.e{color:#999}
+.doc table.t{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 12px}
+.doc table.t th,.doc table.t td{border:1px solid #444;padding:5px 7px;vertical-align:top;text-align:left}
+.doc table.t th{background:#eee}
+.doc table.t tr{break-inside:avoid}
+.doc .pgref{font-size:14px;color:#444}
+.doc.newpage section.ch{break-before:page}
+@media(max-width:700px){.doc{padding:24px 18px}}
+@page{size:A4 portrait;margin:15mm 14mm}
+@media print{
+  body{background:#fff!important;font-size:12pt}
+  .top,.pvbar,.notesctl,.noprint,#toast,#modal,#app>*:not(.printarea){display:none!important}
+  main{padding:0;max-width:none}
+  .doc{box-shadow:none;padding:0;max-width:none;font-size:11.5pt}
+  .doc .cover{break-after:page;border:1.5pt solid #000;padding:60mm 0 40mm}
+  .doc table.t{font-size:10.5pt}
+  .doc table.t th{background:#fff;font-weight:700}
+  .doc .ans{border-left:1.2pt solid #777}
+  a{color:#000;text-decoration:none}
+}
+</style>
+
+<script src="config.js?v=2"></script>
+<script>
+{
+/* ---------- 基本工具 ---------- */
+const P='pw1:';
+const LS={get(k){try{return JSON.parse(localStorage.getItem(P+k))}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(P+k,JSON.stringify(v));return true}catch(e){return false}},
+  del(k){try{localStorage.removeItem(P+k)}catch(e){}},
+  keys(){const r=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(P))r.push(k.slice(P.length))}}catch(e){}return r}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const ymd=t=>{const d=t?new Date(t):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dt=t=>t?ymd(t).slice(5).replace('-','/')+' '+hm(t):'—';
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+function setP(o,p,v){const ks=p.split('.');let a=o;for(let i=0;i<ks.length-1;i++){if(a[ks[i]]==null)a[ks[i]]=/^\d+$/.test(ks[i+1])?[]:{};a=a[ks[i]]}a[ks[ks.length-1]]=v}
+const uid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const len=s=>String(s||'').replace(/\s/g,'').length;
+/* ---------- 雲端（Apps Script） ---------- */
+const API=String((window.PW_CONFIG||{}).api||'').trim();
+let cloudAt=0,cloudErr=false,dirty=false,pushing=null;
+const keyOf=(c,s)=>c+'|'+s;
+const CL=c=>/^\d+$/.test(String(c))?c+' 班':String(c);
+const who=d=>d?`${CL(d.cls)} ${d.seat} 號 ${d.name}`:'';
+async function call(action,body,ms=12000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action},body)),signal:c.signal});return await r.json()}finally{clearTimeout(t)}}
+function statusText(){const a=savedAt?`已暫存 ${hm(savedAt)}`:'內容會自動暫存';if(!API||PV)return a+(savedAt?'，寫完記得按「送出」':'');return a+(cloudErr?'・⚠ 暫時存不到雲端，這台電腦仍有存':cloudAt?`・☁️ 已存到雲端 ${hm(cloudAt)}`:'')+'，寫完記得按「送出」'}
+function paintStatus(){const s=document.querySelector('.savestat');if(s)s.textContent=statusText()}
+function push(){if(!API||PV||!data)return Promise.resolve(true);if(pushing)return pushing;dirty=false;
+ pushing=(async()=>{try{const r=await call('save',{cls:data.cls,seat:data.seat,name:data.name,data});if(r.ok){cloudAt=Date.now();cloudErr=false}
+  else if(r.stale&&r.data){data=norm(r.data);LS.set('data:'+keyOf(data.cls,data.seat),data);cloudErr=false;cloudAt=Date.now();toast('另一台裝置有比較新的進度，已載入',4000);render()}
+  else{cloudErr=true;dirty=r.error!=='name';if(r.error==='name')toast('雲端上這個班級座號是別人的名字，請登出後確認班級座號',5000)}}catch(e){cloudErr=true;dirty=true}
+  pushing=null;paintStatus();return !cloudErr})();return pushing}
+setInterval(()=>{if(dirty)push()},15000);
+function loading(on,msg){const m=$('#modal');m.onclick=null;m.innerHTML=on?`<div class="mbg"><div class="mbox" style="text-align:center"><h4>☁️ ${msg||'正在從雲端載入進度…'}</h4><p class="note">請稍等幾秒</p></div></div>`:'';$('#app').inert=!!on}
+async function enter(cls,seat,name,silent){const k=keyOf(cls,seat);const local=LS.get('data:'+k);
+ if(!API){if(local&&local.name!==name){toast(`這台電腦上 ${CL(cls)} ${seat} 號是「${local.name}」，請確認班級座號`,5000);return false}loadStudent(cls,seat,name);return true}
+ loading(true);try{const r=await call('load',{cls,seat,name},8000);loading(false);
+  if(!r.ok){toast(r.error==='name'?`${CL(cls)} ${seat} 號已經有其他同學的紀錄，請確認班級和座號（有問題請找老師）`:'登入失敗：'+r.error,5500);return false}
+  if(local&&local.name!==name)LS.del('data:'+k);
+  loadStudent(cls,seat,name);
+  if(r.data&&(r.data.upd||0)>=(data.upd||0)){data=norm(r.data);LS.set('data:'+k,data)}else if(data.upd)push();
+  cloudAt=Date.now();cloudErr=false;if(r.data&&!silent)toast('☁️ 已載入你上次的進度');return true
+ }catch(e){loading(false);if(local&&local.name!==name){toast('連不到雲端，而且這台電腦上這個座號是別人的紀錄',5000);return false}
+  loadStudent(cls,seat,name);cloudErr=true;toast('連不到雲端，先用這台電腦的紀錄（連上後會自動補存）',5000);return true}}
+function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),ms)}
+function ask(title,body,okText,cb,danger){$('#modal').innerHTML=`<div class="mbg"><div class="mbox" role="dialog" aria-modal="true"><h4>${title}</h4><div>${body}</div><div class="acts"><button class="btn" data-m="no">取消</button><button class="btn ${danger?'pri':'amb'}" data-m="ok">${okText}</button></div></div></div>`;
+  $('#modal').onclick=e=>{const m=e.target.dataset.m;if(!m&&!e.target.classList.contains('mbg'))return;$('#modal').innerHTML='';if(m==='ok')cb()}}
+
+/* ---------- 剪紙插圖 ---------- */
+const C='#c8432b',PA='#f3ead8',INK='#1d3a40';
+const seal=(x,y,r=-14)=>`<g transform="translate(${x} ${y}) rotate(${r})"><circle r="25" fill="${PA}" stroke="${INK}" stroke-width="3"/><circle r="20.5" fill="none" stroke="${INK}" stroke-width="1.2"/><text y="-2" text-anchor="middle" font-size="13" font-weight="900" fill="${INK}" font-family="Noto Serif TC,serif">知識</text><text y="14" text-anchor="middle" font-size="14" font-weight="900" fill="${INK}" font-family="Noto Serif TC,serif">王</text></g>`;
+const cuts=d=>`<path d="${d}" stroke="${PA}" stroke-width="1.6" fill="none" opacity=".85"/>`;
+const ART={
+ pump:`<path d="M74 54 L150 50 L156 204 L68 208Z" fill="${C}"/><path d="M80 40 L146 37 L150 53 L76 56Z" fill="${C}"/><path d="M88 70 L138 68 L139 108 L89 110Z" fill="${PA}"/><path d="M96 82h30M96 95h18" stroke="${C}" stroke-width="5"/><path d="M60 204 L166 200 L168 218 L58 220Z" fill="${C}"/><path d="M152 84 C190 86 196 124 186 154 C181 170 181 180 190 188" stroke="${C}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M180 186 l24 -7 l5 11 l-26 9z" fill="${C}"/>${cuts('M102 124 L97 196 M120 122 L124 194 M86 130 L82 160')}<path d="M186 40 a16 16 0 1 0 12 28 a13 13 0 1 1 -12 -28z" fill="${INK}"/>`,
+ cup:`<path d="M104 12 L146 20 L138 36 L114 31Z" fill="${C}"/><path d="M121 32 C124 60 115 82 119 108" stroke="${C}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M60 110 L172 106 L161 180 Q116 194 73 182Z" fill="${C}"/><path d="M168 124 C200 118 204 162 163 166" stroke="${C}" stroke-width="12" fill="none"/><path d="M38 190 Q116 212 198 188 L194 199 Q116 222 42 200Z" fill="${C}"/><path d="M64 110 Q55 132 63 146 Q71 134 68 112Z M168 108 Q178 128 172 140 Q164 128 164 110Z" fill="${C}"/>${cuts('M90 122 L100 176 M112 120 L114 180 M134 120 L128 178')}`,
+ lamp:`<path d="M114 60 L122 60 L126 214 L110 214Z" fill="${C}"/><path d="M92 214 L144 212 L150 226 L86 228Z" fill="${C}"/><path d="M84 62 Q118 30 156 60 L150 70 L90 72Z" fill="${C}"/><path d="M100 72 L138 71 L130 84 L106 85Z" fill="${C}"/>${cuts('M118 90 L80 190 M118 90 L100 196 M118 90 L140 196 M118 90 L160 186')}<path d="M118 90 L70 200 L170 198Z" fill="${C}" opacity=".18"/><path d="M190 36 a18 18 0 1 0 14 30 a14 14 0 1 1 -14 -30z" fill="${INK}"/>`,
+ exam:`<g transform="rotate(-8 120 120)"><path d="M62 38 L166 36 L190 62 L188 206 L64 208Z" fill="${C}"/><path d="M166 36 L166 62 L190 62Z" fill="${PA}"/><path d="M80 84h80M80 104h90M80 124h70M80 144h86M80 164h60" stroke="${PA}" stroke-width="3"/></g><circle cx="168" cy="160" r="30" fill="none" stroke="${INK}" stroke-width="5"/><text x="168" y="172" text-anchor="middle" font-size="32" font-weight="900" fill="${INK}" font-family="Noto Serif TC,serif">?</text>`,
+ rings:`<path d="M30 30 L210 26 L210 38 L30 42Z" fill="${C}"/><path d="M78 40 L82 140 M162 38 L158 140" stroke="${C}" stroke-width="7"/><circle cx="82" cy="164" r="26" fill="none" stroke="${C}" stroke-width="12"/><circle cx="158" cy="164" r="26" fill="none" stroke="${C}" stroke-width="12"/><path d="M70 134 L94 134 L92 142 L72 142Z M146 134 L170 134 L168 142 L148 142Z" fill="${C}"/>${cuts('M60 34 L120 32')}`,
+ note:`<path d="M30 70 Q76 52 118 72 L118 206 Q76 188 30 204Z" fill="${C}"/><path d="M122 72 Q164 52 210 70 L210 204 Q164 188 122 206Z" fill="${C}"/><path d="M46 96 Q76 86 104 100M46 120 Q76 110 104 124M46 144 Q76 134 104 148M136 100 Q164 86 194 96M136 124 Q164 110 194 120" stroke="${PA}" stroke-width="2.5" fill="none"/><path d="M168 40 L178 34 L190 150 L180 156Z" fill="${INK}"/>`
+};
+const SINFO={1:['pump','故事理解','整理主角的成長時間線'],2:['cup','人物分析','蘇格拉底如何影響主角'],3:['lamp','思想探索','選出三個重要觀點'],4:['exam','生活情境挑戰','把書中思想帶回生活'],5:['rings','閱讀轉化任務','設計和平勇士成長訓練營'],6:['note','我的閱讀成果','整理成果與閱讀心得']};
+function poster(key,tag,sx=40,sy=200){return `<div class="poster"><svg viewBox="0 0 240 250" aria-hidden="true">${ART[key]}${seal(sx,sy)}</svg>${tag||''}</div>`}
+function tagT(rows,pos){return `<table class="tag" style="${pos}">${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`}
+
+/* ---------- 資料 ---------- */
+function blank(cls,seat,name){return{app:'pw1',v:2,cls:cls||'',seat:seat||'',name:name||'',created:Date.now(),upd:0,readDate:ymd(),last:null,done:{},hinted:{},
+  s1:{events:[]},s2:{},s3:{ideas:[{},{},{}]},s4:{sc:{}},s5:{levels:[{},{},{}]},s6:{}}}
+let data=null,real=null,PV=false,ui={step:{},open:{},sc:null};
+function loadStudent(cls,seat,name){const k=keyOf(cls,seat);let d=LS.get('data:'+k);if(!d||d.name!==name){d=blank(cls,seat,name);LS.set('data:'+k,d)}
+  LS.set('cur',k);LS.set('lastid',{cls,seat,name});data=norm(d);ui={step:{},open:{},sc:null}}
+let saveT=null,savedAt=0;
+function save(now){if(PV||!data)return;clearTimeout(saveT);const run=()=>{data.upd=Date.now();savedAt=data.upd;const ok=LS.set('data:'+keyOf(data.cls,data.seat),data);dirty=true;paintStatus();if(!ok&&!API)toast('⚠ 這台電腦無法暫存，請匯出備份');if(now)push()};now?run():saveT=setTimeout(run,500)}
+function mark(where){if(!data)return;data.last={where,t:Date.now()};save()}
+
+/* ---------- 提示（先交、寫得不夠才出現） ---------- */
+const HINT={
+ 's1.curveLow':'回頭看曲線最低的那一點：那時主角相信什麼？他最害怕失去什麼？',
+ 's1.curveShape':'比較曲線的起點和終點：最後「平靜」是因為外在變好了，還是看事情的方式不一樣了？',
+ 's1.turnWhy':'試著寫「在這件事之前，他……；在這之後，他開始……」。',
+ 's1.turnIf':'想一想：如果沒有這件事，主角會繼續用什麼方式面對困難？結果可能是？',
+ 's2.q1.evidence':'找一個具體的行為或一句話，說明你為什麼這樣形容他。',
+ 's2.q2.harder':'外在困難（身體、比賽、生活）和內在困難（想法、情緒、執著），哪一個才是真正擋住他的？為什麼？',
+ 's2.q3.why':'如果蘇格拉底直接把道理說出來，主角會聽進去嗎？親身經歷和聽別人講，有什麼差別？',
+ 's2.q4.what':'分開想：他的能力、外表、處境改變了多少？他看待自己和世界的方式又改變了多少？',
+ 's2.q5.reason':'找出蘇格拉底做得好的一面，也想想他的方法有沒有讓人難以接受的地方。',
+ 's3.ideas.0.mine':'用「這句話提醒我……，就像我在生活中……」的句型，加一個你自己的例子。',
+ 's3.ideas.1.mine':'用「這句話提醒我……，就像我在生活中……」的句型，加一個你自己的例子。',
+ 's3.ideas.2.mine':'用「這句話提醒我……，就像我在生活中……」的句型，加一個你自己的例子。',
+ 's3.link':'三個觀點裡，哪一個是「基礎」？其他兩個是從它長出來的，還是補足它的？',
+ 's3.core':'試著寫成：「真正的____，不是____，而是____。」',
+ 's3.agreeWhy':'有沒有哪一種情況，這個想法很難做到或不適用？',
+ 's5.purpose':'寫清楚：參加者原本可能有什麼困擾？活動結束後你希望他們有什麼不同？',
+ 's5.takeaway':'用一句話寫，最好能讓參加者回家後還記得、用得上。',
+ 's6.r3':'寫一件這週就能做到的小事，越具體越好（什麼時候、在哪裡、做什麼）。',
+ 's6.whole':'可以從「讀之前我以為……，讀完我發現……，接下來我想……」開始寫。'
+};
+const showHint=k=>(PV||data.hinted[k])&&HINT[k]?`<div class="hint">💡 ${HINT[k]}</div>`:'';
+
+/* ---------- 欄位元件 ---------- */
+const val=k=>getP(data,k)??'';
+function ta(k,label,ph,rows=3){return `<label class="fld"><span class="lab">${label}</span><textarea data-k="${k}" rows="${rows}" placeholder="${ph||'這題沒有標準答案，寫下你的想法'}">${esc(val(k))}</textarea>${showHint(k)}</label>`}
+function tx(k,label,ph){return `<label class="fld"><span class="lab">${label}</span><input type="text" data-k="${k}" value="${esc(val(k))}" placeholder="${esc(ph||'')}"></label>`}
+function pg(k){return `<label class="pg">📖 書中頁碼 <input type="text" data-k="${k}" value="${esc(val(k))}" placeholder="例：p.35"></label>`}
+function chips(k,opts,multi=true){const v=val(k);const on=o=>multi?(Array.isArray(v)&&v.includes(o)):v===o;
+  return `<div class="chips" role="group">${opts.map(o=>`<button type="button" class="chip ${on(o)?'on':''}" data-chip="${k}" data-multi="${multi?1:0}" data-v="${esc(o)}" aria-pressed="${on(o)}">${esc(o)}</button>`).join('')}</div>`}
+function Q(n,title,sub,inner){return `<div class="q"><div class="qt">${n}. ${title}</div>${sub?`<div class="qs">${sub}</div>`:''}${inner}</div>`}
+
+/* ---------- 各站內容 ---------- */
+const MOOD=['迷惘痛苦','不安','普通','有體悟','平靜清明'];
+const STAGES=['開始','相遇','考驗','低谷','轉折','領悟','結局'];
+function evCard(e,i){const open=ui.open['e'+e.id];const m=+e.mood||0;
+  const head=`<div class="evh"><b>${i+1}. ${esc(e.title)||'<span class="empty">（尚未命名的事件）</span>'}</b><span class="pgl">${e.stage?esc(e.stage)+'｜':''}${e.page?esc(e.page):'未填頁碼'}</span>
+   <span class="tools noprint"><button data-a="evUp" data-i="${i}" aria-label="上移">↑</button><button data-a="evDn" data-i="${i}" aria-label="下移">↓</button><button data-a="evTog" data-id="${e.id}">${open?'收合':'編輯'}</button><button data-a="evDel" data-i="${i}">刪除</button></span></div>`;
+  if(!open)return `<div class="ev m${m}">${head}<div class="sum">${e.reaction?'主角反應：'+esc(e.reaction):''}${e.change?'\n帶來改變：'+esc(e.change):''}</div></div>`;
+  const b=`s1.events.${i}.`;
+  return `<div class="ev m${m}">${head}
+   <div class="row2">${tx(b+'title','事件名稱（自己概括）')}<label class="fld"><span class="lab">在故事中的位置</span><select data-k="${b}stage"><option value="">請選擇</option>${STAGES.map(s=>`<option ${e.stage===s?'selected':''}>${s}</option>`).join('')}</select></label></div>
+   ${ta(b+'what','發生了什麼？（兩三句就好）','用自己的話簡短描述',2)}
+   ${ta(b+'reaction','主角當時的反應（想法、情緒、行動）','',2)}
+   ${ta(b+'change','這件事讓他開始改變什麼？或還沒改變？','',2)}
+   <div class="moodrow"><span>主角的內在狀態：</span><input type="range" min="-2" max="2" step="1" data-k="${b}mood" data-num="1" value="${m}" aria-label="內在狀態"><b data-moodlbl>${MOOD[m+2]}</b></div>
+   ${pg(b+'page')}</div>`}
+const STATIONS={
+ 1:{steps:[
+  {t:'任務說明',r:()=>`<h3>一、 先想再整理</h3><p class="lead">這一站要把主角的成長整理成<b>一條時間線</b>。不用記住每個細節，只挑真正改變他的事件。</p>
+   ${Q(1,'讀之前先想','翻一翻目錄與你讀過的部分',ta('s1.pre','你覺得這本書的主角，一開始最缺少的是什麼？讀完再回來看看你猜得對不對。','',2))}
+   <p class="note">建議：每讀完一部分就回來新增一兩個事件。至少整理 5 個事件。</p>`},
+  {t:'成長時間線',r:()=>{const ev=data.s1.events;return `<h3>二、 成長時間線</h3><p class="lead">依故事順序新增事件，寫下<b>主角的反應</b>與<b>帶來的改變</b>，並拉動「內在狀態」。<small>（目前 ${ev.length} 個，至少 5 個）</small></p>
+   <div class="tl">${ev.length?ev.map(evCard).join(''):'<p class="note">還沒有事件。按下面的按鈕新增第一個。</p>'}</div>
+   <button class="btn amb" data-a="evAdd">＋ 新增事件</button>`}},
+  {t:'成長曲線',r:()=>`<h3>三、 主角的成長曲線</h3><p class="lead">這是依你填的「內在狀態」畫出的曲線。看著它回答：</p>
+   <div class="fig" id="curve"><svg></svg></div>
+   ${Q(1,'曲線的最低點是哪個事件？他為什麼會跌到谷底？','',ta('s1.curveLow','',''))}
+   ${Q(2,'這條曲線是一路往上嗎？這告訴你「成長」是什麼樣子？','',ta('s1.curveShape','',''))}`},
+  {t:'關鍵轉折',r:()=>`<h3>四、 找出關鍵轉折</h3>
+   ${Q(1,'你認為哪一個事件是主角最重要的轉折？','',`<select data-k="s1.turn"><option value="">請從你的時間線選一個</option>${data.s1.events.map(e=>`<option value="${e.id}" ${data.s1.turn===e.id?'selected':''}>${esc(e.title||'（未命名）')}</option>`).join('')}</select>`)}
+   ${Q(2,'為什麼它是轉折？','前後的主角有什麼不同',ta('s1.turnWhy','',''))}
+   ${Q(3,'如果這件事沒有發生，故事會怎麼發展？','',ta('s1.turnIf','',''))}`}],
+  req:[{k:'s1.curveLow',s:2,l:'曲線最低點',min:20},{k:'s1.curveShape',s:2,l:'成長的樣子',min:20},{k:'s1.turn',s:3,l:'關鍵轉折事件'},{k:'s1.turnWhy',s:3,l:'為什麼是轉折',min:20},{k:'s1.turnIf',s:3,l:'如果沒有發生',min:15}],
+  check:()=>{const ev=data.s1.events.filter(e=>len(e.title)&&len(e.reaction));return ev.length>=5?null:{s:1,m:`時間線至少要 5 個事件，而且每個都要有名稱和主角反應（目前完成 ${ev.length} 個）`}}},
+ 2:{steps:[
+  {t:'一開始的他',r:()=>`<h3>一、 主角一開始是怎樣的人？</h3>
+   ${Q(1,'用三個詞形容故事開頭的主角','',tx('s2.q1.adj','','例：自信、焦躁、…'))}
+   ${Q(2,'書中哪個行為或哪句話讓你這樣認為？','',ta('s2.q1.evidence','','')+pg('s2.q1.page'))}
+   ${Q(3,'他自己怎麼看自己？和你看到的一樣嗎？','',ta('s2.q1.self','','',2))}`},
+  {t:'遇到的困難',r:()=>`<h3>二、 他遇到了什麼困難？</h3>
+   <div class="row2">${ta('s2.q2.outer','外在的困難','身體、比賽、生活中發生的事')}${ta('s2.q2.inner','內在的困難','想法、情緒、放不下的東西')}</div>${pg('s2.q2.page')}
+   ${Q(1,'哪一種困難才是真正擋住他的？為什麼？','',ta('s2.q2.harder','',''))}`},
+  {t:'蘇格拉底的引導',r:()=>`<h3>三、 蘇格拉底如何引導他？</h3>
+   ${Q(1,'蘇格拉底用了哪些方式？（可複選）','',chips('s2.q3.ways',['提出問題','親自示範','出難題考驗','不回答／沉默','嚴厲對待','說故事或比喻','讓他自己去體驗','其他']))}
+   ${Q(2,'挑一次讓你印象最深的引導','發生什麼事？蘇格拉底做了什麼？',ta('s2.q3.example','','')+pg('s2.q3.page'))}
+   ${Q(3,'蘇格拉底為什麼不直接告訴他答案？','',ta('s2.q3.why','',''))}`},
+  {t:'最後的改變',r:()=>`<h3>四、 主角最後改變的是什麼？</h3>
+   ${Q(1,'用一句話寫出他的轉變','從＿＿的人，變成＿＿的人',tx('s2.q4.from','',''))}
+   ${Q(2,'什麼真正改變了？什麼其實沒有變？','',ta('s2.q4.what','','')+pg('s2.q4.page'))}`},
+  {t:'評價與連結',r:()=>`<h3>五、 你怎麼看？</h3>
+   ${Q(1,'「蘇格拉底是一位好老師。」你同意嗎？','',chips('s2.q5.agree',['非常同意','大致同意','一半一半','不太同意','不同意'],false))}
+   ${Q(2,'理由（要有書中的根據）','',ta('s2.q5.reason','',''))}
+   ${Q(3,'你的生活中，有沒有扮演「蘇格拉底」角色的人或事？','不一定是人，也可能是一次失敗、一本書',ta('s2.q5.life','','',2))}`}],
+  req:[{k:'s2.q1.adj',s:0,l:'三個形容詞'},{k:'s2.q1.evidence',s:0,l:'書中根據',min:15},{k:'s2.q2.outer',s:1,l:'外在困難'},{k:'s2.q2.inner',s:1,l:'內在困難'},{k:'s2.q2.harder',s:1,l:'哪種困難擋住他',min:20},{k:'s2.q3.example',s:2,l:'印象最深的引導'},{k:'s2.q3.why',s:2,l:'為什麼不直接說',min:20},{k:'s2.q4.from',s:3,l:'一句話的轉變'},{k:'s2.q4.what',s:3,l:'什麼改變了',min:20},{k:'s2.q5.agree',s:4,l:'同意程度'},{k:'s2.q5.reason',s:4,l:'理由',min:20}]},
+ 3:{steps:[0,1,2].map(i=>({t:'觀點 '+(i+1),r:()=>`<h3>${['一','二','三'][i]}、 第 ${i+1} 個重要觀點</h3>
+   <p class="lead">挑一個你覺得<b>最重要</b>或<b>最想不通</b>的觀點。</p>
+   ${tx(`s3.ideas.${i}.title`,'給這個觀點取個短標題','')}
+   ${ta(`s3.ideas.${i}.quote`,'重要語句（可摘錄短句）或自己的概括','',2)}
+   ${ta(`s3.ideas.${i}.context`,'出現情境：當時發生什麼事、誰說的？','',2)}
+   ${ta(`s3.ideas.${i}.mine`,'我的理解：用自己的話說，並舉一個生活例子','')}
+   ${pg(`s3.ideas.${i}.page`)}`})).concat([
+  {t:'統整核心',r:()=>{const I=data.s3.ideas;return `<h3>四、 統整本書的核心思想</h3>
+   <div class="cards">${I.map((x,i)=>`<div class="card"><b>觀點 ${i+1}：</b>${esc(x.title)||'<span class="empty">未填</span>'} <span class="note">${esc(x.page||'')}</span></div>`).join('')}</div>
+   ${Q(1,'這三個觀點之間是什麼關係？','',chips('s3.rel',['一個是基礎，其他由它延伸','層層深入','互相補充','看起來有點矛盾'],false)+ta('s3.link','說明','',2))}
+   ${Q(2,'用一句話寫出本書的核心思想','',ta('s3.core','','這是你自己的結論',2))}
+   ${Q(3,'你同意這個核心思想嗎？它有沒有做不到或不適用的時候？','',ta('s3.agreeWhy','',''))}`}}]),
+  req:[0,1,2].flatMap(i=>[{k:`s3.ideas.${i}.quote`,s:i,l:`觀點${i+1}的語句或概括`},{k:`s3.ideas.${i}.context`,s:i,l:`觀點${i+1}的出現情境`},{k:`s3.ideas.${i}.mine`,s:i,l:`觀點${i+1}的我的理解`,min:20},{k:`s3.ideas.${i}.page`,s:i,l:`觀點${i+1}的頁碼`}]).concat([{k:'s3.link',s:3,l:'三個觀點的關係',min:15},{k:'s3.core',s:3,l:'核心思想',min:10},{k:'s3.agreeWhy',s:3,l:'同意與限制',min:20}])},
+ 4:{steps:[{t:'情境大廳',r:()=>scView()}],req:[],
+  check:()=>{const n=SCS.filter(s=>getP(data,`s4.sc.${s.id}.done`)).length;return n>=2?null:{s:0,m:`至少完成 2 個情境（目前 ${n} 個）`}}},
+ 5:{steps:[
+  {t:'活動定位',r:()=>`<h3>一、 活動定位</h3><p class="lead">你是活動設計者。對象是和你一樣的國中生。</p>
+   ${tx('s5.name','活動名稱','取一個讓人想參加的名字')}
+   ${tx('s5.who','參加對象與人數','例：國中生 20 人')}
+   ${ta('s5.purpose','活動目的：參加者可能有什麼困擾？你想幫他們什麼？','')}`},
+  {t:'體驗關卡',r:()=>{const L=data.s5.levels;return `<h3>二、 體驗關卡</h3><p class="lead">至少三個關卡。每一關都要讓參加者<b>親身體驗</b>，而不是聽演講。</p>
+   <div class="cards">${L.map((l,i)=>{const b=`s5.levels.${i}.`;return `<div class="card"><div class="ch"><b>第 ${i+1} 關</b><span class="tools"><button class="mini" data-a="lvUp" data-i="${i}">↑</button><button class="mini" data-a="lvDn" data-i="${i}">↓</button><button class="mini" data-a="lvDel" data-i="${i}">刪除</button></span></div>
+     ${tx(b+'title','關卡名稱','')}${ta(b+'how','操作方式：參加者要做什麼？需要什麼道具？多久？','',3)}
+     ${ta(b+'idea','對應的書中思想','',2)}<div class="row2">${tx(b+'ref','參考情節','')}${tx(b+'page','頁碼','例：p.120')}</div></div>`}).join('')}</div>
+   <p><button class="btn amb" data-a="lvAdd">＋ 新增關卡</button></p>`}},
+  {t:'帶走的觀念',r:()=>`<h3>三、 參加者帶走的觀念</h3>
+   ${ta('s5.takeaway','活動結束時，你最希望參加者帶走什麼觀念？','',2)}
+   ${ta('s5.risk','可能有參加者覺得無聊或不認真，你會怎麼調整？','',2)}
+   <p class="lead" style="margin-top:20px">活動海報預覽</p>${campPoster(data)}`}],
+  req:[{k:'s5.name',s:0,l:'活動名稱'},{k:'s5.purpose',s:0,l:'活動目的',min:20},{k:'s5.takeaway',s:2,l:'帶走的觀念',min:10}],
+  check:()=>{const L=data.s5.levels.filter(l=>len(l.title)&&len(l.how)&&len(l.idea));return L.length>=3?null:{s:1,m:`至少要有 3 個完整關卡（名稱、操作方式、書中思想都要填，目前 ${L.length} 個）`}}},
+ 6:{steps:[
+  {t:'成果總覽',r:()=>`<h3>一、 我的閱讀成果</h3><p class="lead">這是你前面寫下的內容，自動整理在這裡。要修改，回到那一站改就好。</p><div class="summ">${summary(data)}</div>`},
+  {t:'閱讀心得',r:()=>`<h3>二、 我的閱讀心得</h3>
+   ${Q(1,'書中最打動我的一句話或一個畫面','',ta('s6.r1','','',2)+pg('s6.r1page'))}
+   ${Q(2,'讀完之後，我改變了哪一個想法？','',ta('s6.r2','',''))}
+   ${Q(3,'接下來，我想在生活中實踐的一件事','',ta('s6.r3','','',2))}
+   ${Q(4,'完整的閱讀心得','把上面的想法串起來，寫成一段完整的心得',ta('s6.whole','','',8))}`}],
+  req:[{k:'s6.r1',s:1,l:'最打動我的一句話'},{k:'s6.r2',s:1,l:'改變的想法',min:15},{k:'s6.r3',s:1,l:'想實踐的一件事',min:12},{k:'s6.whole',s:1,l:'完整心得',min:120}]}
+};
+
+/* ---------- 第四站：情境 ---------- */
+const SCS=[
+ {id:'a',t:'考試失敗後，認為自己沒有能力',story:'段考數學考了 52 分。看著考卷，你心裡冒出一句話：「我就是不適合讀數學，再怎麼努力也沒用。」'},
+ {id:'b',t:'為了追求成績，生活充滿焦慮',story:'知識王比賽前一週，你每天讀到半夜，躺在床上還在想題目。吃飯、聊天都覺得在浪費時間，心一直靜不下來。'},
+ {id:'c',t:'一直在意別人如何看待自己',story:'上台報告時講錯一個字，有同學笑了。之後一整天，你一直想：「大家一定覺得我很丟臉。」'},
+ {id:'d',t:'明明努力，卻無法接受自己的不足',story:'一題練了很多次的題目，比賽時還是答錯。你覺得努力都白費了，很氣自己「怎麼這麼不爭氣」。'},
+ {id:'x',t:'自訂情境',story:''}];
+const SCQ=[
+ ['mine1','如果你是故事中的人，第一個念頭和感受是什麼？',''],
+ ['mine2','先不看書：你會怎麼解決？','寫出你自己的方法'],
+ ['result','你的方法可能帶來什麼結果？有什麼好處、有什麼問題？',''],
+ ['book','書中哪個想法或情節可以幫上忙？','寫出是哪一段、主角當時怎麼做'],
+ ['redo','運用書中的思想，重新設計你的做法','具體寫出「我會……」'],
+ ['compare','比一比：前後兩種做法差在哪裡？書中的思想在這裡有沒有限制？','']];
+function scView(){if(ui.sc)return scDetail(ui.sc);const n=SCS.filter(s=>getP(data,`s4.sc.${s.id}.done`)).length;
+ return `<h3>一、 選一個情境</h3><p class="lead">這些是國中生常遇到的情況。每個情境都要<b>先寫自己的方法</b>，再看看書能給你什麼。<small>（至少完成 2 個，目前 ${n} 個）</small></p>
+  <div class="scs">${SCS.map(s=>{const d=getP(data,`s4.sc.${s.id}`)||{};const title=s.id==='x'?(d.title||'自訂情境：寫你自己遇到的事'):s.t;const k=SCQ.filter(q=>len(d[q[0]])).length;
+   return `<button class="sc ${d.done?'done':''}" data-a="scOpen" data-id="${s.id}"><b>${esc(title)}</b><span class="st2">${d.done?'✅ 已完成':k?`進行中 ${k}/6`:'尚未開始'}</span></button>`}).join('')}</div>`}
+function scDetail(id){const s=SCS.find(x=>x.id===id);const b=`s4.sc.${id}`;let d=getP(data,b);if(!d){setP(data,b,{rev:1});d=getP(data,b)}
+ const rev=PV?6:Math.max(1,d.rev||1);
+ const head=id==='x'?`${tx(b+'.title','情境標題','')}${ta(b+'.story','描述你遇到的情境','',2)}`:`<p class="lead"><b>${esc(s.t)}</b></p><div class="story">${esc(s.story)}</div>`;
+ const qs=SCQ.slice(0,rev).map((q,i)=>Q(i+1,q[1],q[2],ta(`${b}.${q[0]}`,'','',q[0]==='book'?2:3)+(q[0]==='book'?pg(b+'.page'):''))).join('');
+ return `<p><button class="btn" data-a="scBack">← 回情境大廳</button></p>${head}${qs}
+  <p style="text-align:center">${rev<6?`<button class="btn amb" data-a="scNext" data-id="${id}">下一題 →</button>`:`<button class="btn pri" data-a="scDone" data-id="${id}">${d.done?'✅ 這個情境已完成（可再修改）':'完成這個情境'}</button>`}</p>`}
+
+/* ---------- 成果整理 ---------- */
+const nz=(v,dflt='（未填寫）')=>len(v)?`<div class="ans">${esc(v)}</div>`:`<div class="ans e">${dflt}</div>`;
+function campPoster(d){const s=d.s5;return `<div class="campposter"><svg viewBox="0 0 240 250" style="position:absolute;right:-10px;top:-10px;width:130px;opacity:.9" aria-hidden="true">${ART.rings}</svg>
+  <div class="note">和平勇士成長訓練營</div><h4>${esc(s.name)||'（活動名稱）'}</h4><div>${esc(s.who||'')}</div>
+  <ol>${s.levels.map(l=>`<li><b>${esc(l.title)||'（關卡）'}</b>${l.idea?'—'+esc(l.idea):''}</li>`).join('')}</ol>
+  <div>帶走的觀念：<b>${esc(s.takeaway)||'……'}</b></div></div>`}
+function summary(d){const s1=d.s1,s2=d.s2,s3=d.s3;const turn=s1.events.find(e=>e.id===s1.turn);
+ const pages=pageIndex(d);
+ return `<section><h4>故事理解</h4><div>${s1.events.length?s1.events.map((e,i)=>`${i+1}. ${esc(e.title||'未命名')}（${esc(e.page||'—')}）`).join('<br>'):'<span class="empty">尚未整理事件</span>'}</div><p>關鍵轉折：<b>${esc(turn?turn.title:'未選')}</b></p></section>
+ <section><h4>人物分析</h4><p>主角的轉變：${esc((s2.q4||{}).from)||'<span class="empty">未填</span>'}</p></section>
+ <section><h4>核心思想</h4>${nz(s3.core)}</section>
+ <section><h4>重要情節與頁碼</h4><div>${pages.length?pages.slice(0,12).map(p=>`${esc(p.page)}　${esc(p.what)}`).join('<br>'):'<span class="empty">尚無頁碼</span>'}${pages.length>12?'<br>…':''}</div></section>
+ <section><h4>情境分析</h4><div>${SCS.filter(s=>getP(d,`s4.sc.${s.id}.done`)).map(s=>'✅ '+esc(s.id==='x'?getP(d,'s4.sc.x.title')||'自訂情境':s.t)).join('<br>')||'<span class="empty">尚未完成情境</span>'}</div></section>
+ <section><h4>訓練營設計</h4>${campPoster(d)}</section>`}
+function pageIndex(d){const r=[];const add=(page,what,from)=>{if(len(page))r.push({page,what,from})};
+ d.s1.events.forEach(e=>add(e.page,e.title||'事件','故事理解'));
+ const s2=d.s2;[['q1','主角一開始'],['q2','主角的困難'],['q3','蘇格拉底的引導'],['q4','主角的改變']].forEach(([k,w])=>add((s2[k]||{}).page,w,'人物分析'));
+ d.s3.ideas.forEach((x,i)=>add(x.page,'觀點：'+(x.title||x.quote||'').slice(0,24),'思想探索'));
+ SCS.forEach(s=>add(getP(d,`s4.sc.${s.id}.page`),'情境引用：'+(getP(d,`s4.sc.${s.id}.book`)||'').slice(0,20),'生活情境'));
+ d.s5.levels.forEach((l,i)=>add(l.page,'關卡參考：'+(l.ref||l.title||''),'訓練營'));
+ add(d.s6.r1page,'最打動我的：'+(d.s6.r1||'').slice(0,20),'閱讀心得');
+ const n=p=>{const m=String(p).match(/\d+/);return m?+m[0]:9999};return r.sort((a,b)=>n(a.page)-n(b.page))}
+
+/* ---------- 閱讀筆記文件 ---------- */
+const SECS=[['cover','封面'],['story','故事架構與重要事件'],['char','人物分析及成長歷程'],['core','核心思想與重要情節'],['index','重要觀點及頁碼索引'],['scene','情境分析與解決方法'],['camp','訓練營企畫'],['refl','我的閱讀反思']];
+function notesDoc(d,sel,newpage){const s1=d.s1,s2=d.s2,s3=d.s3,s5=d.s5,s6=d.s6;const q=(t,v)=>`<div class="blk"><h3>${t}</h3>${nz(v)}</div>`;const turn=s1.events.find(e=>e.id===s1.turn);
+ const done=Object.keys(d.done||{}).length;
+ const parts={
+ cover:()=>`<div class="cover"><div class="k">知識王閱讀思維訓練室　閱讀筆記</div><h1>深夜加油站遇見蘇格拉底</h1><div class="m">和平勇士成長訓練營</div>
+   <table><tr><td>班級座號</td><td>${esc(CL(d.cls))} ${esc(d.seat)} 號</td></tr><tr><td>姓名</td><td>${esc(d.name)}</td></tr><tr><td>閱讀日期</td><td>${esc(d.readDate||'')}</td></tr><tr><td>完成任務</td><td>${done} / 6 站</td></tr></table></div>`,
+ story:()=>`<section class="ch"><h2>一、故事架構與重要事件</h2>
+   ${s1.events.length?`<table class="t"><thead><tr><th style="width:4%">#</th><th style="width:16%">事件</th><th style="width:9%">頁碼</th><th>發生了什麼</th><th>主角的反應</th><th>帶來的改變</th></tr></thead><tbody>${s1.events.map((e,i)=>`<tr><td>${i+1}</td><td>${esc(e.title)}${e.stage?`<br><span class="pgref">${esc(e.stage)}｜${MOOD[(+e.mood||0)+2]}</span>`:''}</td><td>${esc(e.page)}</td><td>${esc(e.what)}</td><td>${esc(e.reaction)}</td><td>${esc(e.change)}</td></tr>`).join('')}</tbody></table>`:nz('')}
+   ${q('讀之前，我猜主角缺少的是',s1.pre)}${q('成長曲線的最低點',s1.curveLow)}${q('成長是什麼樣子',s1.curveShape)}
+   <div class="blk"><h3>關鍵轉折：${esc(turn?turn.title:'（未選）')}${turn&&turn.page?` <span class="pgref">${esc(turn.page)}</span>`:''}</h3>${nz(s1.turnWhy)}</div>${q('如果這件事沒有發生',s1.turnIf)}</section>`,
+ char:()=>{const g=k=>s2[k]||{};return `<section class="ch"><h2>二、人物分析及成長歷程</h2>
+   <div class="blk"><h3>主角一開始：${esc(g('q1').adj)} <span class="pgref">${esc(g('q1').page||'')}</span></h3>${nz(g('q1').evidence)}<div style="margin-top:4px">他怎麼看自己：</div>${nz(g('q1').self)}</div>
+   <table class="t"><tr><th style="width:50%">外在困難</th><th>內在困難</th></tr><tr><td>${esc(g('q2').outer)}</td><td>${esc(g('q2').inner)}</td></tr></table>${q('真正擋住他的困難',g('q2').harder)}
+   <div class="blk"><h3>蘇格拉底的引導方式</h3><div>${(g('q3').ways||[]).map(esc).join('、')||'（未選）'}</div></div>
+   <div class="blk"><h3>印象最深的引導 <span class="pgref">${esc(g('q3').page||'')}</span></h3>${nz(g('q3').example)}</div>${q('為什麼不直接告訴答案',g('q3').why)}
+   <div class="blk"><h3>主角的轉變 <span class="pgref">${esc(g('q4').page||'')}</span></h3>${nz(g('q4').from)}${nz(g('q4').what)}</div>
+   <div class="blk"><h3>蘇格拉底是好老師嗎？——${esc(g('q5').agree||'未選')}</h3>${nz(g('q5').reason)}</div>${q('我生活中的「蘇格拉底」',g('q5').life)}</section>`},
+ core:()=>`<section class="ch"><h2>三、核心思想與重要情節</h2>${q('本書核心思想（我的結論）',s3.core)}
+   <div class="blk"><h3>三個觀點的關係：${esc(s3.rel||'')}</h3>${nz(s3.link)}</div>${q('我同意嗎？它的限制',s3.agreeWhy)}
+   <div class="blk"><h3>支撐核心思想的重要情節</h3><div>${turn?`關鍵轉折：${esc(turn.title)}（${esc(turn.page||'—')}）<br>`:''}${s3.ideas.map((x,i)=>len(x.context)?`觀點${i+1}情境：${esc(x.context)}（${esc(x.page||'—')}）`:'').filter(Boolean).join('<br>')}</div></div></section>`,
+ index:()=>{const P=pageIndex(d);return `<section class="ch"><h2>四、書中重要觀點及頁碼索引</h2>
+   ${s3.ideas.map((x,i)=>`<div class="blk"><h3>觀點 ${i+1}：${esc(x.title||'')} <span class="pgref">${esc(x.page||'')}</span></h3><table class="t"><tr><th style="width:22%">重要語句／概括</th><td>${esc(x.quote)}</td></tr><tr><th>出現情境</th><td>${esc(x.context)}</td></tr><tr><th>我的理解</th><td style="white-space:pre-wrap">${esc(x.mine)}</td></tr></table></div>`).join('')}
+   <h3>頁碼索引（依頁碼排序）</h3>${P.length?`<table class="t"><thead><tr><th style="width:14%">頁碼</th><th>內容</th><th style="width:18%">出自</th></tr></thead><tbody>${P.map(p=>`<tr><td>${esc(p.page)}</td><td>${esc(p.what)}</td><td>${esc(p.from)}</td></tr>`).join('')}</tbody></table>`:nz('')}</section>`},
+ scene:()=>{const L=SCS.filter(s=>{const x=getP(d,`s4.sc.${s.id}`);return x&&SCQ.some(q=>len(x[q[0]]))});return `<section class="ch"><h2>五、情境分析與解決方法</h2>
+   ${L.length?L.map(s=>{const x=getP(d,`s4.sc.${s.id}`);return `<div class="blk"><h3>${esc(s.id==='x'?x.title||'自訂情境':s.t)}${x.done?'':'（未完成）'}</h3>${s.id==='x'?(len(x.story)?`<div class="pgref">${esc(x.story)}</div>`:''):`<div class="pgref">${esc(s.story)}</div>`}
+   <table class="t">${SCQ.map(q=>`<tr><th style="width:26%">${q[1].split('？')[0].split('，')[0]}</th><td style="white-space:pre-wrap">${esc(x[q[0]])}${q[0]==='book'&&x.page?`（${esc(x.page)}）`:''}</td></tr>`).join('')}</table></div>`}).join(''):nz('')}</section>`},
+ camp:()=>`<section class="ch"><h2>六、和平勇士成長訓練營企畫</h2>
+   <table class="t"><tr><th style="width:22%">活動名稱</th><td>${esc(s5.name)}</td></tr><tr><th>參加對象</th><td>${esc(s5.who)}</td></tr><tr><th>活動目的</th><td style="white-space:pre-wrap">${esc(s5.purpose)}</td></tr></table>
+   ${s5.levels.map((l,i)=>`<div class="blk"><table class="t"><tr><th colspan="2">第 ${i+1} 關：${esc(l.title)}</th></tr><tr><th style="width:22%">操作方式</th><td style="white-space:pre-wrap">${esc(l.how)}</td></tr><tr><th>對應書中思想</th><td>${esc(l.idea)}</td></tr><tr><th>參考情節／頁碼</th><td>${esc(l.ref)} ${esc(l.page)}</td></tr></table></div>`).join('')}
+   ${q('希望參加者帶走的觀念',s5.takeaway)}${q('如果參加者不投入，我會這樣調整',s5.risk)}</section>`,
+ refl:()=>`<section class="ch"><h2>七、我的閱讀反思</h2><div class="blk"><h3>最打動我的一句話或畫面 <span class="pgref">${esc(s6.r1page||'')}</span></h3>${nz(s6.r1)}</div>${q('我改變的想法',s6.r2)}${q('我想實踐的一件事',s6.r3)}${q('完整閱讀心得',s6.whole)}</section>`};
+ return `<div class="doc ${newpage?'newpage':''}">${SECS.filter(s=>sel.includes(s[0])).map(s=>parts[s[0]]()).join('')}</div>`}
+
+/* ---------- 頁首 ---------- */
+function header(route){const pv=PV?`<div class="pvbar sans"><b>👩‍🏫 老師預覽</b>${[1,2,3,4,5,6].map(n=>`<button data-go="s${n}" class="${route==='s'+n?'on':''}">${n} ${SINFO[n][1]}</button>`).join('')}<button data-go="notes" class="${route==='notes'?'on':''}">閱讀筆記</button><button data-a="pvClear">清空預覽</button><button data-a="pvExit">離開預覽</button></div>`:'';
+ $('#top').innerHTML=`<div class="top sans"><button class="brand" data-go=""><span class="dot">知</span>知識王閱讀思維訓練室</button><div class="who">${data&&!PV?`<span>閱讀者：<b>${esc(who(data))}</b></span><button class="tbtn" data-go="notes">我的閱讀筆記</button><button class="tbtn" data-a="logout">登出</button>`:''}${route!==''?`<button class="tbtn" data-go="">🏠 回主畫面</button>`:''}</div></div>${pv}`}
+
+/* ---------- 首頁 ---------- */
+function home(){const last=data&&data.last;const id=data||LS.get('lastid')||{};
+ const where=last?(last.where==='notes'?'我的閱讀筆記':`第${last.where.s}站 ${SINFO[last.where.s][1]}・${(STATIONS[last.where.s].steps[last.where.step]||{}).t||''}`):'';
+ return `<section class="hero"><div>
+  <span class="vol">第一冊</span><h1>知識王閱讀思維訓練室</h1><p class="book">深夜加油站遇見蘇格拉底</p><p class="mission">任務：和平勇士成長訓練營</p>
+  <div class="namebox"><div class="idrow"><label>班級<input id="cls" type="text" maxlength="10" placeholder="例：801" value="${esc(id.cls||'')}"></label><label>座號<input id="seat" type="text" inputmode="numeric" maxlength="2" placeholder="1～60" value="${esc(id.seat||'')}"></label><label>姓名<input id="nm" type="text" maxlength="20" placeholder="你的姓名" value="${esc(id.name||'')}"></label></div>
+   ${data?`<div class="welcome">歡迎回來，${esc(who(data))}。已完成 ${Object.keys(data.done).length} / 6 站。${API?'☁️ 進度存在雲端，換電腦輸入同樣的班級、座號、姓名就能接著做。':''}</div>`:`<div class="welcome">${API?'填好班級、座號、姓名就能開始。進度會自動存到雲端，換電腦也能接著做。':'填好班級、座號、姓名就能開始。每個人的資料分開保存在這台電腦。'}</div>`}
+   ${last?`<div class="lastpin">📌 上次（${dt(last.t)}）做到：${esc(where)}</div>`:''}
+   <div class="bigbtns"><button class="btn pri big" data-a="start">開始閱讀</button><div class="row2"><button class="btn" data-a="resume">繼續上次進度</button><button class="btn" data-a="mynotes">我的閱讀筆記</button></div></div>
+   <div class="minilinks sans"><button data-a="export">匯出我的備份（JSON）</button>${API?'':'<button data-a="import">匯入備份</button>'}${data?'<button data-a="logout">登出／換人</button>':''}<button data-go="teacher">老師入口</button></div></div>
+ </div>${poster('pump',tagT([['書名','深夜加油站遇見蘇格拉底'],['任務','和平勇士成長訓練營'],['時間','凌晨三點的思考']],'right:5%;bottom:8%'),46,46)}</section>
+ <section class="map"><h2>六站任務地圖</h2><p class="sub">建議依序完成；每一站都可以隨時回來修改。</p><div class="stations">${[1,2,3,4,5,6].map(n=>{const dn=data&&data.done[n];return `<button class="st" data-go="s${n}">${poster(SINFO[n][0],tagT([['站別','第'+'一二三四五六'[n-1]+'站'],['任務',SINFO[n][1]]],'right:4%;bottom:6%'),40,40)}<span class="cap"><span class="no">第 ${n} 站</span><span class="nm">${SINFO[n][1]}</span><span class="stat ${dn?'done':''}">${dn?'✅ 已送出 '+dt(dn):SINFO[n][2]}</span></span></button>`}).join('')}</div>
+ <div class="howto"><b>怎麼使用</b><ol><li>讀實體書，讀完一段就回來做對應的任務。</li><li>每一頁寫完按「下一步」；整站寫完按最下面的「✅ 送出這一站」。</li><li>${API?'內容會自動存到雲端；換電腦時輸入同樣的班級、座號、姓名就能接著做。':'內容會自動暫存在這台電腦；換電腦前請「匯出我的備份」。'}</li><li>六站完成後，到「我的閱讀筆記」列印或另存 PDF，帶去比賽。</li></ol></div></section>`}
+
+/* ---------- 站內頁 ---------- */
+function stationView(n){const S=STATIONS[n];let st=Math.min(ui.step[n]??(data.last&&data.last.where&&data.last.where.s===n?data.last.where.step:0),S.steps.length-1);ui.step[n]=st;
+ const last=st===S.steps.length-1;const dn=data.done[n];
+ const filled=i=>(S.req||[]).filter(r=>r.s===i).some(r=>len(Array.isArray(val(r.k))?val(r.k).join(''):val(r.k)));
+ return `<div class="sheet"><div class="shead">${poster(SINFO[n][0],'',40,40)}<div><div class="no">第 ${n} 站</div><h2>${SINFO[n][1]}</h2><p class="goal">${SINFO[n][2]}</p>
+   <div class="steps">${S.steps.map((s,i)=>`<button data-a="step" data-i="${i}" class="${i===st?'cur':filled(i)?'fill':''}">${i+1} ${s.t}</button>`).join('')}</div></div></div>
+  <div class="paper" id="paper">${dn?`<div class="donebar">✅ 這一站已在 ${dt(dn)} 送出。仍然可以修改，改完再按一次送出。</div>`:''}${S.steps[st].r()}
+   ${last&&!(n===4&&ui.sc)?`<div class="submitzone"><div class="how">① 每一題寫好 ② 按下面的「送出這一站」 ③ 看到「已送出」才算完成</div><button class="btn pri big" data-a="submit" data-n="${n}">✅ 送出這一站</button><div class="msg" id="smsg"></div></div>`:''}</div>
+  <div class="nav sans"><button class="btn" data-a="prev" ${st===0?'disabled':''}>← 上一步</button><span class="savestat">${statusText()}</span>${last?(n<6?`<button class="btn amb" data-go="s${n+1}">前往第 ${n+1} 站 →</button>`:`<button class="btn amb" data-a="mynotes">產生我的閱讀筆記 →</button>`):`<button class="btn amb" data-a="next">下一步 →</button>`}</div></div>`}
+
+async function submitStation(n){const S=STATIONS[n];const msg=t=>{const m=$('#smsg');if(m)m.textContent=t};
+ if(PV){toast('預覽模式不會送出（學生按下會檢查並標記完成）');msg('預覽模式不會送出');return}
+ const c=S.check&&S.check();if(c){ui.step[n]=c.s;render();toast(c.m,4200);return}
+ for(const r of S.req||[]){const v=val(r.k);if(!len(Array.isArray(v)?v.join(''):v)){ui.step[n]=r.s;render();toast(`請先寫下「${r.l}」再送出`,3600);const el=document.querySelector(`[data-k="${r.k}"]`);if(el){el.focus();el.scrollIntoView({block:'center'})}return}}
+ const thin=(S.req||[]).filter(r=>r.min&&len(val(r.k))<r.min&&!data.hinted[r.k]&&HINT[r.k]);
+ if(thin.length){thin.forEach(r=>data.hinted[r.k]=true);save(true);ui.step[n]=thin[0].s;render();toast(`有 ${thin.length} 題可以想得更深一點，看看💡提示再改改；想好了再按一次送出`,5200);const el=document.querySelector(`[data-k="${thin[0].k}"]`);if(el)el.scrollIntoView({block:'center'});return}
+ data.done[n]=Date.now();save(true);render();msg('送出中…');const ok=await push();if(ok){msg(`🎉 已送出！第 ${n} 站完成（${hm(data.done[n])}）${API?'，已存到雲端':'，紀錄保存在這台電腦'}。`);toast('🎉 已送出！')}else msg('送出失敗：暫時連不到雲端，請再按一次「送出」（這台電腦仍有存）')}
+
+/* ---------- 曲線 ---------- */
+function drawCurve(){const f=$('#curve');if(!f)return;const s=f.querySelector('svg');const draw=()=>{const W=f.clientWidth,H=f.clientHeight,ev=data.s1.events;
+ if(!ev.length){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="18" fill="#888">先在上一步新增事件</text>`;return}
+ const L=W<520?14:96,R=20,T=24,B=W<520?30:60;const x=i=>L+(ev.length===1?(W-L-R)/2:i*(W-L-R)/(ev.length-1)),y=m=>T+(2-m)*(H-T-B)/4;
+ let g='';for(let m=-2;m<=2;m++){g+=`<line x1="${L}" x2="${W-R}" y1="${y(m)}" y2="${y(m)}" stroke="#e7e3da"/>`;if(W>=520)g+=`<text x="${L-8}" y="${y(m)+5}" text-anchor="end" font-size="14" fill="#666">${MOOD[m+2]}</text>`}
+ const pts=ev.map((e,i)=>`${x(i)},${y(+e.mood||0)}`).join(' ');
+ g+=`<polyline points="${pts}" fill="none" stroke="#c8432b" stroke-width="3.5" stroke-linejoin="round"/>`;
+ ev.forEach((e,i)=>{g+=`<circle cx="${x(i)}" cy="${y(+e.mood||0)}" r="7" fill="#fff" stroke="#c8432b" stroke-width="3"/><text x="${x(i)}" y="${H-(W<520?10:34)}" text-anchor="middle" font-size="14" fill="#333">${i+1}</text>`;if(W>=520)g+=`<text x="${x(i)}" y="${H-14}" text-anchor="middle" font-size="13" fill="#666">${esc((e.title||'').slice(0,6))}</text>`});
+ s.innerHTML=g};draw();if(!f._ro){f._ro=new ResizeObserver(draw);f._ro.observe(f)}}
+
+/* ---------- 閱讀筆記頁 ---------- */
+let noteSel=SECS.map(s=>s[0]),notePage=false;
+function notesView(d,forTeacher,docs,title){return `<div class="notesctl sans noprint"><h2 style="margin:0 0 6px;font-size:30px">${title||(forTeacher?esc(d.name)+' 的閱讀筆記':'產生我的閱讀筆記')}</h2>
+  <div class="note">選擇要列印的章節（預設全部）。列印時選「A4、直向」，或目的地選「另存為 PDF」。</div>
+  ${forTeacher||!d?'':`<label class="pg" style="margin:10px 0">閱讀日期 <input type="date" data-k="readDate" value="${esc(d.readDate||'')}" style="width:220px"></label>`}
+  <div class="chips">${SECS.map(s=>`<button class="chip ${noteSel.includes(s[0])?'on':''}" data-a="nsel" data-id="${s[0]}">${s[1]}</button>`).join('')}</div>
+  <div class="chips" style="margin-top:4px"><button class="chip" data-a="nall">全選</button><button class="chip ${notePage?'on':''}" data-a="npage">每章從新的一頁開始</button></div>
+  <p style="margin:12px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri big" data-a="print">🖨 列印／另存 PDF</button>${forTeacher?`<button class="btn" data-go="teacher">← 回教師頁</button>`:''}</p>
+  <div class="note" id="printnote"></div></div><div class="printarea">${docs||notesDoc(d,noteSel,notePage)}</div>`}
+function notesAll(){const L=inCls();if(!L.length)return teacherView();
+ const docs=L.map((d,i)=>`<div class="stu" style="${i?'break-before:page;margin-top:28px':''}">${notesDoc(d,noteSel,notePage)}</div>`).join('');
+ return notesView(null,true,docs,`${esc(CL(curCls()))}全部學生的閱讀筆記（${L.length} 人）`)}
+
+/* ---------- 教師 ---------- */
+const tok=s=>{let h=5381;for(const c of String(s))h=((h<<5)+h+c.charCodeAt(0))|0;return 'h'+h};
+const tIn=()=>{try{return API?!!sessionStorage.getItem('pw1:tpw'):sessionStorage.getItem('pw1:tin')==='1'}catch(e){return false}};
+const tpw=()=>{try{return sessionStorage.getItem('pw1:tpw')||''}catch(e){return ''}};
+let TD=null;
+async function tload(){const r=await call('tlist',{password:tpw()});if(!r.ok)throw r.error;TD=(r.students||[]).filter(x=>x.data).map(x=>norm(x.data))}
+function allStu(){if(API)return TD||[];const m={};LS.keys().forEach(k=>{if(k.startsWith('data:')||k.startsWith('tcopy:')){const d=LS.get(k);if(d&&d.app==='pw1'&&d.cls){const kk=keyOf(d.cls,d.seat);if(!m[kk]||(m[kk].upd||0)<(d.upd||0))m[kk]=norm(d)}}});return Object.values(m)}
+function classes(){const c={};allStu().forEach(d=>c[d.cls]=(c[d.cls]||0)+1);return Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b))}
+function curCls(){const cs=classes();if(!cs.includes(ui.tcls))ui.tcls=cs[0]||'';return ui.tcls}
+function inCls(){const c=curCls();return allStu().filter(d=>d.cls===c).sort((a,b)=>a.seat-b.seat)}
+function tData(k){return allStu().find(d=>keyOf(d.cls,d.seat)===k)||null}
+function prog(d){if(!d)return null;return{ev:d.s1.events.length,ideas:d.s3.ideas.filter(x=>len(x.mine)).length,sc:SCS.filter(s=>getP(d,`s4.sc.${s.id}.done`)).length,lv:d.s5.levels.filter(l=>len(l.title)).length,whole:len(d.s6.whole)}}
+function teacherView(){if(!tIn()){const has=!!LS.get('tpw');return `<div class="panel" style="max-width:620px;margin:0 auto"><h2>老師入口</h2>
+  <p>${API?'請輸入教師密碼（Apps Script 程式第 8 行）。':has?'請輸入教師密碼。':'第一次使用，請設定教師密碼（只存在這台電腦）。'}</p>
+  <input type="password" id="tpw" style="width:100%;background:var(--gray);border:1px solid var(--bd);border-radius:4px;padding:10px 14px;font-size:22px" placeholder="教師密碼">
+  <p><button class="btn pri" data-a="tlogin">${has||API?'登入':'設定並登入'}</button></p>
+  <p class="note">${API?'密碼由雲端驗證；連續錯 5 次會暫停 10 分鐘。':'此為簡易保護：資料只在瀏覽器中，主要防止學生誤入。'}</p></div>`}
+ const cs=classes(),c=curCls(),L=inCls(),det=ui.tsel;
+ const rows=L.map(d=>{const k=keyOf(d.cls,d.seat),p=prog(d);return `<tr><td>${esc(d.seat)}</td><td>${esc(d.name)}</td>${[1,2,3,4,5,6].map(i=>`<td>${d.done[i]?`<span class="ok">✔</span><br><span class="note">${dt(d.done[i])}</span>`:'<span class="no">未完成</span>'}</td>`).join('')}<td class="note">${dt(d.upd)}</td><td><button class="mini" data-a="tsee" data-id="${esc(k)}">檢視思考</button> <button class="mini" data-a="tnotes" data-id="${esc(k)}">閱讀筆記</button> <button class="mini" data-a="tdel" data-id="${esc(k)}">刪除</button></td></tr>
+   <tr><td></td><td colspan="9" class="note" style="text-align:left">時間線 ${p.ev} 個事件｜觀點 ${p.ideas}/3｜情境完成 ${p.sc}｜關卡 ${p.lv}｜心得 ${p.whole} 字</td></tr>`}).join('');
+ return `<div class="panel sans"><h2>教師檢視</h2>
+  <p class="note">${API?'☁️ 學生填班級、座號、姓名就能開始，進度自動存到老師的 Google 試算表。':'本機模式：只看得到這台電腦上的紀錄；學生用自己的電腦時，請他們「匯出我的備份」，老師在這裡匯入。'}</p>
+  ${cs.length?`<div class="chips" style="margin:6px 0 10px">${cs.map(x=>`<button class="chip ${x===c?'on':''}" data-a="tcls" data-id="${esc(x)}">${esc(CL(x))}</button>`).join('')}</div>`:''}
+  <p style="display:flex;gap:10px;flex-wrap:wrap">${API?'<button class="btn" data-a="trefresh">🔄 重新整理</button>':'<button class="btn" data-a="timport">匯入學生備份（可多選）</button>'}<button class="btn pri" data-go="tall">🖨 列印本班全部筆記</button><button class="btn amb" data-go="screen">開啟大屏進度</button><button class="btn" data-go="preview">預覽學生頁面</button><button class="btn" data-a="tlogout">登出</button></p>
+  <div class="scroll"><table class="ttab"><thead><tr><th>座號</th><th>姓名</th>${[1,2,3,4,5,6].map(i=>`<th>${i}<br>${SINFO[i][1]}</th>`).join('')}<th>最後更新</th><th>查看</th></tr></thead><tbody>${rows||'<tr><td colspan="10">還沒有學生的紀錄</td></tr>'}</tbody></table></div>
+  <p class="note">用公用電腦看完請按「登出」。</p></div>${det?thinkView(det):''}`}
+function thinkView(k){const d=tData(k);if(!d)return '';const todo=[1,2,3,4,5,6].filter(i=>!d.done[i]).map(i=>SINFO[i][1]);
+ return `<div class="panel" id="think"><h2>${esc(who(d))} 留下的思考</h2><p class="sans">尚未完成：${todo.length?todo.join('、'):'<span class="ok">全部完成 🎉</span>'}</p>${notesDoc(d,SECS.slice(1).map(s=>s[0]),false)}</div>`}
+function screenView(){const L=inCls();return `<div class="screen"><h1>和平勇士成長訓練營｜閱讀進度</h1><p style="font-size:26px;margin:6px 0 20px">${esc(CL(curCls()))}　·　深夜加油站遇見蘇格拉底　·　每 15 秒自動更新　·　<button class="btn noprint" data-go="teacher" style="font-size:20px;min-height:44px">離開大屏</button></p>
+  ${L.map(d=>{const k=Object.keys(d.done).length;return `<div class="sr"><b>${esc(d.seat)} ${esc(d.name)}</b><div class="bars">${[1,2,3,4,5,6].map(i=>`<span class="${d.done[i]?'on':''}">${SINFO[i][1].slice(0,2)}</span>`).join('')}</div><b style="text-align:right">${k}/6</b></div>`}).join('')||'<p style="font-size:28px">還沒有學生的紀錄</p>'}</div>`}
+
+/* ---------- 匯出、匯入 ---------- */
+function download(name,text){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
+ $('#modal').innerHTML=`<div class="mbg"><div class="mbox"><h4>備份已產生</h4><p class="note">如果沒有自動下載，請按「複製」後貼到記事本存成 .json 檔。</p><textarea id="bk" rows="6" readonly style="font-size:14px">${esc(text)}</textarea><div class="acts"><button class="btn" data-m="copy">複製</button><button class="btn amb" data-m="no">關閉</button></div></div></div>`;
+ $('#modal').onclick=e=>{const m=e.target.dataset.m;if(m==='copy'){const t=$('#bk');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('已複製'),()=>{try{document.execCommand('copy');toast('已複製')}catch(x){}});return}if(m==='no'||e.target.classList.contains('mbg'))$('#modal').innerHTML=''}}
+function pickFiles(multi,cb){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.multiple=multi;i.onchange=()=>{[...i.files].forEach(f=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.app!=='pw1'||!d.name)throw 0;cb(d)}catch(e){toast('「'+f.name+'」不是這個網站的備份檔')}};r.readAsText(f)})};i.click()}
+function norm(d){const b=blank(d.cls,d.seat,d.name);for(const k of Object.keys(b))if(d[k]==null)d[k]=b[k];if(!Array.isArray(d.s3.ideas))d.s3.ideas=[{},{},{}];if(!Array.isArray(d.s5.levels))d.s5.levels=[];if(!Array.isArray(d.s1.events))d.s1.events=[];return d}
+
+/* ---------- 路由 ---------- */
+function route(){let h=decodeURIComponent(location.hash.slice(1));const wasPV=PV;PV=h.startsWith('preview');if(PV)h=h.replace(/^preview-?/,'');
+ if(PV&&!wasPV){real=data;data=blank('預覽','0','預覽學生')}if(!PV&&wasPV){data=real;real=null}return h}
+const go=r=>{location.hash=(PV&&r!=='teacher'?(r?'preview-'+r:'preview'):r)};
+function render(){const r=route();const app=$('#app');ui.route=r;
+ if(API&&tIn()&&!TD&&(r==='teacher'||r==='screen'||r==='tall'||r.startsWith('tnotes-'))){app.innerHTML='<p style="color:#cfe0dc">☁️ 正在讀取學生資料…</p>';tload().then(render).catch(e=>{try{sessionStorage.removeItem('pw1:tpw')}catch(x){}toast(e==='locked'?'密碼錯太多次，請 10 分鐘後再試':'教師密碼不正確或連不到雲端',4500);render()});return}
+ if(r==='screen'){$('#top').innerHTML='';app.style.maxWidth='none';app.style.padding='0';app.innerHTML=tIn()?screenView():teacherView();return}
+ app.style.maxWidth='';app.style.padding='';header(r);
+ if(r==='teacher'){app.innerHTML=teacherView();return}
+ if(r==='tall'){app.innerHTML=tIn()?notesAll():teacherView();return}
+ if(r.startsWith('tnotes-')){const d=tData(r.slice(7));app.innerHTML=tIn()&&d?notesView(norm(d),true):teacherView();return}
+ if((r.startsWith('s')||r==='notes')&&!PV&&!data){app.innerHTML=home();toast('請先填班級、座號、姓名');setTimeout(()=>{const n=$('#nm');n&&n.focus()},50);return}
+ const m=r.match(/^s([1-6])$/);
+ if(m){const n=+m[1];app.innerHTML=stationView(n);if(!PV)mark({s:n,step:ui.step[n]});if(n===1&&ui.step[1]===2)drawCurve();return}
+ if(r==='notes'){app.innerHTML=notesView(data,false);if(!PV)mark('notes');return}
+ app.innerHTML=home()}
+
+/* ---------- 事件 ---------- */
+async function ensureName(){if(PV)return true;if(!$('#nm'))return !!data;
+ const cls=$('#cls').value.trim(),seatRaw=$('#seat').value.trim(),name=$('#nm').value.trim();const seat=/^\d{1,2}$/.test(seatRaw)?String(+seatRaw):'';
+ if(!cls){toast('請填班級（例如 801）');$('#cls').focus();return false}
+ if(!seat||+seat<1||+seat>60){toast('座號請填 1～60 的數字');$('#seat').focus();return false}
+ if(!name){toast('請填姓名');$('#nm').focus();return false}
+ if(data&&data.cls===cls&&data.seat===seat&&data.name===name)return true;
+ if(data)save(true);return enter(cls,seat,name)}
+const A={
+ async start(){if(await ensureName())go('s1')},
+ async resume(){if(!(await ensureName()))return;const l=data.last;if(!l){toast('還沒有上次的紀錄，從第一站開始');go('s1');return}if(l.where==='notes'){go('notes');return}ui.step[l.where.s]=l.where.step;go('s'+l.where.s)},
+ async mynotes(){if(await ensureName())go('notes')},
+ async export(){if(!(await ensureName()))return;save(true);download(`閱讀筆記備份_${data.cls}班${data.seat}號_${data.name}_${ymd()}.json`,JSON.stringify(data))},
+ import(){pickFiles(false,d=>{if(!d.cls){toast('這個備份檔沒有班級座號，無法匯入');return}d=norm(d);const k=keyOf(d.cls,d.seat);const cur=LS.get('data:'+k);const doIt=()=>{LS.set('data:'+k,d);loadStudent(d.cls,d.seat,d.name);render();toast('已匯入 '+who(d)+' 的備份')};
+  if(cur&&(cur.upd||0)>(d.upd||0))ask('要覆蓋嗎？',`這台電腦上「${esc(who(cur))}」的資料比備份檔新（${dt(cur.upd)}）。確定用備份（${dt(d.upd)}）覆蓋？`,'覆蓋',doIt,true);else doIt()})},
+ step(e){const n=+ui.route.slice(1);ui.step[n]=+e.dataset.i;ui.sc=null;save(true);render();scrollTo(0,0)},
+ next(){const n=+ui.route.slice(1);ui.step[n]++;save(true);render();scrollTo(0,0)},
+ prev(){const n=+ui.route.slice(1);if(n===4&&ui.sc){ui.sc=null;render();return}ui.step[n]--;render();scrollTo(0,0)},
+ submit(e){submitStation(+e.dataset.n)},
+ evAdd(){const id=uid();data.s1.events.push({id,mood:0});ui.open['e'+id]=true;save();render();setTimeout(()=>{const els=document.querySelectorAll('.ev');const el=els[els.length-1];el&&el.scrollIntoView({block:'center'});const i=el&&el.querySelector('input');i&&i.focus()},30)},
+ evTog(e){ui.open['e'+e.dataset.id]=!ui.open['e'+e.dataset.id];render()},
+ evDel(e){const i=+e.dataset.i;const ev=data.s1.events[i];ask('刪除這個事件？',`「${esc(ev.title||'未命名')}」會被刪除。`,'刪除',()=>{data.s1.events.splice(i,1);if(data.s1.turn===ev.id)data.s1.turn='';save();render()},true)},
+ evUp(e){mv(data.s1.events,+e.dataset.i,-1)},evDn(e){mv(data.s1.events,+e.dataset.i,1)},
+ lvAdd(){data.s5.levels.push({});save();render()},
+ lvDel(e){const i=+e.dataset.i;ask('刪除這個關卡？',`第 ${i+1} 關「${esc(data.s5.levels[i].title||'')}」會被刪除。`,'刪除',()=>{data.s5.levels.splice(i,1);save();render()},true)},
+ lvUp(e){mv(data.s5.levels,+e.dataset.i,-1)},lvDn(e){mv(data.s5.levels,+e.dataset.i,1)},
+ scOpen(e){ui.sc=e.dataset.id;render();scrollTo(0,0)},scBack(){ui.sc=null;render()},
+ scNext(e){const b=`s4.sc.${e.dataset.id}`;const d=getP(data,b);const k=SCQ[(d.rev||1)-1][0];if(e.dataset.id==='x'&&!len(d.title)){toast('請先寫下自訂情境的標題');return}if(!len(d[k])){toast('請先寫下這一題的想法，再看下一題');const el=document.querySelector(`[data-k="${b}.${k}"]`);el&&el.focus();return}d.rev=(d.rev||1)+1;save();render();setTimeout(()=>{const els=document.querySelectorAll('.q textarea');const el=els[els.length-1];el&&(el.focus(),el.scrollIntoView({block:'center'}))},30)},
+ scDone(e){const b=`s4.sc.${e.dataset.id}`;const d=getP(data,b);const miss=SCQ.find(q=>!len(d[q[0]]));if(miss&&!PV){toast('還有題目沒寫完：'+miss[1].slice(0,14)+'…');return}d.done=PV?d.done:Date.now();save(true);ui.sc=null;render();toast(PV?'預覽模式不會標記完成':'✅ 這個情境完成了')},
+ nsel(e){const id=e.dataset.id;noteSel=noteSel.includes(id)?noteSel.filter(x=>x!==id):SECS.map(s=>s[0]).filter(x=>noteSel.includes(x)||x===id);render()},
+ nall(){noteSel=SECS.map(s=>s[0]);render()},npage(){notePage=!notePage;render()},
+ print(){if(!noteSel.length){toast('請至少選一個章節');return}try{window.print()}catch(e){}const p=$('#printnote');if(p)p.textContent='若沒有跳出列印視窗，請按 Ctrl+P（Mac：⌘+P）。'},
+ async tlogin(){const v=$('#tpw').value;if(!v){toast('請輸入密碼');return}
+  if(API){try{sessionStorage.setItem('pw1:tpw',v)}catch(e){}TD=null;render();return}const h=LS.get('tpw');if(!h){if(v.length<4){toast('密碼至少 4 個字');return}LS.set('tpw',tok(v))}else if(h!==tok(v)){toast('密碼不正確');return}try{sessionStorage.setItem('pw1:tin','1')}catch(e){}render()},
+ tlogout(){try{sessionStorage.removeItem('pw1:tin');sessionStorage.removeItem('pw1:tpw')}catch(e){}TD=null;ui.tsel=null;render()},
+ trefresh(){TD=null;render()},
+ async logout(){if(dirty||pushing){loading(true,'正在存到雲端…');await push();loading(false)}LS.del('cur');data=null;cloudAt=0;location.hash='';render();toast('已登出')},
+ tcls(e){ui.tcls=e.dataset.id;ui.tsel=null;render()},
+ tdel(e){const k=e.dataset.id;const d=tData(k);ask('刪除這位學生的紀錄？',`${esc(who(d))} 的所有作答會被刪除，無法復原。（用在打錯座號、冒名或測試的紀錄）`,'刪除',async()=>{
+  if(API){try{const r=await call('tdelete',{password:tpw(),key:k});if(!r.ok){toast('刪除失敗：'+r.error);return}}catch(x){toast('連不到雲端');return}TD=null}else{LS.del('data:'+k);LS.del('tcopy:'+k)}ui.tsel=null;render();toast('已刪除')},true)},
+ timport(){pickFiles(true,d=>{if(!d.cls){toast('「'+d.name+'」的備份沒有班級座號');return}d=norm(d);LS.set('tcopy:'+keyOf(d.cls,d.seat),d);toast('已匯入 '+who(d));render()})},
+ tsee(e){ui.tsel=e.dataset.id;render();setTimeout(()=>{const t=$('#think');t&&t.scrollIntoView()},30)},
+ tnotes(e){location.hash='tnotes-'+encodeURIComponent(e.dataset.id)},
+ pvClear(){data=blank('預覽','0','預覽學生');ui={step:{},open:{},sc:null};render();toast('已清空預覽內容')},
+ pvExit(){location.hash='teacher'}
+};
+function mv(arr,i,dir){const j=i+dir;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];save();render()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();const r=g.dataset.go;if(r==='preview'){location.hash='preview';return}if(r==='teacher'&&PV){location.hash='teacher';return}if((r.startsWith('s')&&r!=='screen'||r==='notes')&&!PV&&!data){ensureName().then(ok=>{if(ok){go(r);scrollTo(0,0)}});return}go(r);scrollTo(0,0);return}
+ const c=e.target.closest('[data-chip]');if(c){const k=c.dataset.chip,v=c.dataset.v;if(c.dataset.multi==='1'){let a=val(k);a=Array.isArray(a)?a:[];a=a.includes(v)?a.filter(x=>x!==v):a.concat(v);setP(data,k,a)}else setP(data,k,val(k)===v?'':v);save();
+  const y=scrollY;render();scrollTo(0,y);return}
+ const a=e.target.closest('[data-a]');if(a&&A[a.dataset.a]){e.preventDefault();A[a.dataset.a](a)}});
+document.addEventListener('input',e=>{const t=e.target;const k=t.dataset&&t.dataset.k;if(!k||!data)return;let v=t.value;if(t.dataset.num)v=+v;if(k.length>0&&typeof v==='string'&&v.length>6000)v=v.slice(0,6000);setP(data,k,v);save();
+ if(t.dataset.num){const l=t.parentElement.querySelector('[data-moodlbl]');if(l)l.textContent=MOOD[v+2];const ev=t.closest('.ev');if(ev)ev.className='ev m'+v}});
+document.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'&&t.dataset.k){setP(data,t.dataset.k,t.value);save()}if(t.dataset&&t.dataset.k==='readDate'){save(true);render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='nm'||e.target.id==='seat'||e.target.id==='cls')){e.preventDefault();A.start()}if(e.key==='Enter'&&e.target.id==='tpw')A.tlogin()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save(true)});
+setInterval(()=>{if(ui.route==='screen'&&tIn()){if(API)tload().then(()=>{if(ui.route==='screen')$('#app').innerHTML=screenView()}).catch(()=>{});else $('#app').innerHTML=screenView()}},15000);
+window.addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+{const c0=LS.get('cur'),d0=c0&&LS.get('data:'+c0);if(d0&&d0.cls)data=norm(d0)}
+if(API&&data){render();enter(data.cls,data.seat,data.name,true).then(ok=>{if(ok)render();else{data=null;LS.del('cur');render()}})}else render();
+}
+</script>
+</body>
+</html>
