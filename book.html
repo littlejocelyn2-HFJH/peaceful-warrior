@@ -489,17 +489,18 @@ async function call(action,body,ms=12000){const c=new AbortController();const t=
 const useCloud=()=>API&&!cloudOff;
 function statusText(){const a=savedAt?`已暫存 ${hm(savedAt)}`:'內容會自動暫存';if(!useCloud())return a+(savedAt?'，寫完記得按「送出」':'');return a+(cloudErr?'・⚠ 暫時存不到雲端，這台電腦仍有存':cloudAt?`・☁️ 已存到雲端 ${hm(cloudAt)}`:'')+'，寫完記得按「送出」'}
 function paintStatus(){const s=$('.savestat');if(s)s.textContent=statusText()}
-function push(){if(!useCloud()||!data)return Promise.resolve(true);if(pushing)return pushing;dirty=false;
+function push(){if(!useCloud()||!data||data.pv)return Promise.resolve(true);if(pushing)return pushing;dirty=false;
  pushing=(async()=>{try{const r=await call('save',{book:B.id,cls:data.cls,seat:data.seat,name:data.name,data});
   if(r.ok&&r.v===2){cloudAt=Date.now();cloudErr=false}
   else if(r.stale&&r.data){data=norm(r.data);LS.set(dkey(),data);cloudErr=false;cloudAt=Date.now();toast('另一台裝置有比較新的進度，已載入',4000);render()}
   else{cloudErr=true;dirty=r.error!=='name'}}catch(e){cloudErr=true;dirty=true}
   pushing=null;paintStatus();return !cloudErr})();return pushing}
 setInterval(()=>{if(dirty)push()},15000);
-function save(now){if(!data)return;clearTimeout(saveT);const d0=data,k0=dkey();const run=()=>{if(data!==d0){LS.set(k0,d0);return}data.upd=Date.now();savedAt=data.upd;LS.set(dkey(),data);dirty=true;paintStatus();if(now)push()};now?run():saveT=setTimeout(run,500)}
+function save(now){if(!data||data.pv)return;clearTimeout(saveT);const d0=data,k0=dkey();const run=()=>{if(data!==d0){LS.set(k0,d0);return}data.upd=Date.now();savedAt=data.upd;LS.set(dkey(),data);dirty=true;paintStatus();if(now)push()};now?run():saveT=setTimeout(run,500)}
 function blank(cls,seat,name){return{app:'pw1b',book:B.id,cls,seat,name,created:Date.now(),upd:0,readDate:ymd(),last:null,done:{},hinted:{},a:{}}}
 function norm(d){const b=blank(d.cls,d.seat,d.name);for(const k in b)if(d[k]==null)d[k]=b[k];initPresets(d);return d}
 function initPresets(d){B.st.forEach(s=>s.steps.forEach(p=>p.b.forEach(b=>{if(b.t==='cards'){if(!Array.isArray(d.a[b.k]))d.a[b.k]=(b.preset||[]).map(t=>({id:uid(),title:t,preset:1}))}})))}
+function guest(){data=norm(blank('訪客','0','訪客預覽'));data.pv=1;ui={step:{},open:{}}}
 function loadLocal(cls,seat,name){B&&0;const k='bk:'+B.id+':'+keyOf(cls,seat);let d=LS.get(k);if(!d||d.name!==name)d=blank(cls,seat,name);data=norm(d);LS.set(k,data);LS.set('bcur:'+B.id,keyOf(cls,seat));LS.set('lastid',{cls,seat,name});ui={step:{},open:{}}}
 async function enter(cls,seat,name,silent){const local=LS.get('bk:'+B.id+':'+keyOf(cls,seat));
  if(local&&local.name!==name&&!API){toast(`這台電腦上 ${CL(cls)} ${seat} 號是「${local.name}」，請確認班級座號`,5000);return false}
@@ -608,6 +609,7 @@ function missing(b){const v=data.a[b.k];
   case 'reveal':{const d=v||{};const n=b.qs.filter(q=>len(d[q[0]])).length;return n===b.qs.length?null:`挑戰題還有 ${b.qs.length-n} 題沒寫完`}}
  return null}
 async function submit(n){const st=B.st[n-1];const msg=t=>{const m=$('#smsg');if(m)m.textContent=t};
+ if(data.pv){msg('👀 預覽模式不會送出。學生請到本書首頁填班級、座號、姓名後作答。');toast('預覽模式不會送出');return}
  for(const [si,step] of st.steps.entries())for(const b of step.b){if(!b.req)continue;const m=missing(b);if(m){ui.step[n]=si;render();toast(m,4500);const el=document.querySelector(`[data-k^="a.${b.k}"]`);if(el){el.scrollIntoView({block:'center'})}return}}
  const thin=[];st.steps.forEach((step,si)=>step.b.forEach(b=>{if(b.t==='text'&&b.min&&b.hint&&len(data.a[b.k])<b.min&&!data.hinted['a.'+b.k])thin.push([b,si])}));
  if(thin.length){thin.forEach(([b])=>data.hinted['a.'+b.k]=1);save(true);ui.step[n]=thin[0][1];render();toast(`有 ${thin.length} 題可以想得更深一點，看看💡提示再改改；想好了再按一次送出`,5200);const el=document.querySelector(`[data-k="a.${thin[0][0].k}"]`);el&&el.scrollIntoView({block:'center'});return}
@@ -615,20 +617,20 @@ async function submit(n){const st=B.st[n-1];const msg=t=>{const m=$('#smsg');if(
  if(ok){msg(`🎉 已送出！第 ${n} 站完成（${hm(data.done[n])}）${useCloud()?'，已存到雲端':'，紀錄保存在這台電腦'}。`);toast('🎉 已送出！')}else msg('送出失敗：暫時連不到雲端，請再按一次「送出」（這台電腦仍有存）')}
 
 /* ---------- 畫面 ---------- */
-function header(){$('#top').innerHTML=`<div class="top sans"><a class="brand" href="index.html#shelf"><span class="dot">知</span>知識王閱讀思維訓練室</a><div class="who">${data?`<span>閱讀者：<b>${esc(who(data))}</b></span><a class="tbtn" href="#${B.id}-notes">我的閱讀筆記</a><button class="tbtn" data-a="logout">登出</button>`:''}<a class="tbtn" href="#${B.id}">本書首頁</a><a class="tbtn" href="index.html#shelf">📚 書櫃</a></div></div>`}
-function bookHome(){const id=data||LS.get('lastid')||{};const last=data&&data.last;
+function header(){$('#top').innerHTML=`<div class="top sans"><a class="brand" href="index.html#shelf"><span class="dot">知</span>知識王閱讀思維訓練室</a><div class="who">${data&&data.pv?`<span><b>👀 預覽模式（不會保存）</b></span><button class="tbtn" data-a="logout">結束預覽</button>`:data?`<span>閱讀者：<b>${esc(who(data))}</b></span><a class="tbtn" href="#${B.id}-notes">我的閱讀筆記</a><button class="tbtn" data-a="logout">登出</button>`:''}<a class="tbtn" href="#${B.id}">本書首頁</a><a class="tbtn" href="index.html#shelf">📚 書櫃</a></div></div>`}
+function bookHome(){if(data&&data.pv)data=null;const id=data||LS.get('lastid')||{};const last=data&&data.last;
  return `<section class="hero"><div>${B.eng?`<div class="eng"><span>${B.eng[0]}</span><span class="l2"><p class="aside">${B.aside}</p>${B.eng[1]}</span></div>`:''}<span class="vol">${B.no}</span><h1>${esc(B.title)}</h1>${B.sub?`<div class="esub">${B.sub}</div>`:''}<p class="mission">任務：${B.mission}</p><p class="core">核心訓練：${B.core}</p>
   <div class="namebox"><div class="idrow"><label>班級<input id="cls" type="text" maxlength="10" placeholder="例：801" value="${esc(id.cls||'')}"></label><label>座號<input id="seat" type="text" inputmode="numeric" maxlength="2" placeholder="1～60" value="${esc(id.seat||'')}"></label><label>姓名<input id="nm" type="text" maxlength="20" placeholder="你的姓名" value="${esc(id.name||'')}"></label></div>
    <div class="welcome">${data?`歡迎，${esc(who(data))}。本書已完成 ${Object.keys(data.done).length} / 5 站。`:'先讀實體書，再填好班級、座號、姓名開始任務。'}</div>
    ${last?`<div class="lastpin">📌 上次（${dt(last.t)}）做到：${last.s?`第${last.s}站 ${B.st[last.s-1].t}`:'閱讀筆記'}</div>`:''}
    <div class="bigbtns"><button class="btn pri big" data-a="start">開始任務</button><div class="row2"><button class="btn" data-a="resume">繼續上次進度</button><button class="btn" data-a="notes">我的閱讀筆記</button></div></div>
-   <div class="minilinks sans"><a href="index.html#shelf">← 回書櫃</a>${data?'<button data-a="logout">登出／換人</button>':''}</div></div>
+   <div class="minilinks sans"><button data-a="guest">👀 先看看任務內容（不用登入、不會保存）</button><a href="index.html#shelf">← 回書櫃</a>${data?'<button data-a="logout">登出／換人</button>':''}</div></div>
  </div>${B.hero?`<div class="poster big">${B.hero.l.map(([a,c])=>`<svg viewBox="0 0 240 250" aria-hidden="true" class="${c}">${ART[a]}</svg>`).join('')}${B.hero.w.map(([t,c])=>`<b class="${c}">${t}</b>`).join('')}${B.hero.keys?'<div class="keys"></div>':''}</div>`:poster(B.art,tagT([['書名',B.short||B.title],['任務',B.mission.slice(0,10)],['身分',B.role]],'right:5%;bottom:7%'),46,46)}</section>
 ${B.hero&&B.hero.keys?'<div class="keystrip" aria-hidden="true"></div>':''}
  <section class="map"><h2>五站任務</h2><p class="sub">建議依序完成；每一站都可以隨時回來修改。</p><div class="stations">${B.st.map((s,i)=>{const dn=data&&data.done[i+1];return `<button class="st" data-go="${B.id}-s${i+1}">${poster(B.arts?B.arts[i]:B.art,B.theme?'':tagT([['站別','第'+CN[i]+'站']],'right:4%;bottom:6%'),40,40)}<span class="cap"><span class="no">第 ${i+1} 站</span><span class="nm">${s.t}</span><span class="stat ${dn?'done':''}">${dn?'✅ 已送出 '+dt(dn):s.goal}</span></span></button>`}).join('')}</div></section>`}
 function stationH(n){const st=B.st[n-1];let s=Math.min(ui.step[n]??(data.last&&data.last.s===n?data.last.step:0),st.steps.length-1);ui.step[n]=s;const last=s===st.steps.length-1;const dn=data.done[n];
  return `<div class="sheet"><div class="shead">${poster(B.arts?B.arts[n-1]:B.art,'',40,40)}<div><div class="no">${B.short||B.title}｜第 ${n} 站</div><h2>${st.t}</h2><p class="goal">${st.goal}</p><div class="steps">${st.steps.map((x,i)=>`<button data-a="step" data-i="${i}" class="${i===s?'cur':''}">${i+1} ${x.t}</button>`).join('')}</div></div></div>
-  <div class="paper" id="paper">${dn?`<div class="donebar">✅ 這一站已在 ${dt(dn)} 送出。仍然可以修改，改完再按一次送出。</div>`:''}<h3>${CN[s]}、 ${st.steps[s].t}</h3>${st.steps[s].b.map(blockH).join('')}
+  <div class="paper" id="paper">${data.pv?'<div class="donebar" style="background:#fff4dc;border-color:#c9831a;color:#5a3d00">👀 預覽畫面：可以瀏覽和試填，但<b>不會保存、不會送出</b>。學生請回本書首頁填班級、座號、姓名再作答。</div>':''}${dn?`<div class="donebar">✅ 這一站已在 ${dt(dn)} 送出。仍然可以修改，改完再按一次送出。</div>`:''}<h3>${CN[s]}、 ${st.steps[s].t}</h3>${st.steps[s].b.map(blockH).join('')}
    ${last?`<div class="submitzone"><div class="how">① 每一題寫好 ② 按「送出這一站」 ③ 看到「已送出」才算完成</div><button class="btn pri big" data-a="submit" data-n="${n}">✅ 送出這一站</button><div class="msg" id="smsg"></div></div>`:''}</div>
   <div class="nav sans"><button class="btn" data-a="prev" ${s===0?'disabled':''}>← 上一步</button><span class="savestat">${statusText()}</span>${last?(n<B.st.length?`<button class="btn amb" data-go="${B.id}-s${n+1}">前往第 ${n+1} 站 →</button>`:`<button class="btn amb" data-go="${B.id}-notes">產生我的閱讀筆記 →</button>`):`<button class="btn amb" data-a="next">下一步 →</button>`}</div></div>`}
 
@@ -674,7 +676,7 @@ function render(){const h=decodeURIComponent(location.hash.slice(1));const m=h.m
  if(!m||!BOOKS[m[1]]){location.replace('index.html#shelf');return}
  if(!B||B.id!==m[1]){if(data&&saveT){clearTimeout(saveT);data.upd=Date.now();LS.set(dkey(),data)}B=Object.assign({id:m[1]},BOOKS[m[1]]);data=null;cloudOff=false;const c=LS.get('bcur:'+B.id),d=c&&LS.get('bk:'+B.id+':'+c);if(d){data=norm(d);if(API)enter(data.cls,data.seat,data.name,true).then(ok=>{if(ok)render()})}}
  document.title=`${B.title}｜知識王閱讀思維訓練室`;document.body.className=B.theme?'theme-'+B.theme:'';header();const app=$('#app');BLKS={};
- if(m[2]&&!data){app.innerHTML=bookHome();toast('請先填班級、座號、姓名');return}
+ if(m[2]&&!data)guest();
  if(m[2]==='notes'){app.innerHTML=notesView();mark(null);return}
  if(m[2]){const n=+m[2].slice(1);app.innerHTML=stationH(n);mark(n);return}
  app.innerHTML=bookHome()}
@@ -682,16 +684,17 @@ function mark(n){if(!data)return;data.last={s:n,step:n?ui.step[n]:0,t:Date.now()
 const go=r=>{location.hash=r};
 
 /* ---------- 動作 ---------- */
-async function ensureId(){if(!$('#nm'))return !!data;const cls=$('#cls').value.trim(),sr=$('#seat').value.trim(),name=$('#nm').value.trim();const seat=/^\d{1,2}$/.test(sr)?String(+sr):'';
+async function ensureId(){if(!$('#nm'))return !!data&&!data.pv;const cls=$('#cls').value.trim(),sr=$('#seat').value.trim(),name=$('#nm').value.trim();const seat=/^\d{1,2}$/.test(sr)?String(+sr):'';
  if(!cls){toast('請填班級');$('#cls').focus();return false}if(!seat||+seat<1||+seat>60){toast('座號請填 1～60 的數字');$('#seat').focus();return false}if(!name){toast('請填姓名');$('#nm').focus();return false}
- if(data&&data.cls===cls&&data.seat===seat&&data.name===name)return true;if(data)save(true);return enter(cls,seat,name)}
+ if(data&&!data.pv&&data.cls===cls&&data.seat===seat&&data.name===name)return true;if(data&&!data.pv)save(true);return enter(cls,seat,name)}
 const curN=()=>{const m=location.hash.match(/-s(\d)/);return m?+m[1]:0};
 const blkOf=k=>BLKS[k];
 const A={
  async start(){if(await ensureId())go(B.id+'-s1')},
  async resume(){if(!(await ensureId()))return;const l=data.last;if(l&&l.s){ui.step[l.s]=l.step;go(B.id+'-s'+l.s)}else if(l)go(B.id+'-notes');else go(B.id+'-s1')},
  async notes(){if(await ensureId())go(B.id+'-notes')},
- async logout(){if(dirty||pushing){await push()}LS.del('bcur:'+B.id);data=null;go(B.id);render();toast('已登出')},
+ guest(){guest();go(B.id+'-s1');scrollTo(0,0)},
+ async logout(){if(data&&data.pv){data=null;go(B.id);render();return}if(dirty||pushing){await push()}LS.del('bcur:'+B.id);data=null;go(B.id);render();toast('已登出')},
  step(e){ui.step[curN()]=+e.dataset.i;save(true);render();scrollTo(0,0)},
  next(){ui.step[curN()]++;save(true);render();scrollTo(0,0)},
  prev(){ui.step[curN()]--;render();scrollTo(0,0)},
@@ -708,7 +711,7 @@ const A={
 };
 function findBlk(k){for(const s of B.st)for(const p of s.steps)for(const b of p.b)if(b.k===k)return b}
 function mv(k,i,d){const a=items(k),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();render()}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();const r=g.dataset.go;if(!data){ensureId().then(ok=>ok&&go(r));return}go(r);scrollTo(0,0);return}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();const r=g.dataset.go;if(!data){const f=$('#nm');if(f&&f.value.trim()&&$('#cls').value.trim()&&$('#seat').value.trim()){ensureId().then(ok=>ok&&go(r));return}guest()}go(r);scrollTo(0,0);return}
  const c=e.target.closest('[data-chip]');if(c){const k=c.dataset.chip,v=c.dataset.v;if(c.dataset.multi==='1'){let a=V(k);a=Array.isArray(a)?a:[];a=a.includes(v)?a.filter(x=>x!==v):a.concat(v);setP(data,k,a)}else setP(data,k,V(k)===v?'':v);save();const y=scrollY;render();scrollTo(0,y);return}
  const a=e.target.closest('[data-a]');if(a&&A[a.dataset.a]){e.preventDefault();A[a.dataset.a](a)}});
 document.addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(!k||!data)return;let v=t.value;if(t.dataset.num)v=+v;if(typeof v==='string'&&v.length>6000)v=v.slice(0,6000);setP(data,k,v);save();

@@ -523,7 +523,7 @@ function notesDoc(d,sel,newpage){const s1=d.s1,s2=d.s2,s3=d.s3,s5=d.s5,s6=d.s6;c
 
 const SHELF=[['b1','第一冊','深夜加油站遇見蘇格拉底','和平勇士成長訓練營'],['af','第二冊','動物農莊','制度改革委員會'],['bw','第三冊','泡泡紙男孩','人物專訪與成長解密'],['bt','第四冊','貝多芬與他的音樂＋21個創意實驗','貝多芬創意探索展'],['av','第五冊','翻頁大驚奇：動物眼中的世界','動物視角觀察研究室'],['hd','第六冊','大醫院小醫師','醫療倫理案例會議']];
 /* ---------- 頁首 ---------- */
-function header(route){const pv=PV?`<div class="pvbar sans"><b>👩‍🏫 老師預覽</b>${[1,2,3,4,5,6].map(n=>`<button data-go="s${n}" class="${route==='s'+n?'on':''}">${n} ${SINFO[n][1]}</button>`).join('')}<button data-go="notes" class="${route==='notes'?'on':''}">閱讀筆記</button><button data-a="pvClear">清空預覽</button><button data-a="pvExit">離開預覽</button></div>`:'';
+function header(route){const pv=PV?`<div class="pvbar sans"><b>👀 預覽模式（不會保存）</b>${[1,2,3,4,5,6].map(n=>`<button data-go="s${n}" class="${route==='s'+n?'on':''}">${n} ${SINFO[n][1]}</button>`).join('')}<button data-go="notes" class="${route==='notes'?'on':''}">閱讀筆記</button><button data-a="pvClear">清空預覽</button><button data-a="pvExit">離開預覽</button></div>`:'';
  $('#top').innerHTML=`<div class="top sans"><button class="brand" data-go=""><span class="dot">知</span>知識王閱讀思維訓練室</button><div class="who">${data&&!PV?`<span>閱讀者：<b>${esc(who(data))}</b></span><button class="tbtn" data-go="notes">我的閱讀筆記</button><button class="tbtn" data-a="logout">登出</button>`:''}<a class="tbtn" href="plan.html" style="text-decoration:none;display:inline-flex;align-items:center">📄 企劃書</a>${route!==''?`<button class="tbtn" data-go="">🏠 回主畫面</button>`:''}</div></div>${pv}`}
 
 /* ---------- 首頁 ---------- */
@@ -538,7 +538,7 @@ function home(){const last=data&&data.last;const id=data||LS.get('lastid')||{};
    <div class="minilinks sans"><button data-a="export">匯出我的備份（JSON）</button>${API?'':'<button data-a="import">匯入備份</button>'}${data?'<button data-a="logout">登出／換人</button>':''}<button data-go="teacher">老師入口</button><a href="plan.html" style="color:var(--night3);padding:6px 0">培訓企劃書</a></div></div>
  </div>${poster('pump',tagT([['書名','深夜加油站遇見蘇格拉底'],['任務','和平勇士成長訓練營'],['時間','凌晨三點的思考']],'right:5%;bottom:8%'),46,46)}</section>
  <section class="shelf" id="shelf"><h2>書櫃｜六冊閱讀任務</h2><p class="sub">每一冊都有自己的任務與閱讀筆記，進度分開保存。</p><a class="planlink" href="plan.html"><b>📄 115學年度閱讀知識王競賽學生培訓企劃書</b><span>計畫目的・培訓對象・六本書目與任務・實施方式・進程與成果評估　→</span></a><div class="books">${SHELF.map((b,i)=>{const id=data||LS.get('lastid');const d=i?(id&&LS.get('bk:'+b[0]+':'+id.cls+'|'+id.seat)):data;const n=d&&d.name===(id||{}).name?Object.keys(d.done||{}).length:0;const tot=i?5:6;
-   return `<a class="bk ${i?'':'cur'}" href="${i?'book.html?v=7#'+b[0]:'#'}" ${i?'':'data-go=""'}><span class="no">${b[1]}</span><b>${b[2]}</b><span>${b[3]}</span><span class="pr">${i?'':'目前在這本・'}${n?`已完成 ${n} / ${tot} 站`:'尚未開始'}</span><i style="width:${n/tot*100}%"></i></a>`}).join('')}</div></section>
+   return `<a class="bk ${i?'':'cur'}" href="${i?'book.html?v=8#'+b[0]:'#'}" ${i?'':'data-go=""'}><span class="no">${b[1]}</span><b>${b[2]}</b><span>${b[3]}</span><span class="pr">${i?'':'目前在這本・'}${n?`已完成 ${n} / ${tot} 站`:'尚未開始'}</span><i style="width:${n/tot*100}%"></i></a>`}).join('')}</div></section>
  <section class="map"><h2>第一冊｜六站任務地圖</h2><p class="sub">建議依序完成；每一站都可以隨時回來修改。</p><div class="stations">${[1,2,3,4,5,6].map(n=>{const dn=data&&data.done[n];return `<button class="st" data-go="s${n}">${poster(SINFO[n][0],tagT([['站別','第'+'一二三四五六'[n-1]+'站'],['任務',SINFO[n][1]]],'right:4%;bottom:6%'),40,40)}<span class="cap"><span class="no">第 ${n} 站</span><span class="nm">${SINFO[n][1]}</span><span class="stat ${dn?'done':''}">${dn?'✅ 已送出 '+dt(dn):SINFO[n][2]}</span></span></button>`}).join('')}</div>
  <div class="howto"><b>怎麼使用</b><ol><li>讀實體書，讀完一段就回來做對應的任務。</li><li>每一頁寫完按「下一步」；整站寫完按最下面的「✅ 送出這一站」。</li><li>${API?'內容會自動存到雲端；換電腦時輸入同樣的班級、座號、姓名就能接著做。':'內容會自動暫存在這台電腦；換電腦前請「匯出我的備份」。'}</li><li>六站完成後，到「我的閱讀筆記」列印或另存 PDF，帶去比賽。</li></ol></div></section>`}
 
@@ -632,7 +632,7 @@ function render(){const r=route();const app=$('#app');ui.route=r;
  if(r==='teacher'){app.innerHTML=teacherView();return}
  if(r==='tall'){app.innerHTML=tIn()?notesAll():teacherView();return}
  if(r.startsWith('tnotes-')){const d=tData(r.slice(7));app.innerHTML=tIn()&&d?notesView(norm(d),true):teacherView();return}
- if((/^s[1-6]$/.test(r)||r==='notes')&&!PV&&!data){app.innerHTML=home();toast('請先填班級、座號、姓名');setTimeout(()=>{const n=$('#nm');n&&n.focus()},50);return}
+ if((/^s[1-6]$/.test(r)||r==='notes')&&!PV&&!data){location.replace('#preview-'+r);return;setTimeout(()=>{const n=$('#nm');n&&n.focus()},50);return}
  const m=r.match(/^s([1-6])$/);
  if(m){const n=+m[1];app.innerHTML=stationView(n);if(!PV)mark({s:n,step:ui.step[n]});if(n===1&&ui.step[1]===2)drawCurve();return}
  if(r==='notes'){app.innerHTML=notesView(data,false);if(!PV)mark('notes');return}
@@ -682,10 +682,10 @@ const A={
  tsee(e){ui.tsel=e.dataset.id;render();setTimeout(()=>{const t=$('#think');t&&t.scrollIntoView()},30)},
  tnotes(e){location.hash='tnotes-'+encodeURIComponent(e.dataset.id)},
  pvClear(){data=blank('預覽','0','預覽學生');ui={step:{},open:{},sc:null};render();toast('已清空預覽內容')},
- pvExit(){location.hash='teacher'}
+ pvExit(){location.hash=tIn()?'teacher':''}
 };
 function mv(arr,i,dir){const j=i+dir;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];save();render()}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();const r=g.dataset.go;if(r==='preview'){location.hash='preview';return}if(r==='teacher'&&PV){location.hash='teacher';return}if((r.startsWith('s')&&r!=='screen'||r==='notes')&&!PV&&!data){ensureName().then(ok=>{if(ok){go(r);scrollTo(0,0)}});return}go(r);scrollTo(0,0);return}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();const r=g.dataset.go;if(r==='preview'){location.hash='preview';return}if(r==='teacher'&&PV){location.hash='teacher';return}if((r.startsWith('s')&&r!=='screen'||r==='notes')&&!PV&&!data){const f=$('#nm');if(f&&f.value.trim()&&$('#cls').value.trim()&&$('#seat').value.trim()){ensureName().then(ok=>{if(ok){go(r);scrollTo(0,0)}});return}location.hash='preview-'+r;scrollTo(0,0);return}go(r);scrollTo(0,0);return}
  const c=e.target.closest('[data-chip]');if(c){const k=c.dataset.chip,v=c.dataset.v;if(c.dataset.multi==='1'){let a=val(k);a=Array.isArray(a)?a:[];a=a.includes(v)?a.filter(x=>x!==v):a.concat(v);setP(data,k,a)}else setP(data,k,val(k)===v?'':v);save();
   const y=scrollY;render();scrollTo(0,y);return}
  const a=e.target.closest('[data-a]');if(a&&A[a.dataset.a]){e.preventDefault();A[a.dataset.a](a)}});
